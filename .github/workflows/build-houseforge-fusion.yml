@@ -1,5 +1,5 @@
 
-name: Build HouseForge Fusion v0.2
+name: Build HouseForge Fusion v0.3.0
 
 on:
   workflow_dispatch:
@@ -15,6 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Install icon generator
+        run: python -m pip install Pillow
+
       - name: Download original packs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -25,254 +28,224 @@ jobs:
           gh release download V.1.0 --repo "$GITHUB_REPOSITORY" \
             --pattern "House.Builder.Add-On.addon.mcaddon" --dir work
 
-      - name: Extract and identify original packs
+      - name: Build branded HouseForge
         run: |
           python - <<'PY'
-          from pathlib import Path
-          import zipfile
-          import json
-          import io
-          import shutil
-          import stat
+          from pathlib import Path, PurePosixPath
+          import zipfile, json, hashlib, io, shutil, stat
+          from PIL import Image, ImageDraw, ImageFilter
 
-          expected = {
+          VERSION = [0, 3, 0]
+          VERSION_TEXT = "0.3.0"
+
+          EXPECTED = {
               "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9": "Buildmatica_BP",
               "21fc82eb-aa77-4ab8-984e-8fc20148583d": "Buildmatica_RP",
               "c4155428-5127-4889-8dc9-5a176d48212a": "HouseBuilder_BP",
               "a3fb18b9-66ff-45ea-96e6-c0a620f12da7": "HouseBuilder_RP"
           }
 
-          packs = {}
-          extract_root = Path("work/extracted")
-          extract_root.mkdir(parents=True, exist_ok=True)
-
-          def safe_extract(archive, destination):
-              for info in archive.infolist():
+          def safe_extract(zf, destination):
+              for info in zf.infolist():
                   name = info.filename
+                  p = PurePosixPath(name)
 
-                  if "\\" in name:
+                  if "\\" in name or p.is_absolute() or ".." in p.parts:
                       raise ValueError("Unsafe archive path: " + name)
-
-                  path = Path(name)
-
-                  if path.is_absolute() or ".." in path.parts:
+                  if p.parts and ":" in p.parts[0]:
                       raise ValueError("Unsafe archive path: " + name)
 
                   mode = info.external_attr >> 16
-
                   if stat.S_ISLNK(mode):
-                      raise ValueError("Symbolic links are not allowed")
+                      raise ValueError("Archive symlink rejected: " + name)
 
-                  target = destination / path
-
+                  target = destination.joinpath(*p.parts)
                   if info.is_dir():
                       target.mkdir(parents=True, exist_ok=True)
                   else:
                       target.parent.mkdir(parents=True, exist_ok=True)
+                      with zf.open(info) as src, target.open("wb") as dst:
+                          shutil.copyfileobj(src, dst)
 
-                      with archive.open(info) as src:
-                          with target.open("wb") as dst:
-                              shutil.copyfileobj(src, dst)
+          # Extract original .mcaddon archives.
+          extracted = Path("work/extracted")
+          extracted.mkdir(parents=True, exist_ok=True)
 
-          # Extract the two original MCADDON archives.
           for addon in Path("work").glob("*.mcaddon"):
-              folder = extract_root / addon.stem
+              folder = extracted / addon.stem
               folder.mkdir(parents=True, exist_ok=True)
+              with zipfile.ZipFile(addon) as zf:
+                  safe_extract(zf, folder)
 
-              print("Extracting:", addon.name)
-
-              with zipfile.ZipFile(addon) as outer:
-                  safe_extract(outer, folder)
-
-              # Also extract nested MCPACK files, if present.
-              processed = set()
-
-              while True:
-                  nested = [
-                      p for p in folder.rglob("*")
-                      if p.is_file()
-                      and p.suffix.lower() == ".mcpack"
-                      and p not in processed
-                  ]
-
-                  if not nested:
-                      break
-
-                  for pack_file in nested:
-                      processed.add(pack_file)
-
-                      destination = (
-                          pack_file.parent /
-                          (pack_file.stem + "_extracted")
-                      )
-
-                      destination.mkdir(parents=True, exist_ok=True)
-
-                      with zipfile.ZipFile(pack_file) as inner:
-                          safe_extract(inner, destination)
-
-          # Find each actual pack by its manifest UUID.
-          for manifest_path in extract_root.rglob("manifest.json"):
+          # Find original packs using their manifest UUIDs.
+          found = {}
+          for manifest_path in extracted.rglob("manifest.json"):
               try:
-                  manifest = json.loads(
+                  data = json.loads(
                       manifest_path.read_text(encoding="utf-8-sig")
                   )
-
-                  uid = manifest.get("header", {}).get("uuid")
-
-                  if uid not in expected or uid in packs:
-                      continue
-
-                  pack_folder = manifest_path.parent
-                  buffer = io.BytesIO()
-
-                  with zipfile.ZipFile(
-                      buffer, "w", zipfile.ZIP_DEFLATED
-                  ) as archive:
-                      for file in pack_folder.rglob("*"):
-                          if file.is_file():
-                              archive.write(
-                                  file,
-                                  file.relative_to(
-                                      pack_folder
-                                  ).as_posix()
-                              )
-
-                  packs[uid] = buffer.getvalue()
-
-                  print(
-                      "Found:",
-                      expected[uid],
-                      "at",
-                      pack_folder
-                  )
-
-              except Exception as error:
-                  print(
-                      "Manifest inspection skipped:",
-                      manifest_path,
-                      error
-                  )
+                  uid = data.get("header", {}).get("uuid")
+                  if uid in EXPECTED and uid not in found:
+                      found[uid] = manifest_path.parent
+              except Exception:
+                  pass
 
           missing = [
-              name
-              for uid, name in expected.items()
-              if uid not in packs
+              name for uid, name in EXPECTED.items()
+              if uid not in found
           ]
-
           if missing:
-              raise SystemExit(
-                  "Missing original packs after recursive extraction: "
-                  + ", ".join(missing)
-              )
+              raise SystemExit("Missing original packs: " + ", ".join(missing))
 
-          Path("work/packs").mkdir(parents=True, exist_ok=True)
+          def zip_folder(folder):
+              output = io.BytesIO()
+              with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as zf:
+                  for file in folder.rglob("*"):
+                      if file.is_file():
+                          zf.write(file, file.relative_to(folder).as_posix())
+              return output.getvalue()
 
-          for uid, name in expected.items():
-              output = Path("work/packs") / (name + ".mcpack")
-              output.write_bytes(packs[uid])
-
-          print("SUCCESS: All four original packs extracted.")
-          PY
-
-      - name: Build HouseForge Fusion
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import zipfile
-          import json
-          import hashlib
-
-          expected = {
-              "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9": "Buildmatica_BP",
-              "21fc82eb-aa77-4ab8-984e-8fc20148583d": "Buildmatica_RP",
-              "c4155428-5127-4889-8dc9-5a176d48212a": "HouseBuilder_BP",
-              "a3fb18b9-66ff-45ea-96e6-c0a620f12da7": "HouseBuilder_RP"
+          original_packs = {
+              uid: zip_folder(folder) for uid, folder in found.items()
           }
 
-          packs = {}
+          # Create a custom 512x512 HouseForge pack icon.
+          def make_icon(path):
+              size = 512
+              base = Image.new("RGBA", (size, size), (0, 0, 0, 0))
 
-          for uid, name in expected.items():
-              path = Path("work/packs") / (name + ".mcpack")
+              # Dark gradient background.
+              gradient = Image.new("RGBA", (size, size))
+              px = gradient.load()
+              for y in range(size):
+                  for x in range(size):
+                      t = (x + y) / (2 * size)
+                      px[x, y] = (
+                          int(12 + 28*t),
+                          int(13 + 8*t),
+                          int(35 + 48*t),
+                          255
+                      )
 
-              if not path.exists():
-                  raise SystemExit("Pack file missing: " + str(path))
+              mask = Image.new("L", (size, size), 0)
+              md = ImageDraw.Draw(mask)
+              md.rounded_rectangle((12, 12, 500, 500), radius=104, fill=255)
+              base.paste(gradient, (0, 0), mask)
 
-              packs[uid] = path.read_bytes()
+              # Soft purple glow behind the house.
+              glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+              gd = ImageDraw.Draw(glow)
+              gd.ellipse((95, 90, 425, 425), fill=(132, 75, 255, 110))
+              glow = glow.filter(ImageFilter.GaussianBlur(55))
+              base = Image.alpha_composite(base, glow)
 
-          base = Path("dist/source")
-          bp = base / "HouseForge_BP"
-          rp = base / "HouseForge_RP"
+              d = ImageDraw.Draw(base)
 
+              # House roof.
+              d.polygon(
+                  [(75, 242), (256, 85), (437, 242)],
+                  fill=(151, 104, 255),
+                  outline=(222, 210, 255)
+              )
+              d.line(
+                  [(75, 242), (256, 85), (437, 242)],
+                  fill=(230, 220, 255), width=13, joint="curve"
+              )
+
+              # House body.
+              d.rounded_rectangle(
+                  (125, 225, 387, 432),
+                  radius=24,
+                  fill=(28, 38, 76),
+                  outline=(126, 190, 255),
+                  width=10
+              )
+
+              # Door.
+              d.rounded_rectangle(
+                  (220, 310, 292, 432),
+                  radius=15,
+                  fill=(61, 205, 207),
+                  outline=(190, 255, 250),
+                  width=7
+              )
+
+              # Windows.
+              for x in (153, 315):
+                  d.rounded_rectangle(
+                      (x, 278, x+48, 326),
+                      radius=8,
+                      fill=(255, 211, 112),
+                      outline=(255, 245, 210),
+                      width=5
+                  )
+
+              # Decorative builder sparkles.
+              d.polygon(
+                  [(420, 92), (432, 122), (462, 134),
+                   (432, 146), (420, 176), (408, 146),
+                   (378, 134), (408, 122)],
+                  fill=(111, 226, 255)
+              )
+              d.ellipse((65, 130, 84, 149), fill=(255, 210, 120))
+              d.ellipse((435, 310, 451, 326), fill=(191, 154, 255))
+
+              base.save(path, "PNG")
+
+          # HouseForge identities. New UUIDs for v0.3.0.
+          bp_uuid = "b8c9d210-1f31-4d66-9b42-3b9a0a120005"
+          rp_uuid = "b8c9d210-1f31-4d66-9b42-3b9a0a120006"
+
+          bp = Path("dist/source/HouseForge_BP")
+          rp = Path("dist/source/HouseForge_RP")
           (bp / "scripts").mkdir(parents=True, exist_ok=True)
           rp.mkdir(parents=True, exist_ok=True)
 
-          bp_uuid = "b8c9d210-1f31-4d66-9b42-3b9a0a120001"
-          rp_uuid = "b8c9d210-1f31-4d66-9b42-3b9a0a120002"
+          make_icon(bp / "pack_icon.png")
+          shutil.copy2(bp / "pack_icon.png", rp / "pack_icon.png")
 
           bp_manifest = {
               "format_version": 2,
               "header": {
-                  "name": "CART3R HouseForge Fusion",
-                  "description": "HouseForge launcher for House Builder and Buildmatica Plus",
+                  "name": "HouseForge | Builder Hub",
+                  "description": "HouseForge launcher and building workspace. Made by Shirou3078.",
                   "uuid": bp_uuid,
-                  "version": [0, 2, 0],
+                  "version": VERSION,
                   "min_engine_version": [1, 26, 50]
               },
               "modules": [{
                   "type": "script",
                   "language": "javascript",
-                  "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120003",
-                  "version": [0, 2, 0],
+                  "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120007",
+                  "version": VERSION,
                   "entry": "scripts/main.js"
               }],
               "dependencies": [
-                  {
-                      "module_name": "@minecraft/server",
-                      "version": "2.10.0"
-                  },
-                  {
-                      "module_name": "@minecraft/server-ui",
-                      "version": "2.1.0"
-                  },
-                  {
-                      "uuid": "c4155428-5127-4889-8dc9-5a176d48212a",
-                      "version": [1, 0, 4]
-                  },
-                  {
-                      "uuid": "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9",
-                      "version": [1, 0, 1]
-                  },
-                  {
-                      "uuid": rp_uuid,
-                      "version": [0, 2, 0]
-                  }
+                  {"module_name": "@minecraft/server", "version": "2.10.0"},
+                  {"module_name": "@minecraft/server-ui", "version": "2.1.0"},
+                  {"uuid": "c4155428-5127-4889-8dc9-5a176d48212a", "version": [1, 0, 4]},
+                  {"uuid": "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9", "version": [1, 0, 1]},
+                  {"uuid": rp_uuid, "version": VERSION}
               ]
           }
 
           rp_manifest = {
               "format_version": 2,
               "header": {
-                  "name": "CART3R HouseForge Fusion Resources",
-                  "description": "HouseForge resource pack",
+                  "name": "HouseForge | Visual Identity",
+                  "description": "HouseForge visual resources. Made by Shirou3078.",
                   "uuid": rp_uuid,
-                  "version": [0, 2, 0],
+                  "version": VERSION,
                   "min_engine_version": [1, 26, 50]
               },
               "modules": [{
                   "type": "resources",
-                  "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120004",
-                  "version": [0, 2, 0]
+                  "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120008",
+                  "version": VERSION
               }],
               "dependencies": [
-                  {
-                      "uuid": "a3fb18b9-66ff-45ea-96e6-c0a620f12da7",
-                      "version": [1, 0, 4]
-                  },
-                  {
-                      "uuid": "21fc82eb-aa77-4ab8-984e-8fc20148583d",
-                      "version": [1, 0, 1]
-                  }
+                  {"uuid": "a3fb18b9-66ff-45ea-96e6-c0a620f12da7", "version": [1, 0, 4]},
+                  {"uuid": "21fc82eb-aa77-4ab8-984e-8fc20148583d", "version": [1, 0, 1]}
               ]
           }
 
@@ -280,302 +253,255 @@ jobs:
           import { world, ItemStack } from "@minecraft/server";
           import { ActionFormData } from "@minecraft/server-ui";
 
-          const tableIds = [
+          const TAG = "§8[§5HouseForge§8]§r ";
+          const TABLES = [
               "ots_hotem:builder_table",
               "ots_hotem:plot_table"
           ];
 
-          function message(player, text) {
-              try {
-                  player.sendMessage("§6[HouseForge]§r " + text);
-              } catch {}
+          function say(player, text) {
+              try { player.sendMessage(TAG + text); } catch {}
+          }
+
+          function showForm(player, form, onSelect) {
+              form.show(player).then(result => {
+                  if (result.canceled || result.selection === undefined) return;
+                  onSelect(result.selection);
+              }).catch(() => say(player, "The menu could not be opened."));
           }
 
           function grantTables(player) {
               try {
-                  const inv = player.getComponent(
-                      "minecraft:inventory"
-                  )?.container;
+                  const inventory = player.getComponent("minecraft:inventory")?.container;
+                  if (!inventory) return say(player, "Your inventory is unavailable.");
 
-                  if (!inv) {
-                      return message(player, "Inventory unavailable.");
-                  }
-
-                  const missing = tableIds.filter(id => {
-                      for (let i = 0; i < inv.size; i++) {
-                          if (inv.getItem(i)?.typeId === id) {
-                              return false;
-                          }
+                  const missing = TABLES.filter(id => {
+                      for (let i = 0; i < inventory.size; i++) {
+                          if (inventory.getItem(i)?.typeId === id) return false;
                       }
                       return true;
                   });
 
                   if (!missing.length) {
-                      return message(
-                          player,
-                          "You already have both builder tables."
-                      );
+                      return say(player, "You already have both builder tables.");
                   }
 
                   let failed = false;
-
                   for (const id of missing) {
-                      try {
-                          const leftover = inv.addItem(
-                              new ItemStack(id, 1)
-                          );
-
-                          if (leftover) {
-                              failed = true;
-                          }
-                      } catch {
-                          failed = true;
-                      }
+                      const leftover = inventory.addItem(new ItemStack(id, 1));
+                      if (leftover) failed = true;
                   }
 
                   if (failed) {
-                      message(
-                          player,
-                          "Make inventory space and use the compass again."
-                      );
+                      say(player, "Some tables could not fit. Make inventory space and try again.");
                   } else {
-                      message(
-                          player,
-                          "Builder tables added. Place the House Builder Table and interact to open its original joystick-controlled UI."
-                      );
+                      say(player, "Builder tables added. Place one and interact to begin.");
                   }
               } catch {
-                  message(
-                      player,
-                      "Could not add tables. Ensure the original House Builder BP and RP are active."
-                  );
+                  say(player, "Could not add tables. Check that all original packs are active.");
               }
           }
 
-          function openMenu(player) {
-              new ActionFormData()
-                  .title("CART3R HOUSEFORGE")
+          function showCredits(player) {
+              const form = new ActionFormData()
+                  .title("§l§6HOUSEFORGE CREDITS")
                   .body(
-                      "FUSION v0.2.0\n\n" +
-                      "The original House Builder interface is preserved.\n\n" +
-                      "Choose an action."
+                      "§dPROJECT CREATOR\n" +
+                      "§fShirou3078\n\n" +
+                      "§dORIGINAL PROJECTS\n" +
+                      "§fHouse Builder — Overtales Studio\n" +
+                      "Buildmatica Plus — VoxenMC2\n\n" +
+                      "§dINTEGRATION\n" +
+                      "§fHouseForge integration and launcher\n\n" +
+                      "§8Original projects retain their own identities and credits."
                   )
-                  .button("Get Builder Tables")
-                  .button("Controller / Joystick Help")
-                  .button("About Fusion")
-                  .show(player)
-                  .then(r => {
-                      if (r.canceled) return;
+                  .button("Back to HouseForge");
 
-                      if (r.selection === 0) {
-                          grantTables(player);
-                      }
-
-                      if (r.selection === 1) {
-                          message(
-                              player,
-                              "Place the House Builder Table and interact. Move the joystick or controller stick to navigate the structure grid. Interact to select; sneak to exit."
-                          );
-                      }
-
-                      if (r.selection === 2) {
-                          message(
-                              player,
-                              "Fusion v0.2.0 bundles the original packs unchanged with a HouseForge launcher."
-                          );
-                      }
-                  })
-                  .catch(() => {
-                      message(player, "Could not open HouseForge.");
-                  });
+              showForm(player, form, () => openHome(player));
           }
 
-          world.afterEvents.itemUse.subscribe(e => {
+          function showGuide(player) {
+              const form = new ActionFormData()
+                  .title("§l§bCONTROLS & GUIDE")
+                  .body(
+                      "§dHOUSE BUILDER TABLE\n" +
+                      "§f1. Place the Builder Table.\n" +
+                      "2. Interact with it to enter the structure interface.\n" +
+                      "3. Move the joystick or controller stick to navigate.\n" +
+                      "4. Interact to select and follow the on-screen prompts.\n\n" +
+                      "§dEXITING\n" +
+                      "§fUse the original interface's exit instructions or sneak when supported.\n\n" +
+                      "§8Buildmatica Plus tools retain their original controls."
+                  )
+                  .button("Back to HouseForge");
+
+              showForm(player, form, () => openHome(player));
+          }
+
+          function showSystems(player) {
+              const form = new ActionFormData()
+                  .title("§l§dBUILDING SYSTEMS")
+                  .body(
+                      "§bHOUSE BUILDER\n" +
+                      "§fStructure catalog, placement interface, plot tools and original joystick navigation.\n\n" +
+                      "§dBUILDMATICA PLUS\n" +
+                      "§fBuild stands, autobuild tools, previews, placement modes and related utilities.\n\n" +
+                      "§8These systems are supplied by their original packs."
+                  )
+                  .button("Get Builder Tables")
+                  .button("Controls & Joystick Guide")
+                  .button("Back");
+
+              showForm(player, form, selection => {
+                  if (selection === 0) grantTables(player);
+                  if (selection === 1) showGuide(player);
+                  if (selection === 2) openHome(player);
+              });
+          }
+
+          function showAbout(player) {
+              const form = new ActionFormData()
+                  .title("§l§5ABOUT HOUSEFORGE")
+                  .body(
+                      "§l§fHOUSEFORGE §d" + "v" + "0.3.0\n\n" +
+                      "§7A unified entry point for your building workspace.\n\n" +
+                      "§dDesigned for Minecraft Bedrock 1.26.60.\n\n" +
+                      "§8This version improves the launcher identity, menu structure and credits. The original building systems remain separate dependencies."
+                  )
+                  .button("Back to HouseForge");
+
+              showForm(player, form, () => openHome(player));
+          }
+
+          function openHome(player) {
+              const form = new ActionFormData()
+                  .title("§l§5HOUSEFORGE §8/ §fBUILDER HUB")
+                  .body(
+                      "§7YOUR CREATIVE BUILD WORKSPACE\n\n" +
+                      "§dHouse Builder §8+ §bBuildmatica Plus\n\n" +
+                      "§fChoose a section to continue.\n" +
+                      "§8Made by §dShirou3078"
+                  )
+                  .button("§bBuilder Tables")
+                  .button("§dBuilding Systems")
+                  .button("§eControls & Joystick Guide")
+                  .button("§6Credits")
+                  .button("§7About HouseForge");
+
+              showForm(player, form, selection => {
+                  if (selection === 0) grantTables(player);
+                  if (selection === 1) showSystems(player);
+                  if (selection === 2) showGuide(player);
+                  if (selection === 3) showCredits(player);
+                  if (selection === 4) showAbout(player);
+              });
+          }
+
+          world.afterEvents.itemUse.subscribe(event => {
               if (
-                  e.itemStack.typeId === "minecraft:compass" &&
-                  e.source?.typeId === "minecraft:player"
+                  event.itemStack.typeId === "minecraft:compass" &&
+                  event.source?.typeId === "minecraft:player"
               ) {
-                  openMenu(e.source);
+                  openHome(event.source);
               }
           });
 
-          world.afterEvents.playerSpawn.subscribe(e => {
-              if (e.initialSpawn) {
-                  message(
-                      e.player,
-                      "HouseForge Fusion loaded. Use a compass to open the launcher."
-                  );
+          world.afterEvents.playerSpawn.subscribe(event => {
+              if (event.initialSpawn) {
+                  say(event.player, "Loaded. Use a compass to open the Builder Hub.");
               }
           });
           '''
 
           (bp / "manifest.json").write_text(
-              json.dumps(bp_manifest, indent=2) + "\n",
-              encoding="utf-8"
+              json.dumps(bp_manifest, indent=2) + "\n", encoding="utf-8"
           )
-
           (rp / "manifest.json").write_text(
-              json.dumps(rp_manifest, indent=2) + "\n",
-              encoding="utf-8"
+              json.dumps(rp_manifest, indent=2) + "\n", encoding="utf-8"
           )
-
           (bp / "scripts/main.js").write_text(
-              main_js.strip() + "\n",
-              encoding="utf-8"
+              main_js.strip() + "\n", encoding="utf-8"
           )
 
-          readme = """# CART3R HOUSEFORGE FUSION v0.2.0
+          readme = """# HouseForge Fusion v0.3.0
 
-          Bundles HouseForge with the four original resource and behavior packs.
-          Original pack contents are preserved and repackaged into MCPACK files.
+          Made by Shirou3078.
 
           ## Included
-          - HouseForge launcher BP/RP
-          - Original House Builder BP/RP
-          - Original Buildmatica Plus BP/RP
+          - HouseForge Builder Hub behavior pack and resource pack
+          - Custom HouseForge pack icon
+          - Compass launcher with Builder Tables, Building Systems, Controls, Credits and About pages
+          - Original House Builder behavior/resource packs
+          - Original Buildmatica Plus behavior/resource packs
 
-          ## Install
-          1. Import HouseForge_Fusion_v0.2.0.mcaddon.
-          2. Activate all six packs in world settings.
-          3. Use a compass and choose Get Builder Tables.
-          4. Place the House Builder Table and interact with it.
-          5. Use the joystick/controller stick to navigate the original structure grid.
+          ## Installation
+          1. Import HouseForge_Fusion_v0.3.0.mcaddon.
+          2. Activate all six packs in the world settings.
+          3. Use a compass to open the HouseForge Builder Hub.
+          4. Select Builder Tables to receive the original tables.
+          5. Place a House Builder Table and interact to use its original joystick interface.
 
-          This is an integration foundation, not a full source-level rewrite.
+          ## Credits
+          - HouseForge integration: Shirou3078
+          - House Builder: Overtales Studio
+          - Buildmatica Plus: VoxenMC2
+
+          This release improves the HouseForge launcher and identity. The original building systems remain separate dependencies and retain their original pack identities.
           Test in a backup world first.
           """
 
-          import textwrap
-          (base / "README.md").write_text(
-              textwrap.dedent(readme).lstrip(),
+          (Path("dist/source/README.md")).write_text(
+              "\n".join(line.strip() for line in readme.strip().splitlines()) + "\n",
               encoding="utf-8"
           )
 
           def make_pack(folder, destination):
-              with zipfile.ZipFile(
-                  destination, "w", zipfile.ZIP_DEFLATED
-              ) as archive:
+              with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as zf:
                   for file in folder.rglob("*"):
                       if file.is_file():
-                          archive.write(
-                              file,
-                              file.relative_to(folder).as_posix()
-                          )
+                          zf.write(file, file.relative_to(folder).as_posix())
 
           Path("dist").mkdir(exist_ok=True)
+          make_pack(bp, Path("dist/HouseForge_BP.mcpack"))
+          make_pack(rp, Path("dist/HouseForge_RP.mcpack"))
 
-          make_pack(
-              bp,
-              Path("dist/HouseForge_BP.mcpack")
-          )
+          addon = Path("dist/HouseForge_Fusion_v0.3.0.mcaddon")
+          with zipfile.ZipFile(addon, "w", zipfile.ZIP_DEFLATED) as zf:
+              zf.write("dist/HouseForge_BP.mcpack", "HouseForge_BP.mcpack")
+              zf.write("dist/HouseForge_RP.mcpack", "HouseForge_RP.mcpack")
+              for uid, name in EXPECTED.items():
+                  zf.writestr(name + ".mcpack", original_packs[uid])
 
-          make_pack(
-              rp,
-              Path("dist/HouseForge_RP.mcpack")
-          )
-
-          addon = Path(
-              "dist/HouseForge_Fusion_v0.2.0.mcaddon"
-          )
-
-          with zipfile.ZipFile(
-              addon, "w", zipfile.ZIP_DEFLATED
-          ) as archive:
-
-              archive.write(
-                  "dist/HouseForge_BP.mcpack",
-                  "HouseForge_BP.mcpack"
-              )
-
-              archive.write(
-                  "dist/HouseForge_RP.mcpack",
-                  "HouseForge_RP.mcpack"
-              )
-
-              for uid, name in expected.items():
-                  archive.writestr(
-                      name + ".mcpack",
-                      packs[uid]
-                  )
-
-          # Integrity report for the four original packs.
-          lines = [
+          report = [
               "# Original Pack Integrity",
               "",
-              "SHA-256 hashes of the repackaged original packs.",
+              "SHA-256 of each repackaged original pack:",
               ""
           ]
-
-          for uid, name in expected.items():
-              lines.append(
-                  "- " + name + ": SHA-256 `" +
-                  hashlib.sha256(packs[uid]).hexdigest() +
-                  "`"
+          for uid, name in EXPECTED.items():
+              report.append(
+                  f"- {name}: `{hashlib.sha256(original_packs[uid]).hexdigest()}`"
               )
-
           Path("dist/original-pack-integrity.md").write_text(
-              "\n".join(lines) + "\n",
-              encoding="utf-8"
+              "\n".join(report) + "\n", encoding="utf-8"
           )
 
-          # Verify the final addon archive can be opened.
-          with zipfile.ZipFile(addon) as archive:
-              bad = archive.testzip()
-
+          with zipfile.ZipFile(addon) as zf:
+              bad = zf.testzip()
               if bad:
-                  raise SystemExit(
-                      "Final addon ZIP verification failed: " + bad
-                  )
-
-              print("Final addon entries:")
-              for name in archive.namelist():
+                  raise SystemExit("Archive verification failed: " + bad)
+              print("Verified addon entries:")
+              for name in zf.namelist():
                   print(" -", name)
 
-          print("HouseForge addon built:", addon.stat().st_size, "bytes")
+          print("HouseForge v0.3.0 built:", addon.stat().st_size, "bytes")
           PY
 
       - name: Commit generated source
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email \
-            "41898282+github-actions[bot]@users.noreply.github.com"
-
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist/source
-
           if ! git diff --cached --quiet; then
-            git commit -m "Add HouseForge Fusion v0.2.0 source"
-            git push
-          fi
-
-      - name: Publish prerelease
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG="houseforge-fusion-v0.2.0"
-
-          if gh release view "$TAG" \
-            --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-
-            gh release upload "$TAG" \
-              dist/HouseForge_Fusion_v0.2.0.mcaddon \
-              dist/original-pack-integrity.md \
-              --repo "$GITHUB_REPOSITORY" \
-              --clobber
-          else
-            gh release create "$TAG" \
-              dist/HouseForge_Fusion_v0.2.0.mcaddon \
-              dist/original-pack-integrity.md \
-              --repo "$GITHUB_REPOSITORY" \
-              --title "HouseForge Fusion v0.2.0" \
-              --prerelease \
-              --notes "Initial fusion integration with original packs preserved and repackaged."
-          fi
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: HouseForge-Fusion-v0.2.0
-          path: |
-            dist/HouseForge_Fusion_v0.2.0.mcaddon
-            dist/original-pack-integrity.md
-          retention-days: 14
-          
+            git commit -m "Build HouseForge Fusion v0.3.0"
+   
