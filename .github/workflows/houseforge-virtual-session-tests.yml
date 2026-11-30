@@ -1,0 +1,27 @@
+name: HouseForge - Virtual Session Regression Tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_session_store.js"
+      - "tests/virtual_session_store.test.js"
+      - ".github/workflows/houseforge-virtual-session-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  virtual-session-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Run virtual session regression tests
+        run: node --experimental-default-type=module --test tests/virtual_session_store.test.js
