@@ -1,0 +1,25 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:item": {
+        "description": {
+            "identifier": "ots_hotem:hammer",
+            "menu_category": {
+                "category": "items",
+                "is_hidden_in_commands": false
+            }
+        },
+        "components": {
+            "minecraft:display_name": {
+                "value": "item.ots_hotem:hammer.name"
+            },
+            "minecraft:icon": {
+                "textures": {
+                    "default": "ots_hotem:hammer"
+                }
+            },
+            "minecraft:hand_equipped": true,
+            "minecraft:glint": true,
+            "minecraft:max_stack_size": 1
+        }
+    }
+}

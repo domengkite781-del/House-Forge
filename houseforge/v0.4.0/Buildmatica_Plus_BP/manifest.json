@@ -1,0 +1,55 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Buildmatica Plus",
+    "description": "Auto Build, the stick menu and more. Add your builds with a builds pack from the website.",
+    "uuid": "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "ad47008b-d77f-445f-87f0-70e6e94bb1fd",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.5.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.1.0"
+    },
+    {
+      "uuid": "21fc82eb-aa77-4ab8-984e-8fc20148583d",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "VoxenMC2"
+    ],
+    "product_type": "addon"
+  }
+}

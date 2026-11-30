@@ -1,0 +1,225 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.ots_hotem.iron_golem.lookat": {
+			"loop": true,
+			"bones": {
+				"head": {
+					"rotation": ["q.target_x_rotation", "q.target_y_rotation + math.sin(q.body_y_rotation - v.body_y)*90", 0]
+				},
+				"waist": {
+					"rotation": ["v.target_x", "-math.sin(q.body_y_rotation - v.body_y)*90", 0]
+				}
+			}
+		},
+		"animation.ots_hotem.iron_golem.vertical": {
+			"loop": true,
+			"bones": {
+				"waist": {
+					"position": [0, "v.main_vertical/2", 0]
+				},
+				"head": {
+					"rotation": ["v.main_vertical*5", 0, 0],
+					"position": [0, "v.main_vertical/2", 0]
+				},
+				"right_leg": {
+					"position": [0, "-v.main_vertical/2", 0]
+				},
+				"left_leg": {
+					"position": [0, "-v.main_vertical/2", 0]
+				},
+				"left_arm": {
+					"rotation": ["v.main_vertical*5", 0, 0],
+					"position": [0, "-v.main_vertical/2", 0]
+				},
+				"right_arm": {
+					"rotation": ["v.main_vertical*5", 0, 0],
+					"position": [0, "-v.main_vertical/2", 0]
+				}
+			}
+		},
+		"animation.ots_hotem.iron_golem.idle": {
+			"loop": true,
+			"bones": {
+				"waist": {
+					"rotation": ["math.sin(q.anim_time*96)*2.5", 0, "math.cos(q.anim_time*96/2)*1"],
+					"position": [0, "-math.sin(q.anim_time*96)*0.25", 0]
+				},
+				"left_arm": {
+					"rotation": ["-math.sin(q.anim_time*96)*5", 0, "-math.cos(q.anim_time*96)*2.5-2.5"]
+				},
+				"right_arm": {
+					"rotation": ["-math.sin(q.anim_time*96)*5", 0, "math.cos(q.anim_time*96)*2.5+2.5"]
+				},
+				"head": {
+					"rotation": ["-math.sin(q.anim_time*96+50)*2.5", 0, "math.cos(q.anim_time*96/2+50)*2"],
+					"position": [0, "-math.sin(q.anim_time*96-50)*0.25", 0]
+				}
+			}
+		},
+		"animation.ots_hotem.iron_golem.idle_water": {
+			"loop": true,
+			"bones": {
+				"waist": {
+					"rotation": [0, "-math.cos(q.anim_time*387/2)*5", 0],
+					"position": [0, "math.sin(q.anim_time*387/2)*1", 0]
+				},
+				"left_arm": {
+					"rotation": ["-math.cos(q.anim_time*387/2)*5", 0, "-math.sin(q.anim_time*387/2)*5-15"],
+					"position": [0, "-math.sin(q.anim_time*387/2)*1", 0]
+				},
+				"right_arm": {
+					"rotation": ["math.cos(q.anim_time*387/2)*5", 0, "-math.sin(q.anim_time*387/2)*5+15"],
+					"position": [0, "-math.sin(q.anim_time*387/2)*1", 0]
+				},
+				"head": {
+					"rotation": [0, "math.cos(q.anim_time*387/2)*5", 0]
+				},
+				"right_leg": {
+					"rotation": ["math.cos(q.anim_time*387/2)*15", 0, "-math.sin(q.anim_time*387/2)*5+5"],
+					"position": [0, "math.sin(q.anim_time*387/2)*1", 0]
+				},
+				"left_leg": {
+					"rotation": ["math.cos(q.anim_time*387/2)*15", 0, "math.sin(q.anim_time*387/2)*5-5"],
+					"position": [0, "math.sin(q.anim_time*387/2)*1", 0]
+				}
+			}
+		},
+		"animation.ots_hotem.iron_golem.move": {
+			"loop": true,
+			"anim_time_update": "v.update_time_moving",
+			"bones": {
+				"waist": {
+					"rotation": ["math.cos(q.anim_time*387)*5", "-math.sin(q.anim_time*387)*15", 0],
+					"position": [0, "-math.sin(q.anim_time*387*2)*2", 0]
+				},
+				"left_arm": {
+					"rotation": ["math.cos(q.anim_time*387)*60", 0, 0]
+				},
+				"right_arm": {
+					"rotation": ["-math.cos(q.anim_time*387)*60", 0, 0]
+				},
+				"head": {
+					"rotation": ["-math.cos(q.anim_time*387)*5", "math.sin(q.anim_time*387)*15", "math.sin(q.anim_time*387)*5"],
+					"position": [0, "math.cos(q.anim_time*387*2)*0.5", 0]
+				},
+				"right_leg": {
+					"rotation": ["math.cos(q.anim_time*387-25)*60", 0, 0],
+					"position": [0, "math.sin(q.anim_time*387)*2+1", "math.cos(q.anim_time*387)*1"]
+				},
+				"left_leg": {
+					"rotation": ["-math.cos(q.anim_time*387-25)*60", 0, 0],
+					"position": [0, "-math.sin(q.anim_time*387)*2+1", "-math.cos(q.anim_time*387)*1"]
+				}
+			}
+		},
+		"animation.ots_hotem.iron_golem.attack": {
+			"animation_length": 0.4,
+			"bones": {
+				"waist": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.05": {
+							"pre": [15, 0, 0],
+							"post": [15, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.15": {
+							"post": [-15, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": [0, 0, 0]
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.05": {
+							"pre": [-45, 22.5, 0],
+							"post": [-45, 22.5, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.15": {
+							"post": [-135, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.25": {
+							"post": [-135, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": [0, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.05": {
+							"pre": [0, 0, -4],
+							"post": [0, 0, -4],
+							"lerp_mode": "catmullrom"
+						},
+						"0.25": {
+							"post": [0, 0, -4],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": [0, 0, 0]
+					}
+				},
+				"right_arm": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.05": {
+							"pre": [-45, -22.5, 0],
+							"post": [-45, -22.5, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.15": {
+							"post": [-135, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.25": {
+							"post": [-135, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": [0, 0, 0]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"0.05": {
+							"pre": [0, 0, -4],
+							"post": [0, 0, -4],
+							"lerp_mode": "catmullrom"
+						},
+						"0.25": {
+							"post": [0, 0, -4],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": [0, 0, 0]
+					}
+				},
+				"head": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.05": {
+							"pre": [15, 0, 0],
+							"post": [15, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.15": {
+							"post": [-15, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.4": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.ots_hotem.iron_golem.raise": {
+			"loop": true,
+			"bones": {
+				"right_arm": {
+					"rotation": ["-80+q.target_x_rotation", "-15+math.clamp(q.target_y_rotation,-30,30)", 0],
+					"position": [0, -1, -4]
+				}
+			}
+		}
+	}
+}

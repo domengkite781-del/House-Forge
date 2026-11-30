@@ -1,0 +1,1074 @@
+{
+    "format_version": "1.26.0",
+    "animation_controllers": {
+        "controller.animation.ots_hotem.ui.number": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "variables": {
+                        "num_step": {
+                            "input": 0
+                        },
+                        "num1": {"input": 1},
+                        "num2": {"input": 1},
+                        "num3": {"input": 1},
+                        "num4": {"input": 1},
+                        "num5": {"input": 1},
+                        "num6": {"input": 1},
+                        "num7": {"input": 0},
+                        "num8": {"input": 0},
+                        "num9": {"input": 0},
+                        "num10": {"input": 0},
+                        "num11": {"input": 0},
+                        "num12": {"input": 0},
+                        "num13": {"input": 0},
+                        "num14": {"input": 0},
+                        "num15": {"input": 0}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "step1": "v.current_select >= 21 && v.current_select <= 24"
+                        },
+                        {
+                            "step2": "v.current_select >= 25 && v.current_select <= 28"
+                        },
+                        {
+                            "step3": "v.current_select >= 29 && v.current_select <= 32"
+                        },
+                        {
+                            "step4": "v.current_select >= 33 && v.current_select <= 36"
+                        },
+                        {
+                            "step5": "v.current_select >= 37 && v.current_select <= 40"
+                        },
+                        {
+                            "step6": "v.current_select >= 41 && v.current_select <= 44"
+                        },
+                        {
+                            "step7": "v.current_select >= 45 && v.current_select <= 48"
+                        },
+                        {
+                            "step8": "v.current_select >= 49 && v.current_select <= 52"
+                        },
+                        {
+                            "step9": "v.current_select >= 53 && v.current_select <= 56"
+                        }
+                    ]
+                },
+                "step1": {
+                    "variables": {
+                        "num_step": {
+                            "input": 4.5
+                        },
+                        "num1": {"input": 0},
+                        "num2": {"input": 1},
+                        "num3": {"input": 1},
+                        "num4": {"input": 1},
+                        "num5": {"input": 1},
+                        "num6": {"input": 1},
+                        "num7": {"input": 1},
+                        "num8": {"input": 0},
+                        "num9": {"input": 0},
+                        "num10": {"input": 0},
+                        "num11": {"input": 0},
+                        "num12": {"input": 0},
+                        "num13": {"input": 0},
+                        "num14": {"input": 0},
+                        "num15": {"input": 0}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.current_select <= 8"
+                        },
+                        {
+                            "step2": "v.current_select >= 25 && v.current_select <= 28"
+                        },
+                        {
+                            "step3": "v.current_select >= 29 && v.current_select <= 32"
+                        },
+                        {
+                            "step4": "v.current_select >= 33 && v.current_select <= 36"
+                        },
+                        {
+                            "step5": "v.current_select >= 37 && v.current_select <= 40"
+                        },
+                        {
+                            "step6": "v.current_select >= 41 && v.current_select <= 44"
+                        },
+                        {
+                            "step7": "v.current_select >= 45 && v.current_select <= 48"
+                        },
+                        {
+                            "step8": "v.current_select >= 49 && v.current_select <= 52"
+                        },
+                        {
+                            "step9": "v.current_select >= 53 && v.current_select <= 56"
+                        }
+                    ]
+                },
+                "step2": {
+                    "variables": {
+                        "num_step": {
+                            "input": 9
+                        },
+                        "num1": {"input": 0},
+                        "num2": {"input": 0},
+                        "num3": {"input": 1},
+                        "num4": {"input": 1},
+                        "num5": {"input": 1},
+                        "num6": {"input": 1},
+                        "num7": {"input": 1},
+                        "num8": {"input": 1},
+                        "num9": {"input": 0},
+                        "num10": {"input": 0},
+                        "num11": {"input": 0},
+                        "num12": {"input": 0},
+                        "num13": {"input": 0},
+                        "num14": {"input": 0},
+                        "num15": {"input": 0}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.current_select >= 1 && v.current_select <= 4"
+                        },
+                        {
+                            "step1": "v.current_select >= 9 && v.current_select <= 12"
+                        },
+                        {
+                            "step3": "v.current_select >= 29 && v.current_select <= 32"
+                        },
+                        {
+                            "step4": "v.current_select >= 33 && v.current_select <= 36"
+                        },
+                        {
+                            "step5": "v.current_select >= 37 && v.current_select <= 40"
+                        },
+                        {
+                            "step6": "v.current_select >= 41 && v.current_select <= 44"
+                        },
+                        {
+                            "step7": "v.current_select >= 45 && v.current_select <= 48"
+                        },
+                        {
+                            "step8": "v.current_select >= 49 && v.current_select <= 52"
+                        },
+                        {
+                            "step9": "v.current_select >= 53 && v.current_select <= 56"
+                        }
+                    ]
+                },
+                "step3": {
+                    "variables": {
+                        "num_step": {
+                            "input": 13.5
+                        },
+                        "num1": {"input": 0},
+                        "num2": {"input": 0},
+                        "num3": {"input": 0},
+                        "num4": {"input": 1},
+                        "num5": {"input": 1},
+                        "num6": {"input": 1},
+                        "num7": {"input": 1},
+                        "num8": {"input": 1},
+                        "num9": {"input": 1},
+                        "num10": {"input": 0},
+                        "num11": {"input": 0},
+                        "num12": {"input": 0},
+                        "num13": {"input": 0},
+                        "num14": {"input": 0},
+                        "num15": {"input": 0}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.current_select >= 1 && v.current_select <= 4"
+                        },
+                        {
+                            "step2": "v.current_select >= 13 && v.current_select <= 16"
+                        },
+                        {
+                            "step4": "v.current_select >= 33 && v.current_select <= 36"
+                        },
+                        {
+                            "step5": "v.current_select >= 37 && v.current_select <= 40"
+                        },
+                        {
+                            "step6": "v.current_select >= 41 && v.current_select <= 44"
+                        },
+                        {
+                            "step7": "v.current_select >= 45 && v.current_select <= 48"
+                        },
+                        {
+                            "step8": "v.current_select >= 49 && v.current_select <= 52"
+                        },
+                        {
+                            "step9": "v.current_select >= 53 && v.current_select <= 56"
+                        }
+                    ]
+                },
+                "step4": {
+                    "variables": {
+                        "num_step": {
+                            "input": 18
+                        },
+                        "num1": {"input": 0},
+                        "num2": {"input": 0},
+                        "num3": {"input": 0},
+                        "num4": {"input": 0},
+                        "num5": {"input": 1},
+                        "num6": {"input": 1},
+                        "num7": {"input": 1},
+                        "num8": {"input": 1},
+                        "num9": {"input": 1},
+                        "num10": {"input": 1},
+                        "num11": {"input": 0},
+                        "num12": {"input": 0},
+                        "num13": {"input": 0},
+                        "num14": {"input": 0},
+                        "num15": {"input": 0}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.current_select >= 1 && v.current_select <= 4"
+                        },
+                        {
+                            "step3": "v.current_select >= 17 && v.current_select <= 20"
+                        },
+                        {
+                            "step5": "v.current_select >= 37 && v.current_select <= 40"
+                        },
+                        {
+                            "step6": "v.current_select >= 41 && v.current_select <= 44"
+                        },
+                        {
+                            "step7": "v.current_select >= 45 && v.current_select <= 48"
+                        },
+                        {
+                            "step8": "v.current_select >= 49 && v.current_select <= 52"
+                        },
+                        {
+                            "step9": "v.current_select >= 53 && v.current_select <= 56"
+                        }
+                    ]
+                },
+                "step5": {
+                    "variables": {
+                        "num_step": {
+                            "input": 22.5
+                        },
+                        "num1": {"input": 0},
+                        "num2": {"input": 0},
+                        "num3": {"input": 0},
+                        "num4": {"input": 0},
+                        "num5": {"input": 0},
+                        "num6": {"input": 1},
+                        "num7": {"input": 1},
+                        "num8": {"input": 1},
+                        "num9": {"input": 1},
+                        "num10": {"input": 1},
+                        "num11": {"input": 1},
+                        "num12": {"input": 0},
+                        "num13": {"input": 0},
+                        "num14": {"input": 0},
+                        "num15": {"input": 0}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.current_select >= 1 && v.current_select <= 4"
+                        },
+                        {
+                            "step4": "v.current_select >= 21 && v.current_select <= 24"
+                        },
+                        {
+                            "step6": "v.current_select >= 41 && v.current_select <= 44"
+                        },
+                        {
+                            "step7": "v.current_select >= 45 && v.current_select <= 48"
+                        },
+                        {
+                            "step8": "v.current_select >= 49 && v.current_select <= 52"
+                        },
+                        {
+                            "step9": "v.current_select >= 53 && v.current_select <= 56"
+                        }
+                    ]
+                },
+                "step6": {
+                    "variables": {
+                        "num_step": {
+                            "input": 27
+                        },
+                        "num1": {"input": 0},
+                        "num2": {"input": 0},
+                        "num3": {"input": 0},
+                        "num4": {"input": 0},
+                        "num5": {"input": 0},
+                        "num6": {"input": 0},
+                        "num7": {"input": 1},
+                        "num8": {"input": 1},
+                        "num9": {"input": 1},
+                        "num10": {"input": 1},
+                        "num11": {"input": 1},
+                        "num12": {"input": 1},
+                        "num13": {"input": 0},
+                        "num14": {"input": 0},
+                        "num15": {"input": 0}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.current_select >= 1 && v.current_select <= 4"
+                        },
+                        {
+                            "step5": "v.current_select >= 25 && v.current_select <= 28"
+                        },
+                        {
+                            "step7": "v.current_select >= 45 && v.current_select <= 48"
+                        },
+                        {
+                            "step8": "v.current_select >= 49 && v.current_select <= 52"
+                        },
+                        {
+                            "step9": "v.current_select >= 53 && v.current_select <= 56"
+                        }
+                    ]
+                },
+                "step7": {
+                    "variables": {
+                        "num_step": {
+                            "input": 31.5
+                        },
+                        "num1": {"input": 0},
+                        "num2": {"input": 0},
+                        "num3": {"input": 0},
+                        "num4": {"input": 0},
+                        "num5": {"input": 0},
+                        "num6": {"input": 0},
+                        "num7": {"input": 0},
+                        "num8": {"input": 1},
+                        "num9": {"input": 1},
+                        "num10": {"input": 1},
+                        "num11": {"input": 1},
+                        "num12": {"input": 1},
+                        "num13": {"input": 1},
+                        "num14": {"input": 0},
+                        "num15": {"input": 0}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.current_select >= 1 && v.current_select <= 4"
+                        },
+                        {
+                            "step6": "v.current_select >= 29 && v.current_select <= 32"
+                        },
+                        {
+                            "step8": "v.current_select >= 49 && v.current_select <= 52"
+                        },
+                        {
+                            "step9": "v.current_select >= 53 && v.current_select <= 56"
+                        }
+                    ]
+                },
+                "step8": {
+                    "variables": {
+                        "num_step": {
+                            "input": 36
+                        },
+                        "num1": {"input": 0},
+                        "num2": {"input": 0},
+                        "num3": {"input": 0},
+                        "num4": {"input": 0},
+                        "num5": {"input": 0},
+                        "num6": {"input": 0},
+                        "num7": {"input": 0},
+                        "num8": {"input": 0},
+                        "num9": {"input": 1},
+                        "num10": {"input": 1},
+                        "num11": {"input": 1},
+                        "num12": {"input": 1},
+                        "num13": {"input": 1},
+                        "num14": {"input": 1},
+                        "num15": {"input": 0}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.current_select >= 1 && v.current_select <= 4"
+                        },
+                        {
+                            "step7": "v.current_select >= 33 && v.current_select <= 36"
+                        },
+                        {
+                            "step9": "v.current_select >= 53 && v.current_select <= 56"
+                        }
+                    ]
+                },
+                "step9": {
+                    "variables": {
+                        "num_step": {
+                            "input": 40.5
+                        },
+                        "num1": {"input": 0},
+                        "num2": {"input": 0},
+                        "num3": {"input": 0},
+                        "num4": {"input": 0},
+                        "num5": {"input": 0},
+                        "num6": {"input": 0},
+                        "num7": {"input": 0},
+                        "num8": {"input": 0},
+                        "num9": {"input": 0},
+                        "num10": {"input": 1},
+                        "num11": {"input": 1},
+                        "num12": {"input": 1},
+                        "num13": {"input": 1},
+                        "num14": {"input": 1},
+                        "num15": {"input": 1}
+                    },
+                    "animations": [
+                        "number"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.current_select >= 1 && v.current_select <= 4"
+                        },
+                        {
+                            "step8": "v.current_select >= 37 && v.current_select <= 40"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.builder_table.ui.fade": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "variables": {
+                        "fade_up": {
+                            "input": 0
+                        },
+                        "fade_down": {
+                            "input": 0
+                        }
+                    },
+                    "transitions": [
+                        //builder_table
+                        {
+                            "in_single": "v.in_single"
+                        },
+                        {
+                            "in_mega": "v.in_mega"
+                        },
+                        {
+                            "in_environment": "v.in_environment"
+                        },
+                        {
+                            "in_build_misc": "v.in_build_misc"
+                        }
+                    ]
+                },
+                "in_single": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_single"
+                        }
+                    ]
+                },
+                "in_mega": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_mega"
+                        }
+                    ]
+                },
+                "in_environment": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_environment"
+                        }
+                    ]
+                },
+                "in_build_misc": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_build_misc"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.plot_table.ui.fade": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "variables": {
+                        "fade_up": {
+                            "input": 0
+                        },
+                        "fade_down": {
+                            "input": 0
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "in_secondhouse": "v.in_secondhouse"
+                        },
+                        {
+                            "in_yard": "v.in_yard"
+                        },
+                        {
+                            "in_crop": "v.in_crop"
+                        },
+                        {
+                            "in_animal": "v.in_animal"
+                        },
+                        {
+                            "in_workshop": "v.in_workshop"
+                        },
+                        {
+                            "in_plot_misc": "v.in_plot_misc"
+                        }
+                    ]
+                },
+                "in_secondhouse": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_secondhouse"
+                        }
+                    ]
+                },
+                "in_yard": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_yard"
+                        }
+                    ]
+                },
+                "in_crop": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_crop"
+                        }
+                    ]
+                },
+                "in_animal": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_animal"
+                        }
+                    ]
+                },
+                "in_workshop": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_workshop"
+                        }
+                    ]
+                },
+                "in_plot_misc": {
+                    "variables": {
+                        "fade_up": {
+                            "input": "v.num_step >= 4.5 && v.num_step <= 40.5 ? 1 : 0"
+                        },
+                        "fade_down": {
+                            "input": "v.num_step >= 0 && v.num_step <= 40.5 ? 1 : 0"
+                        }
+                    },
+                    "transitions": [
+                        {
+                            "default": "!v.in_plot_misc"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.ui.button.select": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "variables": {
+                        "temp_menu_select": {"input": "v.main_menu_select"},
+                        "temp_button_select": {"input": "v.current_select"},
+                        "temp_sub_slot_menu_select": {"input": "v.sub_slot_menu_select"}
+                    },
+                    "animations": [
+                        "button.select",
+                        "img.select",
+                        {
+                            "menu.select1": "v.menu == 'single' || v.menu == 'secondhouse'"
+                        },
+                        {
+                            "menu.select2": "v.menu == 'mega' || v.menu == 'yard'"
+                        },
+                        {
+                            "menu.select3": "v.menu == 'environment' || v.menu == 'crop'"
+                        },
+                        {
+                            "menu.select4": "v.menu == 'build_misc' || v.menu == 'animal'"
+                        },
+                        {
+                            "menu.select5": "v.menu == 'workshop'"
+                        },
+                        {
+                            "menu.select6": "v.menu == 'plot_misc'"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "menu.select": "v.temp_menu_select != v.main_menu_select"
+                        },
+                        {
+                            "button.select": "v.temp_button_select != v.current_select"
+                        },
+                        {
+                            "sub_slot_menu.select": "v.temp_sub_slot_menu_select != v.sub_slot_menu_select"
+                        }
+                    ]
+                },
+                "menu.select": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                },
+                "button.select": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                },
+                "sub_slot_menu.select": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.ui.confirm_menu.start": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "confirm_menu.idle"
+                    ],
+                    "transitions": [
+                        {
+                            "confirm_menu": "v.in_confirm || v.in_cancel"
+                        },
+                        {
+                            "done_menu": "(v.in_done || v.in_remove) && v.on_ui"
+                        }
+                    ]
+                },
+                "confirm_menu": {
+                    "animations": [
+                        "confirm_menu.setup",
+                        "confirm_menu.idle"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!v.in_confirm && !v.in_cancel"
+                        }
+                    ]
+                },
+                "done_menu": {
+                    "animations": [
+                        "confirm_menu.setup",
+                        "confirm_menu.idle"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "(!v.in_done && !v.in_remove) || !v.on_ui"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.ui.confirm_menu.select": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "variables": {
+                        "temp_confirm_menu_select": {"input": "v.confirm_menu_select"}
+                    },
+                    "animations": [
+                        {
+                            "confirm_menu.button.select": "v.confirm_menu"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "confirm_menu.select": "v.temp_confirm_menu_select != v.confirm_menu_select"
+                        }
+                    ]
+                },
+                "confirm_menu.select": {
+                    "transitions": [
+                        {
+                            "default": "1.0"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.chicken.main_menu": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "chicken.main_menu.setup",
+                        "chicken.main_menu.idle"
+                    ],
+                    "transitions": [
+                        {
+                            "select": "v.temp_menu_select != v.main_menu_select"
+                        }
+                    ],
+                    "blend_transition": 0.1
+                },
+                "select": {
+                    "animations": [
+                        "chicken.main_menu.setup",
+                        "chicken.main_menu.select"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ],
+                    "blend_transition": 1
+                }
+            }
+        },
+        "controller.animation.ots_hotem.chicken.slot_menu": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "chicken.slot_menu.setup",
+                        "chicken.slot_menu.idle"
+                    ],
+                    "transitions": [
+                        {
+                            "select1": "v.temp_button_select != v.current_select && math.random_integer(1, 5) == 1"
+                        },
+                        {
+                            "select2": "v.temp_button_select != v.current_select && math.random_integer(1, 5) == 2"
+                        },
+                        {
+                            "select3": "v.temp_button_select != v.current_select && math.random_integer(1, 5) == 3"
+                        }
+                    ]
+                },
+                "select1": {
+                    "animations": [
+                        "chicken.slot_menu.setup",
+                        "chicken.slot_menu.select1"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ],
+                    "blend_transition": 1.5
+                },
+                "select2": {
+                    "animations": [
+                        "chicken.slot_menu.setup",
+                        "chicken.slot_menu.select2"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ],
+                    "blend_transition": 0.5
+                },
+                "select3": {
+                    "animations": [
+                        "chicken.slot_menu.setup",
+                        "chicken.slot_menu.select3"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ],
+                    "blend_via_shortest_path": true
+                }
+            }
+        },
+        "controller.animation.ots_hotem.chicken.sub_slot_menu": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "chicken.sub_slot_menu.setup"
+                    ],
+                    "transitions": [
+                        {
+                            "build": "v.menu == 'build'"
+                        },
+                        {
+                            "cancel": "v.menu == 'cancel'"
+                        }
+                    ]
+                },
+                "build": {
+                    "animations": [
+                        "chicken.sub_slot_menu.setup",
+                        "chicken.sub_slot_menu.yes"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!v.sub_slot_menu"
+                        },
+                        {
+                            "cancel": "v.menu == 'cancel'"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "cancel": {
+                    "animations": [
+                        "chicken.sub_slot_menu.setup",
+                        "chicken.sub_slot_menu.no",
+                        "chicken.sub_slot_menu.no.math"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!v.sub_slot_menu"
+                        },
+                        {
+                            "build": "v.menu == 'build'"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                }
+            }
+        },
+        "controller.animation.ots_hotem.chicken.done_remove_menu": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "chicken.slot_menu.setup",
+                        "chicken.slot_menu.idle"
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.allay.main_menu": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "allay.main_menu.setup",
+                        "allay.main_menu.lookat"
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.allay.slot_menu": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "allay.slot_menu.setup"
+                    ],
+                    "transitions": [
+                        {
+                            "select1": "v.temp_button_select != v.current_select && math.random_integer(1, 5) == 1"
+                        },
+                        {
+                            "select2": "v.temp_button_select != v.current_select && math.random_integer(1, 5) == 2"
+                        },
+                        {
+                            "select3": "v.temp_button_select != v.current_select && math.random_integer(1, 5) == 3"
+                        }
+                    ]
+                },
+                "select1": {
+                    "animations": [
+                        "allay.slot_menu.setup",
+                        "allay.slot_menu.select1"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "select2": {
+                    "animations": [
+                        "allay.slot_menu.setup",
+                        "allay.slot_menu.select2"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "select3": {
+                    "animations": [
+                        "allay.slot_menu.setup",
+                        "allay.slot_menu.select3"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.allay.sub_slot_menu": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "allay.sub_slot_menu.setup"
+                    ],
+                    "transitions": [
+                        {
+                            "build": "v.menu == 'build'"
+                        },
+                        {
+                            "cancel": "v.menu == 'cancel'"
+                        }
+                    ]
+                },
+                "build": {
+                    "animations": [
+                        "allay.sub_slot_menu.setup",
+                        "allay.sub_slot_menu.yes"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!v.sub_slot_menu"
+                        },
+                        {
+                            "cancel": "v.menu == 'cancel'"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "cancel": {
+                    "animations": [
+                        "allay.sub_slot_menu.setup",
+                        "allay.sub_slot_menu.no"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!v.sub_slot_menu"
+                        },
+                        {
+                            "build": "v.menu == 'build'"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                }
+            }
+        }
+    }
+}

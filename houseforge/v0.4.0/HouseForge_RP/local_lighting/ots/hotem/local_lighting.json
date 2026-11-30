@@ -1,0 +1,9 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:local_light_settings": {
+        "ots_hotem:preview_lantern": {
+            "light_color": "#ffbe7e",
+            "light_type": "static_light"
+        }
+    }
+}

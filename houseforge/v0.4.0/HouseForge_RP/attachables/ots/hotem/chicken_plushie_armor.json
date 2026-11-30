@@ -1,0 +1,50 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "ots_hotem:chicken_plushie_armor",
+            "item": {
+                "ots_hotem:chicken_plushie": "q.is_owner_identifier_any('minecraft:player')"
+            },
+            "geometry": {
+                "default": "geometry.ots_hotem.chicken_plushie_armor.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/chicken"
+            },
+            "materials": {
+                "default": "entity_emissive_alpha",
+                "light": "ots_hotem.light",
+                "outline": "ots_hotem.outline_alphatest"
+            },
+            "animations": {
+                "offset": "animation.armor.helmet.offset",
+                "idle": "animation.ots_hotem.chicken_plushie_armor.idle",
+                // "move": "animation.ots_hotem.chicken_plushie_armor.move",
+                "setup": "animation.ots_hotem.chicken_plushie_armor.setup"
+            },
+            "scripts": {
+                "parent_setup": "v.helmet_layer_visible = 0.0;",
+                "initialize": [
+                    "v.smooth_vertical = 0;",
+                    "v.main_vertical = 0;"
+                ],
+                "pre_animation": [
+                    "v.smooth_vertical = math.ease_in_out_sine(v.smooth_vertical,q.vertical_speed,1);",
+                    "v.main_vertical = v.main_vertical+(math.clamp(v.smooth_vertical,-5,5)-v.main_vertical)/10;"
+                ],
+                "animate": [
+                    "offset",
+                    "idle",
+                    "setup"
+                    // {
+                    //     "move": "q.modified_move_speed"
+                    // }
+                ]
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem.chicken_plushie_armor"
+            ]
+        }
+    }
+}

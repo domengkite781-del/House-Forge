@@ -1,0 +1,37 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "ots_hotem:village_tree_6_st"
+    },
+    "structure_name": "ots_hotem:village_tree_6",
+    "adjustment_radius": 0,
+    "facing_direction": "random",
+    "constraints": {
+      "grounded": {},
+      "unburied": {},
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:dirt_with_roots",
+          "minecraft:podzol",
+          "minecraft:oak_log",
+          "minecraft:andesite",
+          "minecraft:calcite",
+          "minecraft:andesite_slab",
+          "minecraft:oak_leaves",
+          "minecraft:birch_leaves",
+          "minecraft:short_grass",
+          "minecraft:leaf_litter",
+          "minecraft:fern",
+          "minecraft:bush",
+          "minecraft:tall_grass",
+          "minecraft:grass_block",
+          "minecraft:moss_block"
+        ]
+      }
+    }
+  }
+}

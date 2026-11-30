@@ -1,0 +1,33 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.ots_hotem.fly_allay_tree.anim1": {
+			"loop": true,
+			"bones": {
+				"allay": {
+					"rotation": ["-math.sin(q.anim_time*387)*5", 0, 0],
+					"position": [0, "math.cos(q.anim_time*387)*1", 0]
+				},
+				"allay_body": {
+					"rotation": ["-math.cos(q.anim_time*387)*5+45", 0, 0]
+				},
+				"allay_right_arm": {
+					"rotation": [-67.5, 22.5, 15]
+				},
+				"allay_left_arm": {
+					"rotation": [-67.5, -22.5, -15]
+				},
+				"allay_left_wing": {
+					"rotation": [15, "-math.sin(q.anim_time*387*3)*30+45", 30]
+				},
+				"allay_right_wing": {
+					"rotation": [15, "math.sin(q.anim_time*387*3)*30-45", -30]
+				},
+				"allay_block": {
+					"rotation": [0, 0, 0],
+					"position": [0, 2, -2]
+				}
+			}
+		}
+	}
+}

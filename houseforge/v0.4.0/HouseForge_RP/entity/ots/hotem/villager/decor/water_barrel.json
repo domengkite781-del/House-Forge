@@ -1,0 +1,24 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:water_barrel",
+            "geometry": {
+                "default": "geometry.ots_hotem.water_barrel.geo",
+                "water": "geometry.ots_hotem.water_barrel_water.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/water_barrel",
+                "water": "textures/ots/hotem/entity/villager/water_still"
+            },
+            "materials": {
+                "default": "entity_alphatest",
+                "water": "ots_hotem.flat_blend_animated"
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem",
+                "controller.render.ots_hotem.water_barrel.water"
+            ]
+        }
+    }
+}

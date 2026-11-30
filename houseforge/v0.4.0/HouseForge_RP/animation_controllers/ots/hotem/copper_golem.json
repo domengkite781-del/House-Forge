@@ -1,0 +1,96 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.ots_hotem.copper_golem.moving": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "variables": {
+                        "update_time_moving": {
+                            "input": "((q.modified_distance_moved/30) + (q.delta_time + q.anim_time))*1"
+                        },
+                        "move_speed": {
+                            "input": "q.modified_move_speed",
+                            "remap_curve": {
+                                "0.0": 2.5,
+                                "0.5": 1.5,
+                                "0.75": 1.5,
+                                "1.0": 1
+                            }
+                        }
+                    },
+                    "animations": [
+                        {
+                            "move": "q.modified_move_speed * v.move_speed"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "in_air": "!q.is_on_ground"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "in_air": {
+                    "transitions": [
+                        {
+                            "default": "q.is_on_ground"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                }
+            }
+        },
+        "controller.animation.ots_hotem.copper_golem.sleep": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "spin",
+                        "idle"
+                    ],
+                    "transitions": [
+                        {
+                            "sleep.start": "q.property('ots_hotem:copper_golem.sleep') && q.modified_move_speed <= 0.01"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "sleep.start": {
+                    "animations": [
+                        "sleep.start"
+                    ],
+                    "transitions": [
+                        {
+                            "sleep": "q.all_animations_finished"
+                        },
+                        {
+                            "default": "!q.property('ots_hotem:copper_golem.sleep')"
+                        }
+                    ]
+                },
+                "sleep": {
+                    "animations": [
+                        "sleep"
+                    ],
+                    "transitions": [
+                        {
+                            "sleep.stop": "!q.property('ots_hotem:copper_golem.sleep')"
+                        }
+                    ]
+                },
+                "sleep.stop": {
+                    "animations": [
+                        "sleep.stop"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ],
+                    "blend_transition": 0.5
+                }
+            }
+        }
+    }
+}

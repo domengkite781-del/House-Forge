@@ -1,0 +1,189 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.ots_hotem.all_copper_golem_hammer": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "anim1": "v.random_anim == 1"
+                        },
+                        {
+                            "anim2": "v.random_anim == 2"
+                        }
+                    ]
+                },
+                "anim1": {
+                    "animations": [
+                        "setup1"
+                    ],
+                    "transitions": [
+                        {
+                            "anim1.run": "math.random_integer(0, 200) == 1"
+                        }
+                    ]
+                },
+                "anim2": {
+                    "animations": [
+                        "setup2"
+                    ],
+                    "transitions": [
+                        {
+                            "anim2.run": "math.random_integer(0, 200) == 1"
+                        }
+                    ]
+                },
+                "anim1.run": {
+                    "animations": [
+                        "anim1"
+                    ],
+                    "transitions": [
+                        {
+                            "anim1": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "anim2.run": {
+                    "animations": [
+                        "anim2"
+                    ],
+                    "transitions": [
+                        {
+                            "anim2": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.all_copper_iron_golem_hammer.anim1": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "setup1"
+                    ],
+                    "transitions": [
+                        {
+                            "anim": "math.random_integer(0, 200) == 1"
+                        }
+                    ]
+                },
+                "anim": {
+                    "animations": [
+                        "anim1"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.all_copper_iron_golem_hammer.anim2": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "setup2"
+                    ],
+                    "transitions": [
+                        {
+                            "anim": "math.random_integer(0, 200) == 1"
+                        }
+                    ]
+                },
+                "anim": {
+                    "animations": [
+                        "anim2"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.all_villager_hammer": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "anim1": "v.random_anim == 1"
+                        },
+                        {
+                            "anim2": "v.random_anim == 2"
+                        }
+                    ]
+                },
+                "anim1": {
+                    "animations": [
+                        "setup1"
+                    ],
+                    "transitions": [
+                        {
+                            "anim1.run": "math.random_integer(0, 200) == 1"
+                        }
+                    ]
+                },
+                "anim2": {
+                    "animations": [
+                        "setup2"
+                    ],
+                    "transitions": [
+                        {
+                            "anim2.run": "math.random_integer(0, 200) == 1"
+                        }
+                    ]
+                },
+                "anim1.run": {
+                    "animations": [
+                        "anim1"
+                    ],
+                    "transitions": [
+                        {
+                            "anim1": "q.all_animations_finished"
+                        }
+                    ]
+                },
+                "anim2.run": {
+                    "animations": [
+                        "anim2"
+                    ],
+                    "transitions": [
+                        {
+                            "anim2": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.villager_block.parrot_fly": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "fly": "1.0"
+                        }
+                    ]
+                },
+                "fly": {
+                    "sound_effects": [
+                        {
+                            "effect": "mob.parrot.fly"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.state_time >= 0.5"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

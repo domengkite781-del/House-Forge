@@ -1,0 +1,31 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "ots_hotem:guidebook"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "BBB",
+            "BAB",
+            "BBB"
+        ],
+        "key": {
+            "A": {
+                "item": "minecraft:book"
+            },
+            "B": {
+                "tag": "minecraft:planks"
+            }
+        },
+        "result": {
+            "item": "ots_hotem:guidebook",
+            "count": 1
+        },
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        }
+    }
+}

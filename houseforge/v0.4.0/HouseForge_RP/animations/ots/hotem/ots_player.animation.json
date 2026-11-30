@@ -1,0 +1,16 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.ots_hotem.player.is_load": {
+			"animation_length": 100,
+			"bones": {
+				"root": {
+					"scale": 0
+				},
+				"head": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,68 @@
+{
+    "resource_pack_name": "pack.name",
+    "texture_name": "atlas.terrain",
+    "padding": 8,
+    "num_mip_levels": 4,
+    "texture_data": {
+        "ots_hotem:empty": {"textures":"textures/ots/hotem/block/empty"},
+        "ots_hotem:empty2": {"textures":"textures/ots/hotem/block/empty2"},
+        "ots_hotem:preview_block": {
+            "textures": {
+                "variations": [
+                    {"path":"textures/ots/hotem/block/preview_block_1", "weight":10},
+                    {"path":"textures/ots/hotem/block/preview_block_2", "weight":5}
+                ]
+            }
+        },
+        "ots_hotem:preview_dirt": {
+            "textures": {
+                "variations": [
+                    {"path":"textures/ots/hotem/block/preview_dirt_1", "weight":1},
+                    {"path":"textures/ots/hotem/block/preview_dirt_2", "weight":1},
+                    {"path":"textures/ots/hotem/block/preview_dirt_3", "weight":1}
+                ]
+            }
+        },
+        "ots_hotem:preview_glass": {
+            "textures": {
+                "variations": [
+                    {"path":"textures/ots/hotem/block/preview_glass_1", "weight":1},
+                    {"path":"textures/ots/hotem/block/preview_glass_2", "weight":1}
+                ]
+            }
+        },
+        "ots_hotem:preview_leaves": {
+            "textures": {
+                "variations": [
+                    {"path":"textures/ots/hotem/block/preview_leaves_1", "weight":1},
+                    {"path":"textures/ots/hotem/block/preview_leaves_2", "weight":1}
+                ]
+            }
+        },
+        "ots_hotem:preview_hard_block": {"textures":"textures/ots/hotem/block/preview_hard_block"},
+        "ots_hotem:preview_lantern": {"textures":"textures/ots/hotem/block/preview_lantern"},
+        "ots_hotem:builder_table": {"textures":"textures/ots/hotem/block/builder_table"},
+        "ots_hotem:plot_table": {"textures":"textures/ots/hotem/block/plot_table"},
+        "ots_hotem:construction_block": {"textures":"textures/ots/hotem/block/construction_block"},
+        "ots_hotem:construction_cloth": {"textures":"textures/ots/hotem/block/construction_cloth"},
+        "ots_hotem:construction_ladder": {"textures":"textures/ots/hotem/block/construction_ladder"},
+        "ots_hotem:construction_plank": {"textures":"textures/ots/hotem/block/construction_plank"},
+        "ots_hotem:construction_fence": {"textures":"textures/ots/hotem/block/construction_fence"},
+        "ots_hotem:villager_block_type1": {"textures":"textures/ots/hotem/block/type1"},
+        "ots_hotem:villager_block_type2": {"textures":"textures/ots/hotem/block/type2"},
+        "ots_hotem:villager_block_type3": {"textures":"textures/ots/hotem/block/type3"},
+        "ots_hotem:villager_block_type4": {"textures":"textures/ots/hotem/block/type4"},
+        "ots_hotem:villager_block_type5": {"textures":"textures/ots/hotem/block/type5"},
+        "ots_hotem:villager_block_type6": {"textures":"textures/ots/hotem/block/type6"},
+        "ots_hotem:villager_block_type7": {"textures":"textures/ots/hotem/block/type7"},
+        "ots_hotem:villager_block_type8": {"textures":"textures/ots/hotem/block/type8"},
+        "ots_hotem:villager_block_type9": {"textures":"textures/ots/hotem/block/type9"},
+        "ots_hotem:villager_block_type10": {"textures":"textures/ots/hotem/block/type10"},
+        "ots_hotem:villager_job_block_top": {"textures":"textures/ots/hotem/block/villager_job_block_top"},
+        "ots_hotem:villager_job_block_down": {"textures":"textures/ots/hotem/block/villager_job_block_down"},
+        "ots_hotem:villager_job_block_side": {"textures":"textures/ots/hotem/block/villager_job_block_side"},
+        "ots_hotem:villager_job_block_north": {"textures":"textures/ots/hotem/block/villager_job_block_north"},
+        "ots_hotem:villager_job_block_south": {"textures":"textures/ots/hotem/block/villager_job_block_south"},
+        "ots_hotem:chicken_plushie": {"textures":"textures/ots/hotem/block/chicken_plushie"}
+    }
+}

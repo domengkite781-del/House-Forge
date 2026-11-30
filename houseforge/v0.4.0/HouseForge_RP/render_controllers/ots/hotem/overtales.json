@@ -1,0 +1,1641 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ots_hotem": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0}
+    },
+    "controller.render.ots_hotem.chicken": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "light*": "Material.light"
+        },
+        {
+          "outline*": "Material.outline"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "part_visibility": [
+        {
+          "outer_outline*": false
+        }
+      ]
+    },
+    "controller.render.ots_hotem.chicken_plushie_armor": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "light*": "Material.light"
+        },
+        {
+          "outline*": "Material.outline"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0}
+    },
+    "controller.render.ots_hotem.allay": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "outer_outline*": false
+        }
+      ]
+    },
+    "controller.render.ots_hotem.plot_table_allay": {
+      "geometry": "Geometry.allay",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "outer_outline*": "Material.outline"
+        }
+      ],
+      "textures": [
+        "Texture.allay"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.builder_table_chicken": {
+      "geometry": "Geometry.chicken",
+      "materials": [
+        {
+          "*": "Material.chicken"
+        },
+        {
+          "light*": "Material.chicken_light"
+        },
+        {
+          "outline*": "Material.chicken_outline"
+        },
+        {
+          "outer_outline*": "Material.chicken_outer_outline"
+        }
+      ],
+      "textures": [
+        "Texture.chicken"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.builder_main": {
+      "geometry": "Geometry.builder_main",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_o*": "Material.outline"
+        },
+        {
+          "*_s*": "Material.select"
+        },
+        {
+          "*_opacity*": "Material.opacity"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        },
+        {
+          "main_menu*": "v.main_menu"
+        },
+        {
+          "slot_menu*": "v.slot_menu"
+        },
+        {
+          "confirm_menu*": "v.confirm_menu"
+        },
+        {
+          "main_menu_s_b1*": "v.main_menu_select == 1"
+        },
+        {
+          "main_menu_s_b2*": "v.main_menu_select == 2"
+        },
+        {
+          "main_menu_s_b3*": "v.main_menu_select == 3"
+        },
+        {
+          "main_menu_s_b4*": "v.main_menu_select == 4"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.builder_text_and_icon": {
+      "geometry": "Geometry.builder_text_and_icon",
+      "materials": [
+        {
+          "*": "v.confirm_menu ? Material.default : Material.text_and_icon"
+        },
+        {
+          "confirm_menu*": "Material.text_and_icon"
+        },
+        {
+          "*_o*": "Material.outline"
+        }
+      ],
+      "textures": [
+        "Texture.ui_text_and_icon"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        },
+        {
+          "main_menu*": "v.main_menu"
+        },
+        {
+          "slot_menu*": "v.slot_menu"
+        },
+        {
+          "confirm_menu*": "v.confirm_menu"
+        },
+        {
+          "main_menu_control_pc*": "v.main_menu && v.control == 1"
+        },
+        {
+          "main_menu_control_mobile*": "v.main_menu && v.control == 2"
+        },
+        {
+          "main_menu_control_console*": "v.main_menu && v.control == 3"
+        },
+        //title main
+        {
+          "builder": "v.main_menu || v.sub_slot_menu || v.done_menu"
+        },
+        //title slot
+        {
+          "single": "v.title == 1"
+        },
+        {
+          "mega": "v.title == 2"
+        },
+        {
+          "environment": "v.title == 3"
+        },
+        {
+          "build_misc": "v.title == 4"
+        },
+        //total number
+        {
+          "total1": "v.title == 1"
+        },
+        {
+          "total2": "v.title == 2"
+        },
+        {
+          "total3": "v.title == 3"
+        },
+        {
+          "total4": "v.title == 4"
+        }
+      ]
+    },
+    //================================================================================
+    "controller.render.ots_hotem.plot_main": {
+      "geometry": "Geometry.plot_main",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_o*": "Material.outline"
+        },
+        {
+          "*_s*": "Material.select"
+        },
+        {
+          "*_opacity*": "Material.opacity"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        },
+        {
+          "main_menu*": "v.main_menu"
+        },
+        {
+          "slot_menu*": "v.slot_menu"
+        },
+        {
+          "confirm_menu*": "v.confirm_menu"
+        },
+        {
+          "main_menu_s_b1*": "v.main_menu_select == 1"
+        },
+        {
+          "main_menu_s_b2*": "v.main_menu_select == 2"
+        },
+        {
+          "main_menu_s_b3*": "v.main_menu_select == 3"
+        },
+        {
+          "main_menu_s_b4*": "v.main_menu_select == 4"
+        },
+        {
+          "main_menu_s_b5*": "v.main_menu_select == 5"
+        },
+        {
+          "main_menu_s_b6*": "v.main_menu_select == 6"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.plot_text_and_icon": {
+      "geometry": "Geometry.plot_text_and_icon",
+      "materials": [
+        {
+          "*": "v.confirm_menu ? Material.default : Material.text_and_icon"
+        },
+        {
+          "confirm_menu*": "Material.text_and_icon"
+        },
+        {
+          "*_o*": "Material.outline"
+        }
+      ],
+      "textures": [
+        "Texture.ui_text_and_icon"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        },
+        {
+          "main_menu*": "v.main_menu"
+        },
+        {
+          "slot_menu*": "v.slot_menu"
+        },
+        {
+          "confirm_menu*": "v.confirm_menu"
+        },
+        {
+          "main_menu_control_pc*": "v.main_menu && v.control == 1"
+        },
+        {
+          "main_menu_control_mobile*": "v.main_menu && v.control == 2"
+        },
+        {
+          "main_menu_control_console*": "v.main_menu && v.control == 3"
+        },
+        //title main
+        {
+          "plot": "v.main_menu || v.sub_slot_menu || v.done_menu"
+        },
+        //title slot
+        {
+          "secondhouse": "v.title == 1"
+        },
+        {
+          "yard": "v.title == 2"
+        },
+        {
+          "crop": "v.title == 3"
+        },
+        {
+          "animal": "v.title == 4"
+        },
+        {
+          "workshop": "v.title == 5"
+        },
+        {
+          "plot_misc": "v.title == 6"
+        },
+        //total number
+        {
+          "total1": "v.title == 1"
+        },
+        {
+          "total2": "v.title == 2"
+        },
+        {
+          "total3": "v.title == 3"
+        },
+        {
+          "total4": "v.title == 4"
+        },
+        {
+          "total5": "v.title == 5"
+        },
+        {
+          "total6": "v.title == 6"
+        }
+      ]
+    },
+    //================================================================================
+    "controller.render.ots_hotem.ui_background": {
+      "geometry": "Geometry.ui_background",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_o*": "Material.outline"
+        },
+        {
+          "*_s*": "Material.select"
+        },
+        {
+          "*_opacity*": "Material.opacity"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        },
+        {
+          "main_frame_craft*": "v.main_menu"
+        },
+        {
+          "slot_frame_craft*": "v.slot_menu || v.sub_slot_menu"
+        },
+        {
+          "bar1": "v.bar >= 1"
+        },
+        {
+          "bar2": "v.bar >= 2"
+        },
+        {
+          "bar3": "v.bar >= 3"
+        },
+        {
+          "bar4": "v.bar >= 4"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.ui_background_b": {
+      "geometry": "Geometry.ui_background_b",
+      "materials": [
+        {
+          "*": "Material.ui_background_b"
+        }
+      ],
+      "textures": [
+        "Texture.ui_background_b"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "light_color_multiplier": "1+math.sin(q.life_time*50)*0.25",
+      "uv_anim": {
+        "scale": [1.2,1.2],
+        "offset": ["-q.life_time*0.02","q.life_time*0.02"]
+      }
+    },
+    "controller.render.ots_hotem.ui_main": {
+      "geometry": "Geometry.ui_main",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "*_o*": "Material.outline"
+        },
+        {
+          "*_s*": "Material.select"
+        },
+        {
+          "*_opacity*": "Material.opacity"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        },
+        {
+          "main_menu*": "v.main_menu"
+        },
+        {
+          "slot_menu*": "v.slot_menu"
+        },
+        {
+          "confirm_menu*": "v.confirm_menu"
+        },
+        {
+          "button*": "v.slot_menu && !v.sub_slot_menu"
+        },
+        {
+          "slot_menu_img*": "v.slot_menu || v.sub_slot_menu"
+        },
+        {
+          "slot_menu_back*": "v.slot_menu"
+        },
+        {
+          "slot_menu_flag_b*": "v.slot_menu || v.build_menu"
+        },
+        {
+          "slot_menu_flag_b_s": "v.slot_menu || v.menu == 'build'"
+        },
+        {
+          "slot_menu_select*": "v.slot_menu || v.sub_slot_menu"
+        },
+        {
+          "slot_menu_select_s": "v.slot_menu || v.menu == 'build'"
+        },
+        {
+          "slot_menu_cancel*": "v.sub_slot_menu"
+        },
+        {
+          "slot_menu_cancel_s": "v.menu == 'cancel'"
+        },
+        {
+          "slot_menu_mark*": "v.sub_slot_menu"
+        },
+        {
+          "slot_menu_mark_yes*": "v.menu == 'build'"
+        },
+        {
+          "slot_menu_mark_no*": "v.menu == 'cancel'"
+        },
+        {
+          "confirm_menu_confirm_s": "v.in_confirm || v.in_done"
+        },
+        {
+          "confirm_menu_cancel_s": "v.in_cancel || v.in_remove"
+        },
+        {
+          "slot_menu_b1": "v.slot_menu && v.total_all >= 1"
+        },
+        {
+          "slot_menu_b2": "v.slot_menu && v.total_all >= 2"
+        },
+        {
+          "slot_menu_b3": "v.slot_menu && v.total_all >= 3"
+        },
+        {
+          "slot_menu_b4": "v.slot_menu && v.total_all >= 4"
+        },
+        {
+          "slot_menu_b5": "v.slot_menu && v.total_all >= 5"
+        },
+        {
+          "slot_menu_b6": "v.slot_menu && v.total_all >= 6"
+        },
+        {
+          "slot_menu_b7": "v.slot_menu && v.total_all >= 7"
+        },
+        {
+          "slot_menu_b8": "v.slot_menu && v.total_all >= 8"
+        },
+        {
+          "slot_menu_b9": "v.slot_menu && v.total_all >= 9"
+        },
+        {
+          "slot_menu_b10": "v.slot_menu && v.total_all >= 10"
+        },
+        {
+          "slot_menu_b11": "v.slot_menu && v.total_all >= 11"
+        },
+        {
+          "slot_menu_b12": "v.slot_menu && v.total_all >= 12"
+        },
+        {
+          "slot_menu_b13": "v.slot_menu && v.total_all >= 13"
+        },
+        {
+          "slot_menu_b14": "v.slot_menu && v.total_all >= 14"
+        },
+        {
+          "slot_menu_b15": "v.slot_menu && v.total_all >= 15"
+        },
+        {
+          "slot_menu_b16": "v.slot_menu && v.total_all >= 16"
+        },
+        {
+          "slot_menu_b17": "v.slot_menu && v.total_all >= 17"
+        },
+        {
+          "slot_menu_b18": "v.slot_menu && v.total_all >= 18"
+        },
+        {
+          "slot_menu_b19": "v.slot_menu && v.total_all >= 19"
+        },
+        {
+          "slot_menu_b20": "v.slot_menu && v.total_all >= 20"
+        },
+        {
+          "slot_menu_b21": "v.slot_menu && v.total_all >= 21"
+        },
+        {
+          "slot_menu_b22": "v.slot_menu && v.total_all >= 22"
+        },
+        {
+          "slot_menu_b23": "v.slot_menu && v.total_all >= 23"
+        },
+        {
+          "slot_menu_b24": "v.slot_menu && v.total_all >= 24"
+        },
+        {
+          "slot_menu_b25": "v.slot_menu && v.total_all >= 25"
+        },
+        {
+          "slot_menu_b26": "v.slot_menu && v.total_all >= 26"
+        },
+        {
+          "slot_menu_b27": "v.slot_menu && v.total_all >= 27"
+        },
+        {
+          "slot_menu_b28": "v.slot_menu && v.total_all >= 28"
+        },
+        {
+          "slot_menu_b29": "v.slot_menu && v.total_all >= 29"
+        },
+        {
+          "slot_menu_b30": "v.slot_menu && v.total_all >= 30"
+        },
+        {
+          "slot_menu_b31": "v.slot_menu && v.total_all >= 31"
+        },
+        {
+          "slot_menu_b32": "v.slot_menu && v.total_all >= 32"
+        },
+        {
+          "slot_menu_b33": "v.slot_menu && v.total_all >= 33"
+        },
+        {
+          "slot_menu_b34": "v.slot_menu && v.total_all >= 34"
+        },
+        {
+          "slot_menu_b35": "v.slot_menu && v.total_all >= 35"
+        },
+        {
+          "slot_menu_b36": "v.slot_menu && v.total_all >= 36"
+        },
+        {
+          "slot_menu_b37": "v.slot_menu && v.total_all >= 37"
+        },
+        {
+          "slot_menu_b38": "v.slot_menu && v.total_all >= 38"
+        },
+        {
+          "slot_menu_b39": "v.slot_menu && v.total_all >= 39"
+        },
+        {
+          "slot_menu_b40": "v.slot_menu && v.total_all >= 40"
+        },
+        {
+          "slot_menu_b41": "v.slot_menu && v.total_all >= 41"
+        },
+        {
+          "slot_menu_b42": "v.slot_menu && v.total_all >= 42"
+        },
+        {
+          "slot_menu_b43": "v.slot_menu && v.total_all >= 43"
+        },
+        {
+          "slot_menu_b44": "v.slot_menu && v.total_all >= 44"
+        },
+        {
+          "slot_menu_b45": "v.slot_menu && v.total_all >= 45"
+        },
+        {
+          "slot_menu_b46": "v.slot_menu && v.total_all >= 46"
+        },
+        {
+          "slot_menu_b47": "v.slot_menu && v.total_all >= 47"
+        },
+        {
+          "slot_menu_b48": "v.slot_menu && v.total_all >= 48"
+        },
+        {
+          "slot_menu_b49": "v.slot_menu && v.total_all >= 49"
+        },
+        {
+          "slot_menu_b50": "v.slot_menu && v.total_all >= 50"
+        },
+        {
+          "slot_menu_b51": "v.slot_menu && v.total_all >= 51"
+        },
+        {
+          "slot_menu_b52": "v.slot_menu && v.total_all >= 52"
+        },
+        {
+          "slot_menu_b53": "v.slot_menu && v.total_all >= 53"
+        },
+        {
+          "slot_menu_b54": "v.slot_menu && v.total_all >= 54"
+        },
+        {
+          "slot_menu_b55": "v.slot_menu && v.total_all >= 55"
+        },
+        {
+          "slot_menu_b56": "v.slot_menu && v.total_all >= 56"
+        },
+        {
+          "slot_menu_b57": "v.slot_menu && v.total_all >= 57"
+        },
+        {
+          "slot_menu_b58": "v.slot_menu && v.total_all >= 58"
+        },
+        {
+          "slot_menu_b59": "v.slot_menu && v.total_all >= 59"
+        },
+        {
+          "slot_menu_b60": "v.slot_menu && v.total_all >= 60"
+        },
+        {
+          "slot_menu_s_b1*": "v.current_select == 1"
+        },
+        {
+          "slot_menu_s_b2*": "v.current_select == 2"
+        },
+        {
+          "slot_menu_s_b3*": "v.current_select == 3"
+        },
+        {
+          "slot_menu_s_b4*": "v.current_select == 4"
+        },
+        {
+          "slot_menu_s_b5*": "v.current_select == 5"
+        },
+        {
+          "slot_menu_s_b6*": "v.current_select == 6"
+        },
+        {
+          "slot_menu_s_b7*": "v.current_select == 7"
+        },
+        {
+          "slot_menu_s_b8*": "v.current_select == 8"
+        },
+        {
+          "slot_menu_s_b9*": "v.current_select == 9"
+        },
+        {
+          "slot_menu_s_b10*": "v.current_select == 10"
+        },
+        {
+          "slot_menu_s_b11*": "v.current_select == 11"
+        },
+        {
+          "slot_menu_s_b12*": "v.current_select == 12"
+        },
+        {
+          "slot_menu_s_b13*": "v.current_select == 13"
+        },
+        {
+          "slot_menu_s_b14*": "v.current_select == 14"
+        },
+        {
+          "slot_menu_s_b15*": "v.current_select == 15"
+        },
+        {
+          "slot_menu_s_b16*": "v.current_select == 16"
+        },
+        {
+          "slot_menu_s_b17*": "v.current_select == 17"
+        },
+        {
+          "slot_menu_s_b18*": "v.current_select == 18"
+        },
+        {
+          "slot_menu_s_b19*": "v.current_select == 19"
+        },
+        {
+          "slot_menu_s_b20*": "v.current_select == 20"
+        },
+        {
+          "slot_menu_s_b21*": "v.current_select == 21"
+        },
+        {
+          "slot_menu_s_b22*": "v.current_select == 22"
+        },
+        {
+          "slot_menu_s_b23*": "v.current_select == 23"
+        },
+        {
+          "slot_menu_s_b24*": "v.current_select == 24"
+        },
+        {
+          "slot_menu_s_b25*": "v.current_select == 25"
+        },
+        {
+          "slot_menu_s_b26*": "v.current_select == 26"
+        },
+        {
+          "slot_menu_s_b27*": "v.current_select == 27"
+        },
+        {
+          "slot_menu_s_b28*": "v.current_select == 28"
+        },
+        {
+          "slot_menu_s_b29*": "v.current_select == 29"
+        },
+        {
+          "slot_menu_s_b30*": "v.current_select == 30"
+        },
+        {
+          "slot_menu_s_b31*": "v.current_select == 31"
+        },
+        {
+          "slot_menu_s_b32*": "v.current_select == 32"
+        },
+        {
+          "slot_menu_s_b33*": "v.current_select == 33"
+        },
+        {
+          "slot_menu_s_b34*": "v.current_select == 34"
+        },
+        {
+          "slot_menu_s_b35*": "v.current_select == 35"
+        },
+        {
+          "slot_menu_s_b36*": "v.current_select == 36"
+        },
+        {
+          "slot_menu_s_b37*": "v.current_select == 37"
+        },
+        {
+          "slot_menu_s_b38*": "v.current_select == 38"
+        },
+        {
+          "slot_menu_s_b39*": "v.current_select == 39"
+        },
+        {
+          "slot_menu_s_b40*": "v.current_select == 40"
+        },
+        {
+          "slot_menu_s_b41*": "v.current_select == 41"
+        },
+        {
+          "slot_menu_s_b42*": "v.current_select == 42"
+        },
+        {
+          "slot_menu_s_b43*": "v.current_select == 43"
+        },
+        {
+          "slot_menu_s_b44*": "v.current_select == 44"
+        },
+        {
+          "slot_menu_s_b45*": "v.current_select == 45"
+        },
+        {
+          "slot_menu_s_b46*": "v.current_select == 46"
+        },
+        {
+          "slot_menu_s_b47*": "v.current_select == 47"
+        },
+        {
+          "slot_menu_s_b48*": "v.current_select == 48"
+        },
+        {
+          "slot_menu_s_b49*": "v.current_select == 49"
+        },
+        {
+          "slot_menu_s_b50*": "v.current_select == 50"
+        },
+        {
+          "slot_menu_s_b51*": "v.current_select == 51"
+        },
+        {
+          "slot_menu_s_b52*": "v.current_select == 52"
+        },
+        {
+          "slot_menu_s_b53*": "v.current_select == 53"
+        },
+        {
+          "slot_menu_s_b54*": "v.current_select == 54"
+        },
+        {
+          "slot_menu_s_b55*": "v.current_select == 55"
+        },
+        {
+          "slot_menu_s_b56*": "v.current_select == 56"
+        },
+        {
+          "slot_menu_s_b57*": "v.current_select == 57"
+        },
+        {
+          "slot_menu_s_b58*": "v.current_select == 58"
+        },
+        {
+          "slot_menu_s_b59*": "v.current_select == 59"
+        },
+        {
+          "slot_menu_s_b60*": "v.current_select == 60"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.ui_text_and_icon": {
+      "geometry": "Geometry.ui_text_and_icon",
+      "materials": [
+        {
+          "*": "v.confirm_menu ? Material.default : Material.text_and_icon"
+        },
+        {
+          "confirm_menu*": "Material.text_and_icon"
+        },
+        {
+          "*_o*": "Material.outline"
+        },
+        {
+          "slot_menu_n*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.ui_text_and_icon"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        },
+        {
+          "main_menu*": "v.main_menu"
+        },
+        {
+          "slot_menu*": "v.slot_menu"
+        },
+        {
+          "confirm_menu*": "v.confirm_menu"
+        },
+        {
+          "slot_menu_control_pc*": "((v.slot_menu || v.sub_slot_menu) && !v.confirm_menu) && v.control == 1"
+        },
+        {
+          "slot_menu_control_mobile*": "((v.slot_menu || v.sub_slot_menu) && !v.confirm_menu) && v.control == 2"
+        },
+        {
+          "slot_menu_control_console*": "((v.slot_menu || v.sub_slot_menu) && !v.confirm_menu) && v.control == 3"
+        },
+        {
+          "confirm_menu_control_pc*": "v.confirm_menu && v.control == 1"
+        },
+        {
+          "confirm_menu_control_mobile*": "v.confirm_menu && v.control == 2"
+        },
+        {
+          "confirm_menu_control_console*": "v.confirm_menu && v.control == 3"
+        },
+        {
+          "slot_menu_control_pc_back": "v.slot_menu && !v.confirm_menu && v.control == 1"
+        },
+        {
+          "slot_menu_control_mobile_back": "v.slot_menu && !v.confirm_menu && v.control == 2"
+        },
+        {
+          "slot_menu_control_console_back": "v.slot_menu && !v.confirm_menu && v.control == 3"
+        },
+        {
+          "num*": "v.slot_menu"
+        },
+        {
+          "pc*": "v.control == 1"
+        },
+        {
+          "mobile*": "v.control == 2"
+        },
+        {
+          "console*": "v.control == 3"
+        },
+        {
+          "*slot_menu_control_select*": "v.slot_menu"
+        },
+        {
+          "*slot_menu_control_build*": "v.build_menu"
+        },
+        {
+          "*slot_menu_control_cancel*": "v.build_menu"
+        },
+        {
+          "confirm_menu_control_text_select": "v.in_confirm || v.in_cancel"
+        },
+        {
+          "confirm_menu_control_text_done": "v.in_done || v.in_remove"
+        },
+        {
+          "confirm_menu_control_confirm": "v.in_confirm || v.in_cancel"
+        },
+        {
+          "confirm_menu_control_cancel": "v.in_confirm || v.in_cancel"
+        },
+        {
+          "confirm_menu_control_done": "v.in_done || v.in_remove"
+        },
+        {
+          "confirm_menu_control_remove": "v.in_done || v.in_remove"
+        },
+        {
+          "slot_menu_cost*": "v.slot_menu || v.build_menu"
+        },
+        {
+          "slot_menu_fade_up": "v.slot_menu && v.fade_up == 1"
+        },
+        {
+          "slot_menu_fade_down": "v.slot_menu && v.fade_down == 1"
+        },
+        {
+          "cost_free": "v.cost == 0 && (v.slot_menu || v.build_menu)"
+        },
+        {
+          "slot_menu_n1": "v.slot_menu && v.total_all >= 1"
+        },
+        {
+          "slot_menu_n2": "v.slot_menu && v.total_all >= 2"
+        },
+        {
+          "slot_menu_n3": "v.slot_menu && v.total_all >= 3"
+        },
+        {
+          "slot_menu_n4": "v.slot_menu && v.total_all >= 4"
+        },
+        {
+          "slot_menu_n5": "v.slot_menu && v.total_all >= 5"
+        },
+        {
+          "slot_menu_n6": "v.slot_menu && v.total_all >= 6"
+        },
+        {
+          "slot_menu_n7": "v.slot_menu && v.total_all >= 7"
+        },
+        {
+          "slot_menu_n8": "v.slot_menu && v.total_all >= 8"
+        },
+        {
+          "slot_menu_n9": "v.slot_menu && v.total_all >= 9"
+        },
+        {
+          "slot_menu_n10": "v.slot_menu && v.total_all >= 10"
+        },
+        {
+          "slot_menu_n11": "v.slot_menu && v.total_all >= 11"
+        },
+        {
+          "slot_menu_n12": "v.slot_menu && v.total_all >= 12"
+        },
+        {
+          "slot_menu_n13": "v.slot_menu && v.total_all >= 13"
+        },
+        {
+          "slot_menu_n14": "v.slot_menu && v.total_all >= 14"
+        },
+        {
+          "slot_menu_n15": "v.slot_menu && v.total_all >= 15"
+        },
+        {
+          "slot_menu_n16": "v.slot_menu && v.total_all >= 16"
+        },
+        {
+          "slot_menu_n17": "v.slot_menu && v.total_all >= 17"
+        },
+        {
+          "slot_menu_n18": "v.slot_menu && v.total_all >= 18"
+        },
+        {
+          "slot_menu_n19": "v.slot_menu && v.total_all >= 19"
+        },
+        {
+          "slot_menu_n20": "v.slot_menu && v.total_all >= 20"
+        },
+        {
+          "slot_menu_n21": "v.slot_menu && v.total_all >= 21"
+        },
+        {
+          "slot_menu_n22": "v.slot_menu && v.total_all >= 22"
+        },
+        {
+          "slot_menu_n23": "v.slot_menu && v.total_all >= 23"
+        },
+        {
+          "slot_menu_n24": "v.slot_menu && v.total_all >= 24"
+        },
+        {
+          "slot_menu_n25": "v.slot_menu && v.total_all >= 25"
+        },
+        {
+          "slot_menu_n26": "v.slot_menu && v.total_all >= 26"
+        },
+        {
+          "slot_menu_n27": "v.slot_menu && v.total_all >= 27"
+        },
+        {
+          "slot_menu_n28": "v.slot_menu && v.total_all >= 28"
+        },
+        {
+          "slot_menu_n29": "v.slot_menu && v.total_all >= 29"
+        },
+        {
+          "slot_menu_n30": "v.slot_menu && v.total_all >= 30"
+        },
+        {
+          "slot_menu_n31": "v.slot_menu && v.total_all >= 31"
+        },
+        {
+          "slot_menu_n32": "v.slot_menu && v.total_all >= 32"
+        },
+        {
+          "slot_menu_n33": "v.slot_menu && v.total_all >= 33"
+        },
+        {
+          "slot_menu_n34": "v.slot_menu && v.total_all >= 34"
+        },
+        {
+          "slot_menu_n35": "v.slot_menu && v.total_all >= 35"
+        },
+        {
+          "slot_menu_n36": "v.slot_menu && v.total_all >= 36"
+        },
+        {
+          "slot_menu_n37": "v.slot_menu && v.total_all >= 37"
+        },
+        {
+          "slot_menu_n38": "v.slot_menu && v.total_all >= 38"
+        },
+        {
+          "slot_menu_n39": "v.slot_menu && v.total_all >= 39"
+        },
+        {
+          "slot_menu_n40": "v.slot_menu && v.total_all >= 40"
+        },
+        {
+          "slot_menu_n41": "v.slot_menu && v.total_all >= 41"
+        },
+        {
+          "slot_menu_n42": "v.slot_menu && v.total_all >= 42"
+        },
+        {
+          "slot_menu_n43": "v.slot_menu && v.total_all >= 43"
+        },
+        {
+          "slot_menu_n44": "v.slot_menu && v.total_all >= 44"
+        },
+        {
+          "slot_menu_n45": "v.slot_menu && v.total_all >= 45"
+        },
+        {
+          "slot_menu_n46": "v.slot_menu && v.total_all >= 46"
+        },
+        {
+          "slot_menu_n47": "v.slot_menu && v.total_all >= 47"
+        },
+        {
+          "slot_menu_n48": "v.slot_menu && v.total_all >= 48"
+        },
+        {
+          "slot_menu_n49": "v.slot_menu && v.total_all >= 49"
+        },
+        {
+          "slot_menu_n50": "v.slot_menu && v.total_all >= 50"
+        },
+        {
+          "slot_menu_n51": "v.slot_menu && v.total_all >= 51"
+        },
+        {
+          "slot_menu_n52": "v.slot_menu && v.total_all >= 52"
+        },
+        {
+          "slot_menu_n53": "v.slot_menu && v.total_all >= 53"
+        },
+        {
+          "slot_menu_n54": "v.slot_menu && v.total_all >= 54"
+        },
+        {
+          "slot_menu_n55": "v.slot_menu && v.total_all >= 55"
+        },
+        {
+          "slot_menu_n56": "v.slot_menu && v.total_all >= 56"
+        },
+        {
+          "slot_menu_n57": "v.slot_menu && v.total_all >= 57"
+        },
+        {
+          "slot_menu_n58": "v.slot_menu && v.total_all >= 58"
+        },
+        {
+          "slot_menu_n59": "v.slot_menu && v.total_all >= 59"
+        },
+        {
+          "slot_menu_n60": "v.slot_menu && v.total_all >= 60"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.ui_number": {
+      "geometry": "Geometry.ui_number",
+      "materials": [
+        {
+          "*": "Material.ui_number"
+        }
+      ],
+      "textures": [
+        "Texture.ui_number"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.cost > 0 && (v.slot_menu || v.build_menu)"
+        }
+      ],
+      "uv_anim": {
+        "offset": [ 1, "math.mod(math.floor(v.cost-1), 64) / 64" ],
+        "scale": [ 1, "1/64"]
+      }
+    },
+    "controller.render.ots_hotem.ui_icon": {
+      "geometry": "Geometry.ui_icon",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.ui_icon"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true,
+      "part_visibility": [
+        {
+          "*": "v.on_ui"
+        },
+        {
+          "slot_menu*": "v.slot_menu"
+        },
+        //builder table
+        {
+          "single*": "v.title == 1"
+        },
+        {
+          "mega*": "v.title == 2"
+        },
+        {
+          "environment*": "v.title == 3"
+        },
+        {
+          "build_misc*": "v.title == 4"
+        },
+        //plot table
+        {
+          "secondhouse*": "v.title == 1"
+        },
+        {
+          "yard*": "v.title == 2"
+        },
+        {
+          "crop*": "v.title == 3"
+        },
+        {
+          "animal*": "v.title == 4"
+        },
+        {
+          "workshop*": "v.title == 5"
+        },
+        {
+          "plot_misc*": "v.title == 6"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.border_line": {
+      "geometry": "Geometry.border_line",
+      "materials": [
+        {
+          "*": "Material.border_line"
+        }
+      ],
+      "textures": [
+        "Texture.border_line"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "part_visibility": [
+        {
+          "*": "v.border"
+        }
+      ],
+      "light_color_multiplier": "1+math.sin(q.life_time*100)*0.2"
+    },
+    "controller.render.ots_hotem.border_grid": {
+      "geometry": "Geometry.border_grid",
+      "materials": [
+        {
+          "*": "Material.border_grid"
+        }
+      ],
+      "textures": [
+        "Texture.border_grid"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "part_visibility": [
+        {
+          "*": "v.border"
+        }
+      ],
+      "light_color_multiplier": "1+math.sin(q.life_time*100+50)*0.2",
+      "uv_anim": {
+        "scale": ["(v.border_x*2)-1", "(v.border_z*2)-1"],
+        "offset": [1,1]
+      }
+    },
+    "controller.render.ots_hotem.villager_trader": {
+      "arrays": {
+        "geometries": {
+          "Array.model": [
+            "Geometry.variant_0", //use 'default' for rendering item in hand
+            "Geometry.variant_1",
+            "Geometry.variant_2",
+            "Geometry.variant_3",
+            "Geometry.variant_4",
+            "Geometry.variant_5",
+            "Geometry.variant_6",
+            "Geometry.variant_7"
+          ]
+        },
+        "textures": {
+          "Array.texture": [
+            "Texture.variant_0", //use 'default' for rendering item in hand
+            "Texture.variant_1",
+            "Texture.variant_2",
+            "Texture.variant_3",
+            "Texture.variant_4",
+            "Texture.variant_5",
+            "Texture.variant_6",
+            "Texture.variant_7"
+          ]
+        }
+      },
+      "geometry": "Array.model[q.variant]",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "lantern": "Material.emissive"
+        }
+      ],
+      "textures": [
+        "Array.texture[q.variant]"
+      ],
+      "part_visibility": [
+        {
+          "sleep": "q.is_sleeping"
+        },
+        {
+          "tier1": "q.trade_tier == 0"
+        },
+        {
+          "tier2": "q.trade_tier == 1"
+        },
+        {
+          "tier3": "q.trade_tier == 2"
+        },
+        {
+          "tier4": "q.trade_tier == 3"
+        },
+        {
+          "tier5": "q.trade_tier == 4"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.villager_trader.item": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.ots_hotem.iron_golem.trader": {
+      "arrays": {
+        "textures": {
+          "Array.cracked": [
+            "Texture.trader_cracked_3",
+            "Texture.trader_cracked_2",
+            "Texture.trader_cracked_1",
+            "Texture.trader_cracked_0"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.trader",
+        "Texture.trader_cracked_0",
+        "Array.cracked[math.clamp(q.health / 25, 0, 3)]"
+      ],
+      "part_visibility": [
+        {
+          "tier1": "q.trade_tier == 0"
+        },
+        {
+          "tier2": "q.trade_tier == 1"
+        },
+        {
+          "tier3": "q.trade_tier == 2"
+        },
+        {
+          "tier4": "q.trade_tier == 3"
+        },
+        {
+          "tier5": "q.trade_tier == 4"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.iron_golem.defender": {
+      "arrays": {
+        "textures": {
+          "Array.cracked": [
+            "Texture.defender_cracked_3",
+            "Texture.defender_cracked_2",
+            "Texture.defender_cracked_1",
+            "Texture.defender_cracked_0"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.defender",
+        "Texture.defender_cracked_0",
+        "Array.cracked[math.clamp(q.health / 25, 0, 3)]"
+      ]
+    },
+    "controller.render.ots_hotem.iron_golem.chicken": {
+      "arrays": {
+        "textures": {
+          "Array.cracked": [
+            "Texture.chicken_cracked_3",
+            "Texture.chicken_cracked_2",
+            "Texture.chicken_cracked_1",
+            "Texture.chicken_cracked_0"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.chicken",
+        "Texture.chicken_cracked_0",
+        "Array.cracked[math.clamp(q.health / 25, 0, 3)]"
+      ]
+    },
+    "controller.render.ots_hotem.copper_golem": {
+      "arrays": {
+        "textures": {
+          "Array.texture": [
+            "Texture.variant_0",
+            "Texture.variant_1",
+            "Texture.variant_2",
+            "Texture.variant_3"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "eye": "Material.emissive"
+        }
+      ],
+      "textures": [
+        "Array.texture[q.variant]"
+      ],
+      "part_visibility": [
+        {
+          "eye": "!q.property('ots_hotem:copper_golem.sleep')"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.dirt_pile": {
+      "arrays": {
+        "textures": {
+          "Array.texture": [
+            "Texture.default",
+            "Texture.variant_1"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.texture[v.random_variant]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {}
+    },
+    "controller.render.ots_hotem.cart": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "part_visibility": [
+        {
+          "block2": "v.random_variant == 2"
+        },
+        {
+          "block3": "v.random_variant == 3"
+        },
+        {
+          "block4": "v.random_variant == 4"
+        },
+        {
+          "block5": "v.random_variant == 5"
+        },
+        {
+          "block6": "v.random_variant == 6"
+        },
+        {
+          "block7": "v.random_variant == 7"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.materials_pile": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "part_visibility": [
+        {
+          "decor1": "v.random_variant == 1"
+        },
+        {
+          "decor2": "v.random_variant == 2"
+        },
+        {
+          "decor3": "v.random_variant == 3"
+        },
+        {
+          "decor4": "v.random_variant == 4"
+        },
+        {
+          "decor5": "v.random_variant == 5"
+        },
+        {
+          "decor6": "v.random_variant == 6"
+        },
+        {
+          "decor7": "v.random_variant == 7"
+        },
+        {
+          "decor8": "v.random_variant == 8"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.treadwheel_crane": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "part_visibility": [
+        {
+          "block1": "v.random_variant == 1"
+        },
+        {
+          "block2": "v.random_variant == 2"
+        },
+        {
+          "block3": "v.random_variant == 3"
+        },
+        {
+          "block4": "v.random_variant == 4"
+        },
+        {
+          "block5": "v.random_variant == 5"
+        },
+        {
+          "block6": "v.random_variant == 6"
+        }
+      ]
+    },
+    "controller.render.ots_hotem.water_barrel.water": {
+      "geometry": "Geometry.water",
+      "materials": [
+        {
+          "*": "Material.water"
+        }
+      ],
+      "textures": [
+        "Texture.water"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "uv_anim": {
+        "offset": [ 1, "math.mod(math.floor(q.life_time * 20), 32) / 32" ],
+        "scale": [ 1, "1/32"]
+      }
+    }
+  }
+}

@@ -1,0 +1,354 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "ots_hotem:chicken",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "animations": {
+                "clear_effect": "animation.ots_hotem.clear_effect"
+            },
+            "scripts": {
+                "animate": [
+                    {
+                        "clear_effect": "q.property('ots_hotem:chicken.type') == 'table'"
+                    }
+                ]
+            },
+            "properties": {
+                "ots_hotem:chicken.type": {
+                    "type": "enum",
+                    "values": [
+                        "table",
+                        "trader"
+                    ],
+                    "default": "table",
+                    "client_sync": true
+                }
+            }
+        },
+        "component_groups": {
+            "ots_hotem:despawn": {
+                "minecraft:instant_despawn": {},
+                "minecraft:scale": {
+                    "value": 0
+                }
+            },
+            "ots_hotem:chicken_table": {
+                "minecraft:collision_box": {
+                    "width": 0,
+                    "height": 0.5
+                },
+                "minecraft:custom_hit_test": {
+                    "hitboxes": [
+                        {
+                            "width": 0.5,
+                            "height": 0.5,
+                            "pivot": [
+                                0,
+                                0.35,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                "minecraft:physics": {
+                    "has_collision": false,
+                    "has_gravity": false
+                },
+                "minecraft:knockback_resistance": {
+                    "value": 1
+                },
+                "minecraft:interact": {
+                    "interactions": [
+                        {
+                            "interact_text": "ots_hotem.interact.pet",
+                            "swing": true,
+                            "on_interact": {
+                                "filters": {
+                                    "all_of": [
+                                        {
+                                            "test": "is_family",
+                                            "subject": "other",
+                                            "value": "player"
+                                        }
+                                    ]
+                                },
+                                "event": "ots_hotem:pet"
+                            }
+                        }
+                    ]
+                },
+                "minecraft:environment_sensor": {
+                    "triggers": [
+                        {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "in_block",
+                                        "subject": "self",
+                                        "operator": "!=",
+                                        "value": "ots_hotem:builder_table"
+                                    }
+                                ]
+                            },
+                            "event": "ots_hotem:despawn"
+                        }
+                    ]
+                }
+            },
+            "ots_hotem:chicken_trader": {
+                "minecraft:behavior.trade_with_player": {
+                    "priority": 2,
+                    "filters": {
+                        "all_of": [
+                            {
+                                "all_of": [
+                                    {
+                                        "test": "in_water",
+                                        "value": false
+                                    }
+                                ]
+                            },
+                            {
+                                "any_of": [
+                                    {
+                                        "test": "on_ground",
+                                        "value": true
+                                    },
+                                    {
+                                        "test": "is_sleeping",
+                                        "value": true
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                "minecraft:behavior.trade_interest": {
+                    "priority": 5,
+                    "carried_item_switch_time": 2,
+                    "cooldown": 2,
+                    "interest_time": 45,
+                    "within_radius": 6,
+                    "remove_item_time": 1
+                },
+                "minecraft:economy_trade_table": {
+                    "display_name": "entity.ots_hotem:chicken.trader",
+                    "table": "trading/ots/hotem/chicken_trader_trades.json",
+                    "new_screen": true,
+                    "persist_trades": true,
+                    "cured_discount": [
+                        -25,
+                        -20
+                    ],
+                    "max_cured_discount": [
+                        -25,
+                        -20
+                    ]
+                },
+                "minecraft:is_hidden_when_invisible": {},
+                "minecraft:physics": {},
+                "minecraft:collision_box": {
+                    "width": 0.5,
+                    "height": 0.5
+                },
+                "minecraft:knockback_resistance": {
+                    "value": 1
+                },
+                "minecraft:behavior.random_look_around": {
+                    "priority": 9
+                },
+                "minecraft:hurt_on_condition": {
+                    "damage_conditions": [
+                        {
+                            "cause": "lava",
+                            "damage_per_tick": 4,
+                            "filters": {
+                                "test": "in_lava",
+                                "subject": "self",
+                                "operator": "==",
+                                "value": true
+                            }
+                        }
+                    ]
+                },
+                "minecraft:jump.static": {},
+                "minecraft:breathable": {
+                    "suffocate_time": 0,
+                    "total_supply": 15
+                }
+            },
+            "ots_hotem:chicken_trader.update": {
+                "minecraft:timer": {
+                    "time": 0.1,
+                    "looping": true,
+                    "time_down_event": {
+                        "event": "ots_hotem:chicken_trader",
+                        "target": "self"
+                    }
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": [
+                    "ots_hotem",
+                    "ots_chicken"
+                ]
+            },
+            "minecraft:body_rotation_always_follows_head": {},
+            "minecraft:cannot_be_attacked": {},
+            "minecraft:health": {
+                "value": 1,
+                "min": 1,
+                "max": 1
+            },
+            "minecraft:nameable": {
+                "allow_name_tag_renaming": true,
+                "always_show": true
+            },
+            "minecraft:persistent": {},
+            "minecraft:behavior.look_at_player": {
+                "priority": 5,
+                "look_distance": 4,
+                "probability": 1
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:behavior.float": {
+                "priority": 0
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no",
+                        "on_damage": {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "has_equipment",
+                                        "subject": "other",
+                                        "domain": "hand",
+                                        "value": "minecraft:stick"
+                                    },
+                                    {
+                                        "test": "has_tag",
+                                        "subject": "other",
+                                        "value": "overtalesDev"
+                                    }
+                                ]
+                            },
+                            "event": "ots_hotem:despawn"
+                        }
+                    },
+                    {
+                        "cause": "all",
+                        "deals_damage": "no",
+                        "on_damage": {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "enum_property",
+                                        "domain": "ots_hotem:chicken.type",
+                                        "subject": "self",
+                                        "value": "table"
+                                    }
+                                ]
+                            },
+                            "event": "ots_hotem:pet"
+                        }
+                    },
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "trigger": "ots_hotem:despawn"
+            },
+            "ots_hotem:chicken_table": {
+                "set_property": {
+                    "ots_hotem:chicken.type": "table"
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:chicken_trader",
+                        "ots_hotem:chicken_trader.update"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:chicken_table"
+                    ]
+                }
+            },
+            "ots_hotem:chicken_trader": {
+                "set_property": {
+                    "ots_hotem:chicken.type": "trader"
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:chicken_table",
+                        "ots_hotem:chicken_trader.update"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:chicken_trader"
+                    ]
+                },
+                "queue_command": {
+                    "command": [
+                        "effect @s slow_falling infinite 0 true"
+                    ]
+                }
+            },
+            "ots_hotem:despawn": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:despawn"
+                    ]
+                }
+            },
+            "ots_hotem:chicken_trader.update": {
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:chicken_table",
+                        "ots_hotem:chicken_trader"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:chicken_trader.update"
+                    ]
+                }
+            },
+            "ots_hotem:pet": {
+                "queue_command": {
+                    "command": [
+                        "playanimation @s animation.ots_hotem.chicken.pet",
+                        "playsound ots_hotem:chicken_pet @a ~ ~ ~ 1 1",
+                        "particle minecraft:heart_particle ~ ~0.75 ~"
+                    ]
+                }
+            }
+        }
+    }
+}

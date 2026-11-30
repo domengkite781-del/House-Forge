@@ -1,0 +1,7 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:texture_set": {
+        "color": "preview_glass_2",
+        "metalness_emissive_roughness": "preview_glass_2_mer"
+    }
+}

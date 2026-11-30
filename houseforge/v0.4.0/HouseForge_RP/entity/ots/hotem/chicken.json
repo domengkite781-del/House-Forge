@@ -1,0 +1,65 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:chicken",
+            "geometry": {
+                "default": "geometry.ots_hotem.chicken.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/chicken"
+            },
+            "materials": {
+                "default": "entity_emissive_alpha",
+                "light": "ots_hotem.light",
+                "outline": "ots_hotem.outline_alphatest"
+            },
+            "animations": {
+                "lookat": "animation.ots_hotem.chicken.lookat",
+                "idle": "animation.ots_hotem.chicken.idle",
+                "turn.left": "animation.ots_hotem.turn_in_place.left.chicken",
+                "turn.right": "animation.ots_hotem.turn_in_place.right.chicken",
+
+                "ac.turn_in_place": "controller.animation.ots_hotem.turn_in_place",
+                "idle.table": "animation.ots_hotem.chicken.sub_slot_menu.yes"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.turn_amount = 0;",
+                    "v.prev_body_rot = q.body_y_rotation;",
+                    "v.rotation_sum = 0;"
+                ],
+                "pre_animation": [
+                    "v.is_table = q.property('ots_hotem:chicken.type') == 'table';",
+                    //turn in place
+                    "v.raw_body_delta = q.body_y_rotation - v.prev_body_rot;",
+                    "v.body_delta = math.mod(v.raw_body_delta + 540, 360) - 180;",
+                    "v.prev_body_rot = q.body_y_rotation;",
+                    "v.turn_dir = v.body_delta > 0 ? -1 : 1;",
+                    "v.body_speed = math.abs(v.body_delta) / q.delta_time;",
+                    "v.anim_speed = math.clamp(v.body_speed / 90, 0.8, 2);",
+                    //turn threshold
+                    "v.is_turning = math.abs(v.body_delta) > 0.5;",
+                    "v.rotation_sum = v.is_turning ? v.rotation_sum + math.abs(v.body_delta) : v.rotation_sum * 0.5;",
+                    "v.turn_threshold = v.rotation_sum > 10 ? 1 : 0;",
+                    //
+                    "v.target_turn = v.turn_dir * math.clamp(v.body_speed / 90, 0, 1) * v.turn_threshold;",
+                    "v.turn_amount = math.lerp(v.turn_amount, v.target_turn, 0.1);"
+                ],
+                "animate": [
+                    "lookat",
+                    "idle",
+                    {
+                        "idle.table": "v.is_table"
+                    },
+                    {
+                        "ac.turn_in_place": "!v.is_table"
+                    }
+                ]
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem.chicken"
+            ]
+        }
+    }
+}

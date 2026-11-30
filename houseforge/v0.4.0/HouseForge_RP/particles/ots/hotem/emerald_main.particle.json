@@ -1,0 +1,71 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "ots_hotem:emerald_main",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/ots/hotem/particle/emerald_block"
+			}
+		},
+		"events": {
+			"x1": {
+				"particle_effect": {
+					"effect": "ots_hotem:emerald_x1",
+					"type": "particle"
+				}
+			},
+			"x2": {
+				"particle_effect": {
+					"effect": "ots_hotem:emerald_x2",
+					"type": "particle"
+				}
+			},
+			"z1": {
+				"particle_effect": {
+					"effect": "ots_hotem:emerald_z1",
+					"type": "particle"
+				}
+			},
+			"z2": {
+				"particle_effect": {
+					"effect": "ots_hotem:emerald_z2",
+					"type": "particle"
+				}
+			},
+			"y1": {
+				"particle_effect": {
+					"effect": "ots_hotem:emerald_y1",
+					"type": "particle"
+				}
+			},
+			"y2": {
+				"particle_effect": {
+					"effect": "ots_hotem:emerald_y2",
+					"type": "particle"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_manual": {
+				"max_particles": 100
+			},
+			"minecraft:emitter_lifetime_expression": {
+				"activation_expression": 1
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {},
+			"minecraft:particle_lifetime_events": {
+				"creation_event": ["x1", "x2", "z1", "z2", "y1", "y2"]
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [0, 0],
+				"facing_camera_mode": "rotate_xyz"
+			},
+			"minecraft:particle_appearance_lighting": {},
+			"minecraft:particle_appearance_tinting": {
+				"color": [1, 1, 1, 1]
+			}
+		}
+	}
+}

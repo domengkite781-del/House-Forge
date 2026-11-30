@@ -1,0 +1,28 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "ots_hotem:chicken_plushie"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "ingredients": [
+            {
+                "item": "minecraft:yellow_wool",
+                "count": 1
+            },
+            {
+                "item": "minecraft:feather",
+                "count": 1
+            }
+        ],
+        "result": {
+            "item": "ots_hotem:chicken_plushie",
+            "count": 1
+        },
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "format_version": "1.10.0",
+    "animations": {
+        "animation.ots_hotem.clear_effect": {
+            "animation_length": 0.01,
+            "loop": true,
+            "timeline": {
+                "0.0": [
+                    "/effect @s clear",
+                    "/tp @s ~ ~ ~",
+                    "/damage @e[r=1.5,c=1,family=boat] 100"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,48 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.ots_hotem.border.setup": {
+			"loop": true,
+			"bones": {
+				"border_root": {
+					"position": [0, 0.1, "v.border_center*16"],
+					"scale": 16.005
+				},
+				"n": {
+					"position": ["-(v.border_x)+1", 0, "-v.border_z"],
+					"scale": ["(v.border_x*2)-1", 1, 1]
+				},
+				"s": {
+					"position": ["-(v.border_x)+1", 0, "v.border_z"],
+					"scale": ["(v.border_x*2)-1", 1, 1]
+				},
+				"w": {
+					"position": ["v.border_x", 0, "-v.border_z+1"],
+					"scale": [1, 1, "(v.border_z*2)-1"]
+				},
+				"e": {
+					"position": ["-v.border_x", 0, "-v.border_z+1"],
+					"scale": [1, 1, "(v.border_z*2)-1"]
+				},
+				"border_rot": {
+					"rotation": [0, "-v.border_rotation", 0]
+				},
+				"floor": {
+					"scale": ["(v.border_x*2)-1", 1, "(v.border_z*2)-1"]
+				},
+				"ne": {
+					"position": ["-v.border_x", 0, "-v.border_z"]
+				},
+				"nw": {
+					"position": ["v.border_x", 0, "-v.border_z"]
+				},
+				"se": {
+					"position": ["-v.border_x", 0, "v.border_z"]
+				},
+				"sw": {
+					"position": ["v.border_x", 0, "v.border_z"]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,25 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:cart",
+            "geometry": {
+                "default": "geometry.ots_hotem.cart.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/cart"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.random_variant = math.random_integer(1, 7);"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem.cart"
+            ]
+        }
+    }
+}

@@ -1,0 +1,547 @@
+{
+    "entity_sounds": {
+        "entities": {
+            "ots_hotem:chicken": {
+                "events": {
+                    "ambient": {
+                        "pitch": 1,
+                        "sound": "ots_hotem:chicken_idle",
+                        "volume": 1.0
+                    },
+                    "ambient.baby": {
+                        "pitch": 1,
+                        "sound": "ots_hotem:chicken_idle",
+                        "volume": 1.0
+                    },
+                    "death": {
+                        "pitch": 0.50,
+                        "sound": "mob.baby_chicken.death",
+                        "volume": 1.0
+                    },
+                    "hurt": {
+                        "pitch": 0.50,
+                        "sound": "mob.baby_chicken.hurt",
+                        "volume": 1.0
+                    },
+                    "step": {
+                        "pitch": 0.50,
+                        "sound": "mob.baby_chicken.step",
+                        "volume": 1.0
+                    },
+                    "haggle": "ots_hotem:chicken_idle",
+                    "haggle.no": "ots_hotem:chicken_cancel",
+                    "haggle.yes": "ots_hotem:chicken_pet"
+                },
+                "pitch": 1.0,
+                "volume": 1.0
+            },
+            "ots_hotem:allay": {
+                "events": {
+                    "ambient": "mob.allay.idle",
+                    "ambient.tame": "mob.allay.idle_holding",
+                    "death": "mob.allay.death",
+                    "hurt": "mob.allay.hurt"
+                },
+                "pitch": [
+                    0.80,
+                    1.20
+                ],
+                "volume": 0.8
+            },
+            "ots_hotem:iron_golem": {
+                "events": {
+                    "ambient": "mob.irongolem.say",
+                    "death": "mob.irongolem.death",
+                    "hurt": "mob.irongolem.hit",
+                    "irongolem.crack": "mob.irongolem.crack",
+                    "irongolem.repair": "mob.irongolem.repair",
+                    "step": {
+                        "pitch": 1.0,
+                        "sound": "mob.irongolem.walk",
+                        "volume": 1.0
+                    },
+                    "throw": {
+                        "pitch": 1.0,
+                        "sound": "mob.irongolem.throw",
+                        "volume": 1.0
+                    }
+                },
+                "pitch": [
+                    0.80,
+                    1.0
+                ],
+                "volume": 1.0
+            },
+            "ots_hotem:copper_golem": {
+                "events": {
+                    "deactivate": "mob.copper_golem.becoming_statue",
+                    "death": "mob.copper_golem.death",
+                    "hurt": "mob.copper_golem.hurt",
+                    "spawn": "mob.copper_golem.spawn",
+                    "step": "mob.copper_golem.step"
+                },
+                "pitch": 1.0,
+                "volume": 1.0
+            },
+            "ots_hotem:villager_trader": {
+                "events": {
+                    "ambient": "mob.villager.idle",
+                    "death": "mob.villager.death",
+                    "death.to.zombie": "mob.villager.death",
+                    "haggle": "mob.villager.haggle",
+                    "haggle.no": "mob.villager.no",
+                    "haggle.yes": "mob.villager.yes",
+                    "hurt": "mob.villager.hit"
+                },
+                "pitch": [
+                    0.80,
+                    1.20
+                ],
+                "volume": 1.0
+            },
+            //dummy
+            "ots_hotem:builder_table_display": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:builder_table_dummy": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:plot_table_display": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:plot_table_dummy": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:firework": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_all_1": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_all_2": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_all_3": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_all_4": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_all_5": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_fly_1": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_fly_2": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_fly_3": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_fly_4": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_fly_5": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_fly_6": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_fly_7": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_fly_8": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_fly_9": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_ground_1": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_ground_2": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_ground_3": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_ground_4": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_ground_5": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:villager_ground_6": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:cart": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:construction_crane": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:dirt_pile": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:materials_pile": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:scaffolding_pile": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:stone_mason": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:timber": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:treadwheel_crane": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            },
+            "ots_hotem:water_barrel": {
+                "events": {
+                    "ambient": "",
+                    "death": "",
+                    "hurt": "",
+                    "step": "",
+                    "fall": "",
+                    "fall.big": "",
+                    "fall.small": ""
+                },
+                "pitch": 1,
+                "volume": 0
+            }
+        }
+    }
+}

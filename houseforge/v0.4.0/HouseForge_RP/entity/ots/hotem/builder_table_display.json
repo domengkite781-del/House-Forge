@@ -1,0 +1,403 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:builder_table_display",
+            "geometry": {
+                "ui_main": "geometry.ots_hotem.ui_main.geo",
+                "ui_text_and_icon": "geometry.ots_hotem.ui_text_and_icon.geo",
+                "ui_img": "geometry.ots_hotem.ui_img.geo",
+                "ui_background": "geometry.ots_hotem.ui_background.geo",
+                "ui_background_b": "geometry.ots_hotem.ui_background_b.geo",
+                "ui_number": "geometry.ots_hotem.ui_number.geo",
+
+                "ui_icon": "geometry.ots_hotem.builder_icon.geo",
+                "builder_main": "geometry.ots_hotem.builder_main.geo",
+                "builder_text_and_icon": "geometry.ots_hotem.builder_text_and_icon.geo",
+
+                "border_line": "geometry.ots_hotem.border_line.geo",
+                "border_grid": "geometry.ots_hotem.border_grid.geo",
+                "chicken": "geometry.ots_hotem.chicken.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/display",
+                "ui_background_b": "textures/ots/hotem/entity/background",
+                "ui_text_and_icon": "textures/ots/hotem/entity/text_and_icon",
+                "ui_icon": "textures/ots/hotem/entity/icon",
+                "border_line": "textures/ots/hotem/entity/border_line",
+                "border_grid": "textures/ots/hotem/entity/border_grid",
+                "chicken": "textures/ots/hotem/entity/chicken_table",
+                "ui_number": "textures/ots/hotem/entity/number",
+
+                "empty": "textures/ots/hotem/entity/empty",
+
+                "str_1_1": "textures/ots/hotem/entity/house/house_1",
+                "str_1_2": "textures/ots/hotem/entity/house/house_2",
+                "str_1_3": "textures/ots/hotem/entity/house/house_3",
+                "str_1_4": "textures/ots/hotem/entity/house/house_4",
+                "str_1_5": "textures/ots/hotem/entity/house/house_5",
+                "str_1_6": "textures/ots/hotem/entity/house/house_6",
+                "str_1_7": "textures/ots/hotem/entity/house/house_7",
+                "str_1_8": "textures/ots/hotem/entity/house/house_8",
+                "str_1_9": "textures/ots/hotem/entity/house/house_9",
+                "str_1_10": "textures/ots/hotem/entity/house/house_10",
+                "str_1_11": "textures/ots/hotem/entity/house/house_11",
+                "str_1_12": "textures/ots/hotem/entity/house/house_12",
+                "str_1_13": "textures/ots/hotem/entity/house/house_13",
+                "str_1_14": "textures/ots/hotem/entity/house/house_14",
+                "str_1_15": "textures/ots/hotem/entity/house/house_15",
+                "str_1_16": "textures/ots/hotem/entity/house/house_16",
+                "str_1_17": "textures/ots/hotem/entity/house/house_17",
+                "str_1_18": "textures/ots/hotem/entity/house/house_18",
+                "str_1_19": "textures/ots/hotem/entity/house/house_19",
+                "str_1_20": "textures/ots/hotem/entity/house/house_20",
+                "str_1_21": "textures/ots/hotem/entity/house/house_21",
+                "str_1_22": "textures/ots/hotem/entity/house/house_22",
+                "str_1_23": "textures/ots/hotem/entity/house/house_23",
+                "str_1_24": "textures/ots/hotem/entity/house/house_24",
+                "str_1_25": "textures/ots/hotem/entity/house/house_25",
+                "str_1_26": "textures/ots/hotem/entity/house/house_26",
+                "str_1_27": "textures/ots/hotem/entity/house/house_27",
+                "str_1_28": "textures/ots/hotem/entity/house/house_28",
+                "str_1_29": "textures/ots/hotem/entity/house/house_29",
+                "str_1_30": "textures/ots/hotem/entity/house/house_30",
+                "str_1_31": "textures/ots/hotem/entity/house/house_31",
+                "str_1_32": "textures/ots/hotem/entity/house/house_32",
+                "str_1_33": "textures/ots/hotem/entity/house/house_33",
+                "str_1_34": "textures/ots/hotem/entity/house/house_34",
+                "str_1_35": "textures/ots/hotem/entity/house/house_35",
+                "str_1_36": "textures/ots/hotem/entity/house/house_36",
+                "str_1_37": "textures/ots/hotem/entity/house/house_37",
+                "str_1_38": "textures/ots/hotem/entity/house/house_38",
+                "str_1_39": "textures/ots/hotem/entity/house/house_39",
+                "str_1_40": "textures/ots/hotem/entity/house/house_40",
+                "str_1_41": "textures/ots/hotem/entity/house/house_41",
+                "str_1_42": "textures/ots/hotem/entity/house/house_42",
+                "str_1_43": "textures/ots/hotem/entity/house/house_43",
+                "str_1_44": "textures/ots/hotem/entity/house/house_44",
+                "str_1_45": "textures/ots/hotem/entity/house/house_45",
+
+                "str_2_1": "textures/ots/hotem/entity/house/mega_house_1",
+                "str_2_2": "textures/ots/hotem/entity/house/mega_house_2",
+                "str_2_3": "textures/ots/hotem/entity/house/mega_house_3",
+                "str_2_4": "textures/ots/hotem/entity/house/mega_house_4",
+                "str_2_5": "textures/ots/hotem/entity/house/mega_house_5",
+                "str_2_6": "textures/ots/hotem/entity/house/mega_house_6",
+                "str_2_7": "textures/ots/hotem/entity/house/mega_house_7",
+                "str_2_8": "textures/ots/hotem/entity/house/mega_house_8",
+                "str_2_9": "textures/ots/hotem/entity/house/mega_house_9",
+                "str_2_10": "textures/ots/hotem/entity/house/mega_house_10",
+                "str_2_11": "textures/ots/hotem/entity/house/mega_house_11",
+                "str_2_12": "textures/ots/hotem/entity/house/mega_house_12",
+                "str_2_13": "textures/ots/hotem/entity/house/mega_house_13",
+                "str_2_14": "textures/ots/hotem/entity/house/mega_house_14",
+                "str_2_15": "textures/ots/hotem/entity/house/mega_house_15",
+                "str_2_16": "textures/ots/hotem/entity/house/mega_house_16",
+                "str_2_17": "textures/ots/hotem/entity/house/mega_house_17",
+                "str_2_18": "textures/ots/hotem/entity/house/mega_house_18",
+                "str_2_19": "textures/ots/hotem/entity/house/mega_house_19",
+                "str_2_20": "textures/ots/hotem/entity/house/mega_house_20",
+                "str_2_21": "textures/ots/hotem/entity/house/mega_house_21",
+                "str_2_22": "textures/ots/hotem/entity/house/mega_house_22",
+                "str_2_23": "textures/ots/hotem/entity/house/mega_house_23",
+                "str_2_24": "textures/ots/hotem/entity/house/mega_house_24",
+                "str_2_25": "textures/ots/hotem/entity/house/mega_house_25",
+                "str_2_26": "textures/ots/hotem/entity/house/mega_house_26",
+                "str_2_27": "textures/ots/hotem/entity/house/mega_house_27",
+
+                "str_3_1": "textures/ots/hotem/entity/house/env_1",
+                "str_3_2": "textures/ots/hotem/entity/house/env_2",
+                "str_3_3": "textures/ots/hotem/entity/house/env_3",
+                "str_3_4": "textures/ots/hotem/entity/house/env_4",
+                "str_3_5": "textures/ots/hotem/entity/house/env_5",
+                "str_3_6": "textures/ots/hotem/entity/house/env_6",
+                "str_3_7": "textures/ots/hotem/entity/house/env_7",
+                "str_3_8": "textures/ots/hotem/entity/house/env_8",
+                "str_3_9": "textures/ots/hotem/entity/house/env_9",
+                "str_3_10": "textures/ots/hotem/entity/house/env_10",
+                "str_3_11": "textures/ots/hotem/entity/house/env_11",
+                "str_3_12": "textures/ots/hotem/entity/house/env_12",
+                "str_3_13": "textures/ots/hotem/entity/house/env_13",
+                "str_3_14": "textures/ots/hotem/entity/house/env_14",
+                "str_3_15": "textures/ots/hotem/entity/house/env_15",
+                "str_3_16": "textures/ots/hotem/entity/house/env_16",
+                "str_3_17": "textures/ots/hotem/entity/house/env_17",
+                "str_3_18": "textures/ots/hotem/entity/house/env_18",
+                "str_3_19": "textures/ots/hotem/entity/house/env_19",
+                "str_3_20": "textures/ots/hotem/entity/house/env_20",
+
+                "str_4_1": "textures/ots/hotem/entity/house/general_1",
+                "str_4_2": "textures/ots/hotem/entity/house/general_2",
+                "str_4_3": "textures/ots/hotem/entity/house/general_3",
+                "str_4_4": "textures/ots/hotem/entity/house/general_4",
+                "str_4_5": "textures/ots/hotem/entity/house/general_5",
+                "str_4_6": "textures/ots/hotem/entity/house/general_6",
+                "str_4_7": "textures/ots/hotem/entity/house/general_7",
+                "str_4_8": "textures/ots/hotem/entity/house/general_8",
+                "str_4_9": "textures/ots/hotem/entity/house/general_9",
+                "str_4_10": "textures/ots/hotem/entity/house/general_10",
+                "str_4_11": "textures/ots/hotem/entity/house/general_11",
+                "str_4_12": "textures/ots/hotem/entity/house/general_12",
+                "str_4_13": "textures/ots/hotem/entity/house/general_13",
+                "str_4_14": "textures/ots/hotem/entity/house/general_14",
+                "str_4_15": "textures/ots/hotem/entity/house/general_15",
+                "str_4_16": "textures/ots/hotem/entity/house/general_16",
+                "str_4_17": "textures/ots/hotem/entity/house/general_17",
+                "str_4_18": "textures/ots/hotem/entity/house/general_18",
+                "str_4_19": "textures/ots/hotem/entity/house/general_19",
+                "str_4_20": "textures/ots/hotem/entity/house/general_20",
+                "str_4_21": "textures/ots/hotem/entity/house/general_21",
+                "str_4_22": "textures/ots/hotem/entity/house/general_22",
+                "str_4_23": "textures/ots/hotem/entity/house/general_23",
+                "str_4_24": "textures/ots/hotem/entity/house/general_24",
+                "str_4_25": "textures/ots/hotem/entity/house/general_25",
+                "str_4_26": "textures/ots/hotem/entity/house/general_26",
+                "str_4_27": "textures/ots/hotem/entity/house/general_27",
+                "str_4_28": "textures/ots/hotem/entity/house/general_28",
+                "str_4_29": "textures/ots/hotem/entity/house/general_29",
+                "str_4_30": "textures/ots/hotem/entity/house/general_30",
+                "str_4_31": "textures/ots/hotem/entity/house/general_31",
+                "str_4_32": "textures/ots/hotem/entity/house/general_32",
+                "str_4_33": "textures/ots/hotem/entity/house/general_33",
+                "str_4_34": "textures/ots/hotem/entity/house/general_34",
+                "str_4_35": "textures/ots/hotem/entity/house/general_35",
+                "str_4_36": "textures/ots/hotem/entity/house/general_36",
+                "str_4_37": "textures/ots/hotem/entity/house/general_37",
+                "str_4_38": "textures/ots/hotem/entity/house/general_38",
+                "str_4_39": "textures/ots/hotem/entity/house/general_39",
+                "str_4_40": "textures/ots/hotem/entity/house/general_40",
+                "str_4_41": "textures/ots/hotem/entity/house/general_41",
+                "str_4_42": "textures/ots/hotem/entity/house/general_42",
+                "str_4_43": "textures/ots/hotem/entity/house/general_43",
+                "str_4_44": "textures/ots/hotem/entity/house/general_44",
+                "str_4_45": "textures/ots/hotem/entity/house/general_45",
+                "str_4_46": "textures/ots/hotem/entity/house/general_46",
+                "str_4_47": "textures/ots/hotem/entity/house/general_47",
+                "str_4_48": "textures/ots/hotem/entity/house/general_48"
+            },
+            "materials": {
+                "default": "ots_hotem.flat_alphatest",
+                "ui_background_b": "ots_hotem.flat_animated",
+                "outline": "ots_hotem.outline_alphatest",
+                "select": "ots_hotem.outline_alphatest",
+                "opacity": "ots_hotem.flat_alphablend2",
+                "text_and_icon": "ots_hotem.flat_alphablend2",
+                "border_line": "ots_hotem.flat_alphatest",
+                "border_grid": "ots_hotem.flat_blend_animated",
+                "ui_number": "ots_hotem.flat_blend_animated",
+
+                "chicken": "ots_hotem.flat_alphatest_emissive",
+                "chicken_outer_outline": "ots_hotem.outline_alphatest",
+                "chicken_light": "ots_hotem.light",
+                "chicken_outline": "ots_hotem.outline_alphatest"
+            },
+            "animations": {
+                "setup": "animation.ots_hotem.ui.setup",
+                "setup.main": "animation.ots_hotem.ui.setup.main.builder",
+                "number": "animation.ots_hotem.ui.number",
+                "menu.select1": "animation.ots_hotem.ui.menu.select1",
+                "menu.select2": "animation.ots_hotem.ui.menu.select2",
+                "menu.select3": "animation.ots_hotem.ui.menu.select3",
+                "menu.select4": "animation.ots_hotem.ui.menu.select4",
+                "menu.select5": "animation.ots_hotem.ui.menu.select5",
+                "menu.select6": "animation.ots_hotem.ui.menu.select6",
+                "button.select": "animation.ots_hotem.ui.button.select",
+
+                "img.select": "animation.ots_hotem.ui.img.select",
+
+                "confirm_menu.setup": "animation.ots_hotem.ui.confirm_menu.setup",
+                "confirm_menu.button.select": "animation.ots_hotem.ui.confirm_menu.button.select",
+                "confirm_menu.idle": "animation.ots_hotem.ui.confirm_menu.idle",
+
+                "border.setup": "animation.ots_hotem.border.setup",
+
+                "chicken.setup": "animation.ots_hotem.chicken.setup",
+                "chicken.main_menu.setup": "animation.ots_hotem.chicken.main_menu.setup",
+                "chicken.main_menu.idle": "animation.ots_hotem.chicken.main_menu.idle",
+                "chicken.main_menu.select": "animation.ots_hotem.chicken.main_menu.select",
+                "chicken.slot_menu.setup": "animation.ots_hotem.chicken.slot_menu.setup",
+                "chicken.slot_menu.idle": "animation.ots_hotem.chicken.slot_menu.idle",
+                "chicken.slot_menu.select1": "animation.ots_hotem.chicken.slot_menu.select1",
+                "chicken.slot_menu.select2": "animation.ots_hotem.chicken.slot_menu.select2",
+                "chicken.slot_menu.select3": "animation.ots_hotem.chicken.slot_menu.select3",
+                "chicken.sub_slot_menu.setup": "animation.ots_hotem.chicken.sub_slot_menu.setup",
+                "chicken.sub_slot_menu.yes": "animation.ots_hotem.chicken.sub_slot_menu.yes",
+                "chicken.sub_slot_menu.no": "animation.ots_hotem.chicken.sub_slot_menu.no",
+                "chicken.sub_slot_menu.no.math": "animation.ots_hotem.chicken.sub_slot_menu.no.math",
+
+                "ac.number": "controller.animation.ots_hotem.ui.number",
+                "ac.button.select": "controller.animation.ots_hotem.ui.button.select",
+                "ac.confirm_menu.start": "controller.animation.ots_hotem.ui.confirm_menu.start",
+                "ac.confirm_menu.select": "controller.animation.ots_hotem.ui.confirm_menu.select",
+                "ac.fade": "controller.animation.ots_hotem.builder_table.ui.fade",
+                "ac.done_remove": "controller.animation.ots_hotem.chicken.done_remove_menu",
+
+                "ac.chicken.main_menu": "controller.animation.ots_hotem.chicken.main_menu",
+                "ac.chicken.slot_menu": "controller.animation.ots_hotem.chicken.slot_menu",
+                "ac.chicken.sub_slot_menu": "controller.animation.ots_hotem.chicken.sub_slot_menu"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.height = 16*64;",
+                    
+                    "v.total_1 = 45;",
+                    "v.total_2 = 27;",
+                    "v.total_3 = 20;",
+                    "v.total_4 = 48;",
+                    
+                    "v.num_step = 0;",
+                    "v.num1 = 1;",
+                    "v.num2 = 1;",
+                    "v.num3 = 1;",
+                    "v.num4 = 1;",
+                    "v.num5 = 1;",
+                    "v.num6 = 1;",
+                    "v.num7 = 1;",
+                    "v.num8 = 1;",
+                    "v.num9 = 1;",
+                    "v.num10 = 1;",
+                    "v.num11 = 1;",
+                    "v.num12 = 1;",
+                    "v.num13 = 1;",
+                    "v.num14 = 1;",
+                    "v.num15 = 1;",
+                    
+                    "v.current_select = 0;",
+                    "v.total_all = 0;",
+                    "v.title = 0;",
+
+                    "v.fade_up = 0;",
+                    "v.fade_down = 0;",
+                    
+                    "v.temp_menu_select = 0;",
+                    "v.temp_button_select = 0;",
+                    "v.temp_sub_slot_menu_select = 0;",
+                    "v.temp_confirm_menu_select = 0;"
+                ],
+                "pre_animation": [
+                    "v.on_ui = q.property('ots_hotem:builder_table_display.interact');",
+                    "v.border = q.property('ots_hotem:builder_table_display.border');",
+                    "v.border_x = q.property('ots_hotem:builder_table_display.size_x');",
+                    "v.border_z = q.property('ots_hotem:builder_table_display.size_z');",
+                    "v.border_center = q.property('ots_hotem:builder_table_display.border.center');",
+                    "v.border_rotation = q.property('ots_hotem:builder_table_display.border.rotation');",
+
+                    "v.control = q.last_input_mode_is_any('keyboard_and_mouse') ? 1 : q.last_input_mode_is_any('touch') ? 2 : q.last_input_mode_is_any('gamepad') ? 3 : 1;",
+                    "v.menu = q.property('ots_hotem:builder_table_display.menu');",
+                    "v.cost = q.property('ots_hotem:builder_table_display.cost');",
+                    
+                    "v.main_menu = v.menu == 'single' || v.menu == 'mega' || v.menu == 'environment' || v.menu == 'build_misc';",
+                    "v.main_menu_select = v.menu == 'single' ? 1 : v.menu == 'mega' ? 2 : v.menu == 'environment' ? 3 : v.menu == 'build_misc' ? 4 : 0;",
+                    "v.main_menu_control_x = v.menu == 'single' ? 0 : v.menu == 'mega' ? 14 : v.menu == 'environment' ? 28 : v.menu == 'build_misc' ? 42 : 0;",
+                    "v.main_menu_control_y = 0;",
+
+                    "v.select_1 = q.property('ots_hotem:builder_table_display.str.1');",
+                    "v.select_2 = q.property('ots_hotem:builder_table_display.str.2');",
+                    "v.select_3 = q.property('ots_hotem:builder_table_display.str.3');",
+                    "v.select_4 = q.property('ots_hotem:builder_table_display.str.4');",
+                    "v.slot_menu = v.menu == 'in_single' || v.menu == 'in_mega' || v.menu == 'in_environment' || v.menu == 'in_build_misc' || v.menu == 'in_confirm' || v.menu == 'in_cancel';",
+
+                    "v.confirm_menu = v.menu == 'in_confirm' || v.menu == 'in_cancel' || v.menu == 'done' || v.menu == 'remove';",
+                    
+                    "v.in_single = v.menu == 'in_single';",
+                    "v.in_mega = v.menu == 'in_mega';",
+                    "v.in_environment = v.menu == 'in_environment';",
+                    "v.in_build_misc = v.menu == 'in_build_misc';",
+                    "v.in_confirm = v.menu == 'in_confirm';",
+                    "v.in_cancel = v.menu == 'in_cancel';",
+                    "v.in_done = v.menu == 'done';",
+                    "v.in_remove = v.menu == 'remove';",
+                    "v.current_select = v.in_single ? v.select_1 : v.in_mega ? v.select_2 : v.in_environment ? v.select_3 : v.in_build_misc ? v.select_4 : v.confirm_menu ? v.current_select : 0;",
+                    "v.total_all = v.in_single ? v.total_1 : v.in_mega ? v.total_2 : v.in_environment ? v.total_3 : v.in_build_misc ? v.total_4 : v.confirm_menu ? v.total_all : 0;",
+                    "v.title = v.in_single ? 1 : v.in_mega ? 2 : v.in_environment ? 3 : v.in_build_misc ? 4 : v.confirm_menu ? v.title : 0;",
+
+                    "v.confirm_menu_select = v.in_confirm ? 1 : v.in_cancel ? 2 : v.in_done ? 1 : v.in_remove ? 2 : 0;",
+                    "v.confirm_menu_control = v.in_confirm ? -11 : v.in_cancel ? 1 : v.in_done ? -11 : v.in_remove ? 1 : 0;",
+
+                    "v.build_menu = v.menu == 'build' || v.menu == 'cancel';",
+                    "v.done_menu = v.menu == 'done' || v.menu == 'remove';",
+                    
+                    "v.sub_slot_menu = v.build_menu;",
+                    "v.sub_slot_menu_select = v.menu == 'build' ? 1 : v.menu == 'cancel' ? 2 : 0;",
+                    "v.sub_slot_menu_control = v.menu == 'build' ? 0.75 : v.menu == 'cancel' ? 22.5 : 0;",
+                    
+                    "v.bar = v.main_menu ? 1 : v.slot_menu ? 2 : v.build_menu ? 3 : v.done_menu ? 4 : 0;",
+
+                    "v.chicken_size = v.main_menu ? 0.5 : v.slot_menu ? 1.05 : v.sub_slot_menu ? 1.05 : 1;",
+                    "v.chicken_main_menu_control = v.menu == 'single' ? 18 : v.menu == 'mega' ? 6 : v.menu == 'environment' ? -6 : v.menu == 'build_misc' ? -18 : 0;"
+                ],
+                "animate": [
+                    "setup",
+                    "setup.main",
+                    "chicken.setup",
+                    "border.setup",
+                    "ac.number",
+                    "ac.button.select",
+                    "ac.confirm_menu.start",
+                    "ac.confirm_menu.select",
+                    "ac.fade",
+                    {
+                        "ac.chicken.main_menu": "v.main_menu"
+                    },
+                    {
+                        "ac.chicken.slot_menu": "v.slot_menu"
+                    },
+                    {
+                        "ac.chicken.sub_slot_menu": "v.sub_slot_menu"
+                    },
+                    {
+                        "ac.done_remove": "v.in_done || v.in_remove"
+                    }
+                ],
+                "should_update_bones_and_effects_offscreen": true
+            },
+            "render_controllers": [
+                {
+                    "controller.render.ots_hotem.builder_table_chicken": "v.on_ui"
+                }, 
+                {
+                    "controller.render.ots_hotem.border_line": "v.border"
+                },
+                {
+                    "controller.render.ots_hotem.border_grid": "v.border"
+                },
+                {
+                    "controller.render.ots_hotem.builder_main": "v.on_ui"
+                },
+                {
+                    "controller.render.ots_hotem.builder_text_and_icon": "v.on_ui"
+                },      
+                {
+                    "controller.render.ots_hotem.ui_background": "v.on_ui"
+                },
+                {
+                    "controller.render.ots_hotem.ui_background_b": "v.on_ui"
+                },   
+                {
+                    "controller.render.ots_hotem.ui_main": "v.on_ui"
+                },
+                {
+                    "controller.render.ots_hotem.ui_text_and_icon": "v.on_ui"
+                },
+                {
+                    "controller.render.ots_hotem.ui_icon": "v.on_ui"
+                },
+                {
+                    "controller.render.ots_hotem.ui_number": "v.on_ui"
+                },
+                {
+                    "controller.render.ots_hotem.builder_img.str.1": "v.on_ui && (v.in_single || v.sub_slot_menu) && v.select_1 > 0"
+                },
+                {
+                    "controller.render.ots_hotem.builder_img.str.2": "v.on_ui && (v.in_mega || v.sub_slot_menu) && v.select_2 > 0"
+                },
+                {
+                    "controller.render.ots_hotem.builder_img.str.3": "v.on_ui && (v.in_environment || v.sub_slot_menu) && v.select_3 > 0"
+                },
+                {
+                    "controller.render.ots_hotem.builder_img.str.4": "v.on_ui && (v.in_build_misc || v.sub_slot_menu) && v.select_4 > 0"
+                }
+            ]
+        }
+    }
+}

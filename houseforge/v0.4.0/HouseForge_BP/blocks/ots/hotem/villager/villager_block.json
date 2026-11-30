@@ -1,0 +1,261 @@
+{
+	"format_version": "1.26.0",
+	"minecraft:block": {
+		"description": {
+			"identifier": "ots_hotem:villager_block",
+			"menu_category": {
+				"category": "none",
+				"is_hidden_in_commands": true
+			},
+			"traits": {
+				"minecraft:placement_direction": {
+					"enabled_states": [
+						"minecraft:cardinal_direction"
+					]
+				}
+			},
+			"states": {
+				"ots_hotem:villager_block.type": {
+					"values": {
+						"min": 1,
+						"max": 10
+					}
+				},
+				"ots_hotem:villager_block.visible": [
+					true,
+					false
+				]
+			}
+		},
+		"components": {
+			"minecraft:destructible_by_mining": {
+				"seconds_to_destroy": 100000
+			},
+			"minecraft:collision_box": true,
+			"minecraft:selection_box": true,
+			"minecraft:light_dampening": 0,
+			"minecraft:flammable": false,
+			"minecraft:destructible_by_explosion": false,
+			"minecraft:geometry": {
+				"identifier": "geometry.ots_hotem.villager_block.geo",
+				"culling": "ots_hotem:block_culling"
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "ots_hotem:villager_block_type1",
+					"render_method": "opaque",
+					"ambient_occlusion": false,
+					"face_dimming": false
+				}
+			},
+			"minecraft:loot": "loot_tables/empty.json",
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"can_contain_liquid": false,
+						"liquid_type": "water",
+						"on_liquid_touches": "blocking"
+					}
+				]
+			},
+			"minecraft:movable": {
+				"movement_type": "immovable"
+			},
+			"minecraft:map_color": "#5da818",
+			"tag:ots_hotem": {}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 1",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type1",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 2",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type2",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 3",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type3",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 4",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type4",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 5",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type5",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 6",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type6",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 7",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type7",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 8",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type8",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 9",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type9",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.type') == 10",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:villager_block_type10",
+							"render_method": "opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('ots_hotem:villager_block.visible') == false",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "ots_hotem:empty2",
+							"render_method": "blend_to_opaque",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			}
+		]
+	}
+}

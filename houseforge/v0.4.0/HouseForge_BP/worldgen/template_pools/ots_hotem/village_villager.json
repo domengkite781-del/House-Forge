@@ -1,0 +1,154 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "ots_hotem:village_villager"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_nor_1",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_nor_2",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_nor_3",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_ran_1",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_ran_2",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_ran_3",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_ran_4",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_ran_5",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_ran_6",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_fix_1",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_fix_2",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_fix_3",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_fix_4",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_fix_5",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_villager_fix_6",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {//iron_golem
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_iron_golem_1",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            }
+        ]
+    }
+}

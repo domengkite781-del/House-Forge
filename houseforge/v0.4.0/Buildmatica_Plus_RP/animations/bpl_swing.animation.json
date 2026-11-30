@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","animations":{"animation.bpl.swing_tp":{"animation_length":0.3,"bones":{"rightarm":{"rotation":{"0.0":["0.0","0.0","0.0"],"0.1":["-75.0 * (1.0 - (v.is_first_person ?? 0.0))","-20.0 * (1.0 - (v.is_first_person ?? 0.0))","0.0"],"0.3":["0.0","0.0","0.0"]}}}}}}

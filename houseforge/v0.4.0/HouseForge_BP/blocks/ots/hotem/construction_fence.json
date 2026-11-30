@@ -1,0 +1,319 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "ots_hotem:construction_fence",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:cardinal_direction"
+                    ],
+                    "y_rotation_offset": 180
+                }
+            },
+            "states": {
+                "ots_hotem:construction_fence.state": [
+                    "default",
+                    "left",
+                    "right"
+                ],
+                "ots_hotem:construction_fence.rope": [
+                    false,
+                    true
+                ],
+                "ots_hotem:construction_fence.connection.north": [
+                    false,
+                    true
+                ],
+                "ots_hotem:construction_fence.connection.south": [
+                    false,
+                    true
+                ],
+                "ots_hotem:construction_fence.connection.east": [
+                    false,
+                    true
+                ],
+                "ots_hotem:construction_fence.connection.west": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "minecraft:selection_box": true,
+            "minecraft:collision_box": false,
+            "minecraft:geometry": {
+                "identifier": "geometry.ots_hotem.construction_fence.geo",
+                "bone_visibility": {
+                    "p": "q.block_state('ots_hotem:construction_fence.rope') == false",
+                    "p_f": "q.block_state('ots_hotem:construction_fence.rope') == false && q.block_state('ots_hotem:construction_fence.connection.north') == true",
+                    "p_b": "q.block_state('ots_hotem:construction_fence.rope') == false && q.block_state('ots_hotem:construction_fence.connection.south') == true",
+                    "p_l": "q.block_state('ots_hotem:construction_fence.rope') == false && q.block_state('ots_hotem:construction_fence.connection.west') == true",
+                    "p_r": "q.block_state('ots_hotem:construction_fence.rope') == false && q.block_state('ots_hotem:construction_fence.connection.east') == true",
+                    "r_l": "q.block_state('ots_hotem:construction_fence.state') == 'left' && q.block_state('ots_hotem:construction_fence.rope') == true",
+                    "r_r": "q.block_state('ots_hotem:construction_fence.state') == 'right' && q.block_state('ots_hotem:construction_fence.rope') == true"
+                }
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "ots_hotem:construction_fence",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": 0.5
+                }
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "liquid_type": "water",
+                        "can_contain_liquid": false,
+                        "on_liquid_touches": "blocking"
+                    }
+                ]
+            },
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "minecraft:precipitation_interactions": {
+                "precipitation_behavior": "none"
+            },
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:light_dampening": 0,
+            "minecraft:flammable": false,
+            "minecraft:loot": "loot_tables/empty.json",
+            "minecraft:destructible_by_mining": false,
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+            "minecraft:map_color": "#b8945f",
+            "tag:ots_hotem": {}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            -90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_fence.rope') == false",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_fence.rope') == true",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            4
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            4
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_fence.rope') == false && q.block_state('ots_hotem:construction_fence.connection.north') == true && q.block_state('ots_hotem:construction_fence.connection.east') == true",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_fence.rope') == false && q.block_state('ots_hotem:construction_fence.connection.north') == true && q.block_state('ots_hotem:construction_fence.connection.west') == true",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_fence.rope') == false && q.block_state('ots_hotem:construction_fence.connection.south') == true && q.block_state('ots_hotem:construction_fence.connection.east') == true",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_fence.rope') == false && q.block_state('ots_hotem:construction_fence.connection.south') == true && q.block_state('ots_hotem:construction_fence.connection.west') == true",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            12,
+                            16,
+                            12
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:texture_set": {
+        "color": "preview_lantern",
+        "metalness_emissive_roughness": "preview_lantern_mer"
+    }
+}

@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","minecraft:client_entity":{"description":{"identifier":"bpl:mark","materials":{"default":"entity_alphablend"},"textures":{"red":"textures/bpl/mark/red","green":"textures/bpl/mark/green"},"geometry":{"default":"geometry.bpl_mark"},"render_controllers":["controller.render.bpl_mark"],"scripts":{"should_update_bones_and_effects_offscreen":false}}}}

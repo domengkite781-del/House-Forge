@@ -1,0 +1,21 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:structure_set": {
+        "description": {
+            "identifier": "ots_hotem:village"
+        },
+        "placement": {
+            "type": "minecraft:random_spread",
+            "salt": 1564239249,
+            "separation": 0,
+            "spacing": 64,
+            "spread_type": "linear"
+        },
+        "structures": [
+            {
+                "structure": "ots_hotem:village",
+                "weight": 1
+            }
+        ]
+    }
+}

@@ -1,0 +1,47 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:villager_all_2",
+            "geometry": {
+                "default": "geometry.ots_hotem.all_copper_iron_golem_hammer.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/villager_all"
+            },
+            "materials": {
+                "default": "entity_emissive_alpha"
+            },
+            "animations": {
+                "idle": "animation.ots_hotem.all_copper_iron_golem_hammer.idle",
+                "setup1": "animation.ots_hotem.all_copper_iron_golem_hammer.setup1",
+                "setup2": "animation.ots_hotem.all_copper_iron_golem_hammer.setup2",
+                "anim1": "animation.ots_hotem.all_copper_iron_golem_hammer.anim1",
+                "anim2": "animation.ots_hotem.all_copper_iron_golem_hammer.anim2",
+                "ac.anim1": "controller.animation.ots_hotem.all_copper_iron_golem_hammer.anim1",
+                "ac.anim2": "controller.animation.ots_hotem.all_copper_iron_golem_hammer.anim2"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.random = math.random_integer(0,100);"
+                ],
+                "animate": [
+                    "idle",
+                    "ac.anim1",
+                    "ac.anim2"
+                ],
+                "should_update_bones_and_effects_offscreen": true
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem"
+            ],
+            "sound_effects": {
+                "spin": "mob.copper_golem.spin",
+                "hammer": "ots_hotem:villager_hammer"
+            },
+            "particle_effects": {
+                "hammer": "ots_hotem:villager_hammer"
+            }
+        }
+    }
+}

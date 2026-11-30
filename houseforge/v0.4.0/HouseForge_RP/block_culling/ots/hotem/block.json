@@ -1,0 +1,70 @@
+{
+    "format_version": "1.21.80",
+    "minecraft:block_culling_rules": {
+        "description": {
+            "identifier": "ots_hotem:block_culling"
+        },
+        "rules": [
+            {
+                "condition": "same_block",
+                "cull_against_full_and_opaque": true,
+                "geometry_part": {
+                    "bone": "root",
+                    "cube": 0,
+                    "face": "north"
+                },
+                "direction": "north"
+            },
+            {
+                "condition": "same_block",
+                "cull_against_full_and_opaque": true,
+                "geometry_part": {
+                    "bone": "root",
+                    "cube": 0,
+                    "face": "south"
+                },
+                "direction": "south"
+            },
+            {
+                "condition": "same_block",
+                "cull_against_full_and_opaque": true,
+                "geometry_part": {
+                    "bone": "root",
+                    "cube": 0,
+                    "face": "east"
+                },
+                "direction": "east"
+            },
+            {
+                "condition": "same_block",
+                "cull_against_full_and_opaque": true,
+                "geometry_part": {
+                    "bone": "root",
+                    "cube": 0,
+                    "face": "west"
+                },
+                "direction": "west"
+            },
+            {
+                "condition": "same_block",
+                "cull_against_full_and_opaque": true,
+                "geometry_part": {
+                    "bone": "root",
+                    "cube": 0,
+                    "face": "up"
+                },
+                "direction": "up"
+            },
+            {
+                "condition": "same_block",
+                "cull_against_full_and_opaque": true,
+                "geometry_part": {
+                    "bone": "root",
+                    "cube": 0,
+                    "face": "down"
+                },
+                "direction": "down"
+            }
+        ]
+    }
+}

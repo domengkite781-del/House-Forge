@@ -1,0 +1,1367 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "ots_hotem:villager_trader",
+            "is_summonable": true,
+            "is_spawnable": true
+        },
+        "component_groups": {
+            "ots_hotem:adult": {
+                "minecraft:preferred_path": {
+                    "default_block_cost": 3,
+                    "jump_cost": 20,
+                    "max_fall_blocks": 1,
+                    "preferred_path_blocks": [
+                        {
+                            "cost": 0,
+                            "blocks": [
+                                "grass_path"
+                            ]
+                        },
+                        {
+                            "cost": 1,
+                            "blocks": [
+                                "cobblestone",
+                                "stone",
+                                "granite",
+                                "polished_granite",
+                                "diorite",
+                                "polished_diorite",
+                                "andesite",
+                                "polished_andesite",
+                                "stone_bricks",
+                                "mossy_stone_bricks",
+                                "cracked_stone_bricks",
+                                "chiseled_stone_bricks",
+                                "sandstone",
+                                "cut_sandstone",
+                                "chiseled_sandstone",
+                                "smooth_sandstone",
+                                "mossy_cobblestone",
+                                "smooth_stone_slab",
+                                "sandstone_slab",
+                                "cobblestone_slab",
+                                "brick_slab",
+                                "stone_brick_slab",
+                                "quartz_slab",
+                                "nether_brick_slab",
+                                "red_sandstone_slab",
+                                "purpur_slab",
+                                "prismarine_slab",
+                                "dark_prismarine_slab",
+                                "prismarine_brick_slab",
+                                "mossy_cobblestone_slab",
+                                "smooth_sandstone_slab",
+                                "red_nether_brick_slab",
+                                "end_stone_brick_slab",
+                                "smooth_red_sandstone_slab",
+                                "polished_andesite_slab",
+                                "andesite_slab",
+                                "diorite_slab",
+                                "polished_diorite_slab",
+                                "granite_slab",
+                                "polished_granite_slab",
+                                "mossy_stone_brick_slab",
+                                "smooth_quartz_slab",
+                                "normal_stone_slab",
+                                "cut_sandstone_slab",
+                                "cut_red_sandstone_slab",
+                                "smooth_stone_double_slab",
+                                "sandstone_double_slab",
+                                "cobblestone_double_slab",
+                                "brick_double_slab",
+                                "stone_brick_double_slab",
+                                "quartz_double_slab",
+                                "nether_brick_double_slab",
+                                "red_sandstone_double_slab",
+                                "purpur_double_slab",
+                                "prismarine_double_slab",
+                                "dark_prismarine_double_slab",
+                                "prismarine_brick_double_slab",
+                                "mossy_cobblestone_double_slab",
+                                "smooth_sandstone_double_slab",
+                                "red_nether_brick_double_slab",
+                                "end_stone_brick_double_slab",
+                                "smooth_red_sandstone_double_slab",
+                                "polished_andesite_double_slab",
+                                "andesite_double_slab",
+                                "diorite_double_slab",
+                                "polished_diorite_double_slab",
+                                "granite_double_slab",
+                                "polished_granite_double_slab",
+                                "mossy_stone_brick_double_slab",
+                                "smooth_quartz_double_slab",
+                                "normal_stone_double_slab",
+                                "cut_sandstone_double_slab",
+                                "cut_red_sandstone_double_slab",
+                                "oak_slab",
+                                "spruce_slab",
+                                "birch_slab",
+                                "jungle_slab",
+                                "acacia_slab",
+                                "dark_oak_slab",
+                                "oak_double_slab",
+                                "spruce_double_slab",
+                                "birch_double_slab",
+                                "jungle_double_slab",
+                                "acacia_double_slab",
+                                "dark_oak_double_slab",
+                                "oak_planks",
+                                "spruce_planks",
+                                "birch_planks",
+                                "jungle_planks",
+                                "acacia_planks",
+                                "dark_oak_planks",
+                                "brick_block",
+                                "nether_brick",
+                                "red_nether_brick",
+                                "end_bricks",
+                                "red_sandstone",
+                                "cut_red_sandstone",
+                                "chiseled_red_sandstone",
+                                "smooth_red_sandstone",
+                                "white_stained_glass",
+                                "orange_stained_glass",
+                                "magenta_stained_glass",
+                                "light_blue_stained_glass",
+                                "yellow_stained_glass",
+                                "lime_stained_glass",
+                                "pink_stained_glass",
+                                "gray_stained_glass",
+                                "light_gray_stained_glass",
+                                "cyan_stained_glass",
+                                "purple_stained_glass",
+                                "blue_stained_glass",
+                                "brown_stained_glass",
+                                "green_stained_glass",
+                                "red_stained_glass",
+                                "black_stained_glass",
+                                "glass",
+                                "glowstone",
+                                "prismarine",
+                                "emerald_block",
+                                "diamond_block",
+                                "lapis_block",
+                                "gold_block",
+                                "redstone_block",
+                                "purple_glazed_terracotta",
+                                "white_glazed_terracotta",
+                                "orange_glazed_terracotta",
+                                "magenta_glazed_terracotta",
+                                "light_blue_glazed_terracotta",
+                                "yellow_glazed_terracotta",
+                                "lime_glazed_terracotta",
+                                "pink_glazed_terracotta",
+                                "gray_glazed_terracotta",
+                                "silver_glazed_terracotta",
+                                "cyan_glazed_terracotta",
+                                "blue_glazed_terracotta",
+                                "brown_glazed_terracotta",
+                                "green_glazed_terracotta",
+                                "red_glazed_terracotta",
+                                "black_glazed_terracotta"
+                            ]
+                        },
+                        {
+                            "cost": 25, //work blocks
+                            "blocks": [
+                                "bed",
+                                "ots_hotem:villager_job_block"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "ots_hotem:general_trader": {
+                "minecraft:behavior.trade_interest": {
+                    "priority": 5,
+                    "carried_item_switch_time": 2,
+                    "cooldown": 2,
+                    "interest_time": 45,
+                    "within_radius": 6,
+                    "remove_item_time": 1
+                },
+                "minecraft:economy_trade_table": {
+                    "display_name": "entity.ots_hotem:villager_trader.general_trader",
+                    "table": "trading/ots/hotem/general_trader_trades.json",
+                    "new_screen": true,
+                    "persist_trades": true,
+                    "cured_discount": [
+                        -25,
+                        -20
+                    ],
+                    "max_cured_discount": [
+                        -25,
+                        -20
+                    ]
+                },
+                "minecraft:collision_box": {
+                    "width": 0.6,
+                    "height": 1.9
+                }
+            },
+            "ots_hotem:collector_trader": {
+                "minecraft:behavior.trade_interest": {
+                    "priority": 5,
+                    "carried_item_switch_time": 2,
+                    "cooldown": 2,
+                    "interest_time": 45,
+                    "within_radius": 6,
+                    "remove_item_time": 1
+                },
+                "minecraft:economy_trade_table": {
+                    "display_name": "entity.ots_hotem:villager_trader.collector_trader",
+                    "table": "trading/ots/hotem/collector_trader_trades.json",
+                    "new_screen": true,
+                    "persist_trades": true,
+                    "cured_discount": [
+                        -25,
+                        -20
+                    ],
+                    "max_cured_discount": [
+                        -25,
+                        -20
+                    ]
+                },
+                "minecraft:collision_box": {
+                    "width": 0.6,
+                    "height": 1.99
+                }
+            },
+            "ots_hotem:prospector_trader": {
+                "minecraft:behavior.trade_interest": {
+                    "priority": 5,
+                    "carried_item_switch_time": 2,
+                    "cooldown": 2,
+                    "interest_time": 45,
+                    "within_radius": 6,
+                    "remove_item_time": 1
+                },
+                "minecraft:economy_trade_table": {
+                    "display_name": "entity.ots_hotem:villager_trader.prospector_trader",
+                    "table": "trading/ots/hotem/prospector_trader_trades.json",
+                    "new_screen": true,
+                    "persist_trades": true,
+                    "cured_discount": [
+                        -25,
+                        -20
+                    ],
+                    "max_cured_discount": [
+                        -25,
+                        -20
+                    ]
+                },
+                "minecraft:collision_box": {
+                    "width": 0.6,
+                    "height": 1.7
+                }
+            },
+            "ots_hotem:lumberjack_trader": {
+                "minecraft:behavior.trade_interest": {
+                    "priority": 5,
+                    "carried_item_switch_time": 2,
+                    "cooldown": 2,
+                    "interest_time": 45,
+                    "within_radius": 6,
+                    "remove_item_time": 1
+                },
+                "minecraft:economy_trade_table": {
+                    "display_name": "entity.ots_hotem:villager_trader.lumberjack_trader",
+                    "table": "trading/ots/hotem/lumberjack_trader_trades.json",
+                    "new_screen": true,
+                    "persist_trades": true,
+                    "cured_discount": [
+                        -25,
+                        -20
+                    ],
+                    "max_cured_discount": [
+                        -25,
+                        -20
+                    ]
+                },
+                "minecraft:collision_box": {
+                    "width": 0.6,
+                    "height": 1.99
+                }
+            },
+            "ots_hotem:decorator_trader": {
+                "minecraft:behavior.trade_interest": {
+                    "priority": 5,
+                    "carried_item_switch_time": 2,
+                    "cooldown": 2,
+                    "interest_time": 45,
+                    "within_radius": 6,
+                    "remove_item_time": 1
+                },
+                "minecraft:economy_trade_table": {
+                    "display_name": "entity.ots_hotem:villager_trader.decorator_trader",
+                    "table": "trading/ots/hotem/decorator_trader_trades.json",
+                    "new_screen": true,
+                    "persist_trades": true,
+                    "cured_discount": [
+                        -25,
+                        -20
+                    ],
+                    "max_cured_discount": [
+                        -25,
+                        -20
+                    ]
+                },
+                "minecraft:collision_box": {
+                    "width": 0.6,
+                    "height": 1.99
+                }
+            },
+            "ots_hotem:landscaper_trader": {
+                "minecraft:behavior.trade_interest": {
+                    "priority": 5,
+                    "carried_item_switch_time": 2,
+                    "cooldown": 2,
+                    "interest_time": 45,
+                    "within_radius": 6,
+                    "remove_item_time": 1
+                },
+                "minecraft:economy_trade_table": {
+                    "display_name": "entity.ots_hotem:villager_trader.landscaper_trader",
+                    "table": "trading/ots/hotem/landscaper_trader_trades.json",
+                    "new_screen": true,
+                    "persist_trades": true,
+                    "cured_discount": [
+                        -25,
+                        -20
+                    ],
+                    "max_cured_discount": [
+                        -25,
+                        -20
+                    ]
+                },
+                "minecraft:collision_box": {
+                    "width": 0.6,
+                    "height": 1.99
+                }
+            },
+            "ots_hotem:trade_component": {
+                "minecraft:behavior.trade_interest": {},
+                "minecraft:economy_trade_table": {}
+            },
+            "ots_hotem:resupply": {
+                "minecraft:trade_resupply": {}
+            },
+            "ots_hotem:job_specific_goals": {
+                "minecraft:behavior.explore_outskirts": {},
+                "minecraft:behavior.mingle": {},
+                "minecraft:behavior.sleep": {},
+                "minecraft:behavior.work": {}
+            },
+            "ots_hotem:basic_schedule": {
+                "minecraft:scheduler": {
+                    "min_delay_secs": 0,
+                    "max_delay_secs": 10,
+                    "scheduled_events": [
+                        {
+                            "event": "ots_hotem:schedule_wander_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 0
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 8000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_gather_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 8000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 10000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_wander_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 10000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 11000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_home_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 11000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 12000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_bed_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 12000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 24000
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "ots_hotem:work_schedule": {
+                "minecraft:scheduler": {
+                    "min_delay_secs": 0,
+                    "max_delay_secs": 10,
+                    "scheduled_events": [
+                        {
+                            "event": "ots_hotem:schedule_work_pro_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 0
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 8000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_gather_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 8000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 10000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_work_pro_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 10000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 11000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_home_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 11000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 12000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_bed_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 12000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 24000
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "ots_hotem:child_schedule": {
+                "minecraft:scheduler": {
+                    "min_delay_secs": 0,
+                    "max_delay_secs": 10,
+                    "scheduled_events": [
+                        {
+                            "event": "ots_hotem:schedule_play_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 0
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 11000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_home_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 11000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 12000
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "event": "ots_hotem:schedule_bed_villager",
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": ">=",
+                                        "value": 12000
+                                    },
+                                    {
+                                        "test": "hourly_clock_time",
+                                        "operator": "<",
+                                        "value": 24000
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "ots_hotem:bed_schedule_villager": {
+                "minecraft:behavior.sleep": {
+                    "priority": 3,
+                    "goal_radius": 1.5,
+                    "sleep_collider_height": 0.3,
+                    "sleep_collider_width": 1,
+                    "sleep_y_offset": 0.6,
+                    "speed_multiplier": 0.6,
+                    "timeout_cooldown": 10
+                }
+            },
+            "ots_hotem:gather_schedule_villager": {
+                "minecraft:behavior.mingle": {
+                    "priority": 7,
+                    "cooldown_time": 10,
+                    "duration": 30,
+                    "mingle_distance": 2,
+                    "mingle_partner_type": "ots_hotem:villager_trader",
+                    "speed_multiplier": 0.5
+                }
+            },
+            "ots_hotem:home_schedule_villager": {}, // Every goal that has to do with villagers working should go here (work goals, secondary goals)
+            // so they can be successfuly removed on schedule change
+            "ots_hotem:wander_schedule_villager": {
+                "minecraft:behavior.explore_outskirts": {
+                    "priority": 9,
+                    "max_wait_time": 10,
+                    "speed_multiplier": 0.6,
+                    "explore_dist": 6,
+                    "min_dist_from_target": 2.5
+                }
+            },
+            "ots_hotem:work_schedule_villager": {
+                "minecraft:behavior.move_to_block": {
+                    "priority": 7,
+                    "tick_interval": 20,
+                    "start_chance": 1,
+                    "search_range": 128,
+                    "search_height": 8,
+                    "goal_radius": 1,
+                    "stay_duration": 100,
+                    "speed_multiplier": 0.5,
+                    "target_selection_method": "random",
+                    "target_offset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "target_blocks": [
+                        "ots_hotem:villager_job_block"
+                    ],
+                    "on_stay_completed": {
+                        "event": "ots_hotem:on_resupply",
+                        "target": "self"
+                    }
+                }
+            },
+            "ots_hotem:start_reroll": {
+                "minecraft:timer": {
+                    "time": 0.1,
+                    "looping": true,
+                    "time_down_event": {
+                        "event": "ots_hotem:trades",
+                        "target": "self"
+                    }
+                }
+            },
+            "ots_hotem:variant_0": { //general trader 1
+                "minecraft:variant": {
+                    "value": 0
+                }
+            },
+            "ots_hotem:variant_1": { //general trader 2
+                "minecraft:variant": {
+                    "value": 1
+                }
+            },
+            "ots_hotem:variant_2": { //general trader 2
+                "minecraft:variant": {
+                    "value": 2
+                }
+            },
+            "ots_hotem:variant_3": { //collector trader
+                "minecraft:variant": {
+                    "value": 3
+                }
+            },
+            "ots_hotem:variant_4": { //prospector trader
+                "minecraft:variant": {
+                    "value": 4
+                }
+            },
+            "ots_hotem:variant_5": { //lumberjack trader
+                "minecraft:variant": {
+                    "value": 5
+                }
+            },
+            "ots_hotem:variant_6": { //decorator trader
+                "minecraft:variant": {
+                    "value": 6
+                }
+            },
+            "ots_hotem:variant_7": { //landscaper trader
+                "minecraft:variant": {
+                    "value": 7
+                }
+            }
+        },
+        "components": {
+            "minecraft:annotation.open_door": {},
+            "minecraft:behavior.avoid_mob_type": {
+                "priority": 4,
+                "max_dist": 16,
+                "entity_types": [
+                    {
+                        "cooldown": 0,
+                        "priority": 0,
+                        "filters": {
+                            "any_of": [
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "zombie"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "zombie_villager"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "illager"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "vex"
+                                },
+                                {
+                                    "test": "is_family",
+                                    "subject": "other",
+                                    "value": "zoglin"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "minecraft:behavior.float": {
+                "priority": 0
+            },
+            "minecraft:behavior.hide": {
+                "priority": 0,
+                "duration": 30,
+                "poi_type": "bed",
+                "speed_multiplier": 0.8
+            },
+            "minecraft:behavior.look_at_player": {
+                "priority": 9
+            },
+            "minecraft:behavior.look_at_trading_player": {
+                "priority": 7
+            },
+            "minecraft:behavior.move_indoors": {
+                "priority": 6,
+                "speed_multiplier": 0.8,
+                "timeout_cooldown": 8
+            },
+            "minecraft:behavior.move_towards_dwelling_restriction": {
+                "priority": 11,
+                "speed_multiplier": 0.6
+            },
+            "minecraft:behavior.panic": {
+                "priority": 1,
+                "speed_multiplier": 0.8
+            },
+            "minecraft:behavior.random_stroll": {
+                "priority": 11,
+                "speed_multiplier": 0.6
+            },
+            "minecraft:behavior.trade_with_player": {
+                "priority": 2,
+                "filters": {
+                    "all_of": [
+                        {
+                            "all_of": [
+                                {
+                                    "test": "in_water",
+                                    "value": false
+                                }
+                            ]
+                        },
+                        {
+                            "any_of": [
+                                {
+                                    "test": "on_ground",
+                                    "value": true
+                                },
+                                {
+                                    "test": "is_sleeping",
+                                    "value": true
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "minecraft:breathable": {
+                "suffocate_time": 0,
+                "total_supply": 15
+            },
+            "minecraft:can_climb": {},
+            "minecraft:collision_box": {
+                "width": 0.6,
+                "height": 1.9
+            },
+            "minecraft:dweller": {
+                "can_find_poi": true,
+                "dwelling_type": "village",
+                "can_migrate": true,
+                "dweller_role": "inhabitant",
+                "first_founding_reward": 5,
+                "update_interval_base": 60,
+                "update_interval_variant": 40
+            },
+            "minecraft:equipment": {
+                "slot_drop_chance": [
+                    {
+                        "drop_chance": 0,
+                        "slot": "slot.weapon.mainhand"
+                    }
+                ]
+            },
+            "minecraft:follow_range": {
+                "value": 128
+            },
+            "minecraft:health": {
+                "value": 40,
+                "max": 40
+            },
+            "minecraft:hide": {},
+            "minecraft:hurt_on_condition": {
+                "damage_conditions": [
+                    {
+                        "cause": "lava",
+                        "damage_per_tick": 4,
+                        "filters": {
+                            "test": "in_lava",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": true
+                        }
+                    }
+                ]
+            },
+            "minecraft:inventory": {
+                "inventory_size": 8,
+                "private": true
+            },
+            "minecraft:is_hidden_when_invisible": {},
+            "minecraft:jump.static": {},
+            "minecraft:leashable": {},
+            "minecraft:leashable_to": {},
+            "minecraft:movement": {
+                "value": 0.5
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:nameable": {},
+            "minecraft:navigation.walk": {
+                "avoid_water": true,
+                "can_open_doors": true,
+                "can_pass_doors": true,
+                "can_path_over_water": true
+            },
+            "minecraft:persistent": {},
+            "minecraft:physics": {},
+            "minecraft:pushable": {
+                "is_pushable": true,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "ots_hotem",
+                    "ots_villager_trader",
+                    "villager",
+                    "mob"
+                ]
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "entity_attack",
+                        "deals_damage": "yes",
+                        "on_damage": {
+                            "event": "ots_hotem:hurt_particle"
+                        }
+                    }
+                ]
+            },
+            "minecraft:interact": {
+                "interactions": [
+                    {
+                        "interact_text": "action.interact.use",
+                        "on_interact": {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "subject": "other",
+                                        "test": "is_family",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "domain": "hand",
+                                        "subject": "other",
+                                        "test": "has_equipment",
+                                        "value": "ots_hotem:reroll_token"
+                                    }
+                                ]
+                            },
+                            "event": "ots_hotem:start_reroll"
+                        },
+                        "swing": true,
+                        "use_item": true
+                    }
+                ]
+            },
+            "minecraft:behavior.drink_potion": {
+                "priority": 1,
+                "speed_modifier": -0.25,
+                "potions": [
+                    {
+                        "chance": 0.05,
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "subject": "self",
+                                    "test": "is_missing_health",
+                                    "value": true
+                                }
+                            ]
+                        },
+                        "id": 21 // Healing
+                    }
+                ]
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "sequence": [
+                    {
+                        "add": {
+                            "component_groups": [
+                                "ots_hotem:adult",
+                                "ots_hotem:work_schedule"
+                            ]
+                        }
+                    },
+                    {
+                        "randomize": [
+                            {
+                                "weight": 1,
+                                "add": {
+                                    "component_groups": [
+                                        "ots_hotem:general_trader",
+                                        "ots_hotem:variant_0"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 1,
+                                "add": {
+                                    "component_groups": [
+                                        "ots_hotem:general_trader",
+                                        "ots_hotem:variant_1"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 1,
+                                "add": {
+                                    "component_groups": [
+                                        "ots_hotem:general_trader",
+                                        "ots_hotem:variant_2"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 1,
+                                "add": {
+                                    "component_groups": [
+                                        "ots_hotem:collector_trader",
+                                        "ots_hotem:variant_3"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 1,
+                                "add": {
+                                    "component_groups": [
+                                        "ots_hotem:prospector_trader",
+                                        "ots_hotem:variant_4"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 1,
+                                "add": {
+                                    "component_groups": [
+                                        "ots_hotem:lumberjack_trader",
+                                        "ots_hotem:variant_5"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 1,
+                                "add": {
+                                    "component_groups": [
+                                        "ots_hotem:decorator_trader",
+                                        "ots_hotem:variant_6"
+                                    ]
+                                }
+                            },
+                            {
+                                "weight": 1,
+                                "add": {
+                                    "component_groups": [
+                                        "ots_hotem:landscaper_trader",
+                                        "ots_hotem:variant_7"
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "minecraft:entity_born": {
+                "trigger": "minecraft:entity_spawned"
+            },
+            "minecraft:entity_transformed": {
+                "trigger": "minecraft:entity_spawned"
+            },
+            "ots_hotem:on_resupply": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:resupply"
+                    ]
+                }
+            },
+            "ots_hotem:become_general_trader": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:general_trader",
+                        "ots_hotem:adult",
+                        "ots_hotem:work_schedule"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:child_schedule",
+                        "ots_hotem:job_specific_goals",
+                        "ots_hotem:trade_component"
+                    ]
+                }
+            },
+            "ots_hotem:become_collector_trader": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:collector_trader",
+                        "ots_hotem:adult",
+                        "ots_hotem:work_schedule"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:child_schedule",
+                        "ots_hotem:job_specific_goals",
+                        "ots_hotem:trade_component"
+                    ]
+                }
+            },
+            "ots_hotem:become_prospector_trader": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:prospector_trader",
+                        "ots_hotem:adult",
+                        "ots_hotem:work_schedule"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:child_schedule",
+                        "ots_hotem:job_specific_goals",
+                        "ots_hotem:trade_component"
+                    ]
+                }
+            },
+            "ots_hotem:become_lumberjack_trader": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:lumberjack_trader",
+                        "ots_hotem:adult",
+                        "ots_hotem:work_schedule"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:child_schedule",
+                        "ots_hotem:job_specific_goals",
+                        "ots_hotem:trade_component"
+                    ]
+                }
+            },
+            "ots_hotem:become_decorator_trader": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:decorator_trader",
+                        "ots_hotem:adult",
+                        "ots_hotem:work_schedule"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:child_schedule",
+                        "ots_hotem:job_specific_goals",
+                        "ots_hotem:trade_component"
+                    ]
+                }
+            },
+            "ots_hotem:become_landscaper_trader": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:landscaper_trader",
+                        "ots_hotem:adult",
+                        "ots_hotem:work_schedule"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:child_schedule",
+                        "ots_hotem:job_specific_goals",
+                        "ots_hotem:trade_component"
+                    ]
+                }
+            },
+            //schedule
+            "ots_hotem:schedule_work_pro_villager": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:work_schedule_villager"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:home_schedule_villager",
+                        "ots_hotem:gather_schedule_villager",
+                        "ots_hotem:wander_schedule_villager",
+                        "ots_hotem:bed_schedule_villager"
+                    ]
+                }
+            },
+            "ots_hotem:schedule_home_villager": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:home_schedule_villager"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:work_schedule_villager",
+                        "ots_hotem:bed_schedule_villager",
+                        "ots_hotem:wander_schedule_villager",
+                        "ots_hotem:gather_schedule_villager",
+                        "ots_hotem:job_specific_goals",
+                        "ots_hotem:resupply"
+                    ]
+                }
+            },
+            "ots_hotem:schedule_bed_villager": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:bed_schedule_villager",
+                        "ots_hotem:resupply"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:work_schedule_villager",
+                        "ots_hotem:home_schedule_villager",
+                        "ots_hotem:gather_schedule_villager",
+                        "ots_hotem:wander_schedule_villager",
+                        "ots_hotem:job_specific_goals"
+                    ]
+                }
+            },
+            "ots_hotem:schedule_gather_villager": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:gather_schedule_villager"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:work_schedule_villager",
+                        "ots_hotem:bed_schedule_villager",
+                        "ots_hotem:wander_schedule_villager",
+                        "ots_hotem:home_schedule_villager",
+                        "ots_hotem:job_specific_goals",
+                        "ots_hotem:resupply"
+                    ]
+                }
+            },
+            "ots_hotem:schedule_wander_villager": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:wander_schedule_villager"
+                    ]
+                },
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:work_schedule_villager",
+                        "ots_hotem:home_schedule_villager",
+                        "ots_hotem:bed_schedule_villager",
+                        "ots_hotem:gather_schedule_villager",
+                        "ots_hotem:job_specific_goals",
+                        "ots_hotem:resupply"
+                    ]
+                }
+            },
+            "ots_hotem:trades": {
+                "sequence": [
+                    {
+                        "remove": {
+                            "component_groups": [
+                                "ots_hotem:start_reroll"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": [
+                            {
+                                "any_of": [
+                                    {
+                                        "test": "is_variant",
+                                        "value": 0
+                                    },
+                                    {
+                                        "test": "is_variant",
+                                        "value": 1
+                                    },
+                                    {
+                                        "test": "is_variant",
+                                        "value": 2
+                                    }
+                                ]
+                            }
+                        ],
+                        "add": {
+                            "component_groups": [
+                                "ots_hotem:general_trader"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": [
+                            {
+                                "test": "is_variant",
+                                "value": 3
+                            }
+                        ],
+                        "add": {
+                            "component_groups": [
+                                "ots_hotem:collector_trader"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": [
+                            {
+                                "test": "is_variant",
+                                "value": 4
+                            }
+                        ],
+                        "add": {
+                            "component_groups": [
+                                "ots_hotem:prospector_trader"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": [
+                            {
+                                "test": "is_variant",
+                                "value": 5
+                            }
+                        ],
+                        "add": {
+                            "component_groups": [
+                                "ots_hotem:lumberjack_trader"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": [
+                            {
+                                "test": "is_variant",
+                                "value": 6
+                            }
+                        ],
+                        "add": {
+                            "component_groups": [
+                                "ots_hotem:decorator_trader"
+                            ]
+                        }
+                    },
+                    {
+                        "filters": [
+                            {
+                                "test": "is_variant",
+                                "value": 7
+                            }
+                        ],
+                        "add": {
+                            "component_groups": [
+                                "ots_hotem:landscaper_trader"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "ots_hotem:start_reroll": {
+                "remove": {
+                    "component_groups": [
+                        "ots_hotem:general_trader",
+                        "ots_hotem:collector_trader",
+                        "ots_hotem:prospector_trader",
+                        "ots_hotem:lumberjack_trader",
+                        "ots_hotem:decorator_trader",
+                        "ots_hotem:landscaper_trader"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:start_reroll"
+                    ]
+                },
+                "queue_command": {
+                    "command": [
+                        "particle ots_hotem:villager_happy ~ ~1 ~",
+                        "playsound random.orb @a ~ ~ ~ 1 1.25"
+                    ]
+                },
+                "play_sound": {
+                    "sound": "haggle.yes"
+                }
+            },
+            "ots_hotem:hurt_particle": {
+                "queue_command": {
+                    "command": [
+                        "particle ots_hotem:villager_angry ~ ~ ~"
+                    ]
+                }
+            }
+        }
+    }
+}

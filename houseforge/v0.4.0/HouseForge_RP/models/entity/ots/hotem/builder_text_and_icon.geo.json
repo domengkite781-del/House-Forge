@@ -1,0 +1,312 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.ots_hotem.builder_text_and_icon.geo",
+				"texture_width": 256,
+				"texture_height": 256,
+				"visible_bounds_width": 8,
+				"visible_bounds_height": 134,
+				"visible_bounds_offset": [0, 65, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 8, 0]
+				},
+				{
+					"name": "main_menu",
+					"parent": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "main_menu_group",
+					"parent": "main_menu",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "main_menu_b1",
+					"parent": "main_menu_group",
+					"pivot": [-21, 9, 0],
+					"cubes": [
+						{
+							"origin": [-25.25, 4.5, -0.01],
+							"size": [8.5, 2.5, 0],
+							"uv": {
+								"north": {"uv": [0, 117], "uv_size": [29.5, 9]}
+							}
+						},
+						{
+							"origin": [-24.25, 2.5, -0.01],
+							"size": [6.5, 2, 0],
+							"uv": {
+								"north": {"uv": [30.5, 117], "uv_size": [26.5, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "main_menu_b2",
+					"parent": "main_menu_group",
+					"pivot": [-7, 9, 0],
+					"cubes": [
+						{
+							"origin": [-10.25, 2.5, -0.01],
+							"size": [6.5, 2, 0],
+							"uv": {
+								"north": {"uv": [25, 126], "uv_size": [26.5, 9]}
+							}
+						},
+						{
+							"origin": [-10.375, 4.5, -0.01],
+							"size": [6.75, 2.5, 0],
+							"uv": {
+								"north": {"uv": [0, 126], "uv_size": [24, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "main_menu_b3",
+					"parent": "main_menu_group",
+					"pivot": [7, 9, 0],
+					"cubes": [
+						{
+							"origin": [2.375, 3.5, -0.01],
+							"size": [9.25, 2.5, 0],
+							"uv": {
+								"north": {"uv": [57, 117], "uv_size": [32.5, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "main_menu_b4",
+					"parent": "main_menu_group",
+					"pivot": [21, 9, 0],
+					"cubes": [
+						{
+							"origin": [15.75, 3.5, -0.01],
+							"size": [10.5, 2.5, 0],
+							"uv": {
+								"north": {"uv": [51.5, 126], "uv_size": [37, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "main_menu_control",
+					"parent": "main_menu",
+					"pivot": [-21, 9, 0],
+					"cubes": [
+						{
+							"origin": [-24.25, -2, -2],
+							"size": [7, 2, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [32, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "main_menu_control_pc",
+					"parent": "main_menu_control",
+					"pivot": [0.25, 0, 0],
+					"cubes": [
+						{
+							"origin": [-26.75, -2.5, -2],
+							"size": [3, 3, 0],
+							"uv": {
+								"north": {"uv": [128, 0], "uv_size": [16, 16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "main_menu_control_mobile",
+					"parent": "main_menu_control",
+					"pivot": [0.25, 0, 0],
+					"cubes": [
+						{
+							"origin": [-26.5, -2.25, -2],
+							"size": [2.5, 2.5, 0],
+							"uv": {
+								"north": {"uv": [128, 64], "uv_size": [16, 16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "main_menu_control_console",
+					"parent": "main_menu_control",
+					"pivot": [0.25, 0, 0],
+					"cubes": [
+						{
+							"origin": [-26.5, -2.25, -2],
+							"size": [2.5, 2.5, 0],
+							"uv": {
+								"north": {"uv": [128, 16], "uv_size": [16, 16]}
+							}
+						}
+					]
+				},
+				{
+					"name": "main_menu_title",
+					"parent": "main_menu",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "builder",
+					"parent": "main_menu_title",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-10.375, 22, 0],
+							"size": [20.75, 3, 0],
+							"uv": {
+								"north": {"uv": [0, 18], "uv_size": [62, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "slot_menu",
+					"parent": "root",
+					"pivot": [0, 8, 0]
+				},
+				{
+					"name": "slot_menu_title",
+					"parent": "slot_menu",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "single",
+					"parent": "slot_menu_title",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-9.5, 22, 0],
+							"size": [19, 3, 0],
+							"uv": {
+								"north": {"uv": [0, 36], "uv_size": [57, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "mega",
+					"parent": "slot_menu_title",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-8.5, 22, 0],
+							"size": [17, 3, 0],
+							"uv": {
+								"north": {"uv": [0, 45], "uv_size": [51.5, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "environment",
+					"parent": "slot_menu_title",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-5.375, 22, 0],
+							"size": [10.75, 3, 0],
+							"uv": {
+								"north": {"uv": [0, 54], "uv_size": [32.5, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "build_misc",
+					"parent": "slot_menu_title",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-6.125, 22, 0],
+							"size": [12.25, 3, 0],
+							"uv": {
+								"north": {"uv": [0, 63], "uv_size": [37, 9]}
+							}
+						}
+					]
+				},
+				{
+					"name": "slot_menu_total",
+					"parent": "slot_menu",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-30.5, 20.75, -2],
+							"size": [3.75, 1.25, 0],
+							"uv": {
+								"north": {"uv": [128, 105.5], "uv_size": [14, 4.5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "total1",
+					"parent": "slot_menu_total",
+					"pivot": [0.25, 0, 0],
+					"cubes": [
+						{
+							"origin": [-26.5, 20.75, -2],
+							"size": [1.75, 1.25, 0],
+							"uv": {
+								"north": {"uv": [162.5, 150], "uv_size": [6.5, 4.5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "total2",
+					"parent": "slot_menu_total",
+					"pivot": [0.25, 0, 0],
+					"cubes": [
+						{
+							"origin": [-26.5, 20.75, -2],
+							"size": [1.75, 1.25, 0],
+							"uv": {
+								"north": {"uv": [179.5, 139], "uv_size": [6.5, 4.5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "total3",
+					"parent": "slot_menu_total",
+					"pivot": [0.25, 0, 0],
+					"cubes": [
+						{
+							"origin": [-26.5, 20.75, -2],
+							"size": [1.75, 1.25, 0],
+							"uv": {
+								"north": {"uv": [205, 133.5], "uv_size": [6.5, 4.5]}
+							}
+						}
+					]
+				},
+				{
+					"name": "total4",
+					"parent": "slot_menu_total",
+					"pivot": [0.25, 0, 0],
+					"cubes": [
+						{
+							"origin": [-26.5, 20.75, -2],
+							"size": [1.75, 1.25, 0],
+							"uv": {
+								"north": {"uv": [188, 150], "uv_size": [6.5, 4.5]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

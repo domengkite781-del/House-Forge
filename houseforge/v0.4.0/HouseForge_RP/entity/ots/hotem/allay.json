@@ -1,0 +1,30 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:allay",
+            "geometry": {
+                "default": "geometry.ots_hotem.allay.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/allay"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "animations": {
+                "lookat": "animation.ots_hotem.allay.lookat",
+                "idle": "animation.ots_hotem.allay.idle"
+            },
+            "scripts": {
+                "animate": [
+                    "lookat",
+                    "idle"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem.allay"
+            ]
+        }
+    }
+}

@@ -1,0 +1,212 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "ots_hotem:builder_table_display",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "animations": {
+                "clear_effect": "animation.ots_hotem.clear_effect"
+            },
+            "scripts": {
+                "animate": [
+                    "clear_effect"
+                ]
+            },
+            "properties": {
+                "ots_hotem:builder_table_display.interact": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.menu": {
+                    "type": "enum",
+                    "values": [
+                        "single",
+                        "mega",
+                        "environment",
+                        "build_misc",
+
+                        "in_single",
+                        "in_mega",
+                        "in_environment",
+                        "in_build_misc",
+
+                        "in_confirm",
+                        "in_cancel",
+
+                        "build",
+                        "cancel",
+
+                        "done",
+                        "remove"
+                    ],
+                    "default": "single",
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.str.1": { //single
+                    "type": "int",
+                    "range": [
+                        0,
+                        512
+                    ],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.str.2": { //mega
+                    "type": "int",
+                    "range": [
+                        0,
+                        512
+                    ],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.str.3": { //environment
+                    "type": "int",
+                    "range": [
+                        0,
+                        512
+                    ],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.str.4": { //build_misc
+                    "type": "int",
+                    "range": [
+                        0,
+                        512
+                    ],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.cost": {
+                    "type": "int",
+                    "range": [
+                        0,
+                        512
+                    ],
+                    "default": 8,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.size_x": {
+                    "type": "int",
+                    "range": [
+                        0,
+                        512
+                    ],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.size_z": {
+                    "type": "int",
+                    "range": [
+                        0,
+                        512
+                    ],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.border": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.border.center": {
+                    "type": "int",
+                    "range": [
+                        0,
+                        512
+                    ],
+                    "default": 0,
+                    "client_sync": true
+                },
+                "ots_hotem:builder_table_display.border.rotation": {
+                    "type": "int",
+                    "range": [
+                        0,
+                        360
+                    ],
+                    "default": 0,
+                    "client_sync": true
+                }
+            }
+        },
+        "component_groups": {
+            "ots_hotem:despawn": {
+                "minecraft:instant_despawn": {},
+                "minecraft:scale": {
+                    "value": 0
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": [
+                    "ots_hotem"
+                ]
+            },
+            "minecraft:health": {
+                "value": 1,
+                "min": 1,
+                "max": 1
+            },
+            "minecraft:collision_box": {
+                "width": 0,
+                "height": 0
+            },
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1
+            },
+            "minecraft:cannot_be_attacked": {},
+            "minecraft:body_rotation_blocked": {},
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:nameable": {
+                "allow_name_tag_renaming": false,
+                "always_show": false
+            },
+            "minecraft:persistent": {},
+            "minecraft:environment_sensor": {
+                "triggers": [
+                    {
+                        "filters": {
+                            "all_of": [
+                                {
+                                    "test": "in_block",
+                                    "subject": "self",
+                                    "operator": "!=",
+                                    "value": "ots_hotem:builder_table"
+                                }
+                            ]
+                        },
+                        "event": "ots_hotem:despawn"
+                    }
+                ]
+            }
+        },
+        "events": {
+            "ots_hotem:despawn": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:despawn"
+                    ]
+                }
+            }
+        }
+    }
+}

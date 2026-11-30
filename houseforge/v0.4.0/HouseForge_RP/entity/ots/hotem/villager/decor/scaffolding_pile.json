@@ -1,0 +1,20 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:scaffolding_pile",
+            "geometry": {
+                "default": "geometry.ots_hotem.scaffolding_pile.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/scaffolding_pile"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem"
+            ]
+        }
+    }
+}

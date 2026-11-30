@@ -1,0 +1,415 @@
+{
+  "format_version": "1.26.0",
+  "sound_definitions": {
+    "ots_hotem:allay_left_click": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/allay_left_click"],
+      "subtitle": "subtitles.ots_hotem.allay_left_click"
+    },
+    "ots_hotem:allay_open": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/allay_open"],
+      "subtitle": "subtitles.ots_hotem.allay_open"
+    },
+    "ots_hotem:allay_pet": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/ots/hotem/allay_pet_1",
+          "volume": 0.25,
+          "pitch": 1.5
+        },
+        {
+          "name": "sounds/ots/hotem/allay_pet_2",
+          "volume": 0.25,
+          "pitch": 1.5
+        },
+        {
+          "name": "sounds/ots/hotem/allay_pet_3",
+          "volume": 0.25,
+          "pitch": 1.5
+        }
+      ],
+      "subtitle": "subtitles.ots_hotem.allay_pet"
+    },
+    "ots_hotem:allay_cancel": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/ots/hotem/allay_cancel",
+          "volume": 0.5,
+          "pitch": 1.5
+        }
+      ],
+      "subtitle": "subtitles.ots_hotem.allay_cancel"
+    },
+    "ots_hotem:chicken_idle": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/ots/hotem/chicken_idle_1",
+        "sounds/ots/hotem/chicken_idle_2",
+        "sounds/ots/hotem/chicken_idle_3"
+      ],
+      "subtitle": "subtitles.ots_hotem.chicken_idle"
+    },
+    "ots_hotem:chicken_left_click": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/ots/hotem/chicken_left_click_1",
+        "sounds/ots/hotem/chicken_left_click_2",
+        "sounds/ots/hotem/chicken_left_click_3"
+      ],
+      "subtitle": "subtitles.ots_hotem.chicken_left_click"
+    },
+    "ots_hotem:chicken_open": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/ots/hotem/chicken_open_1",
+        "sounds/ots/hotem/chicken_open_2",
+        "sounds/ots/hotem/chicken_open_3"
+      ],
+      "subtitle": "subtitles.ots_hotem.chicken_open"
+    },
+    "ots_hotem:chicken_pet": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        "sounds/ots/hotem/chicken_pet_1",
+        "sounds/ots/hotem/chicken_pet_2",
+        "sounds/ots/hotem/chicken_pet_3"
+      ],
+      "subtitle": "subtitles.ots_hotem.chicken_pet"
+    },
+    "ots_hotem:chicken_cancel": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/chicken_cancel"],
+      "subtitle": "subtitles.ots_hotem.chicken_cancel"
+    },
+    //structure sounds
+    "ots_hotem:str_build": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/str_build_30"],
+      "subtitle": "subtitles.ots_hotem.str_build"
+    },
+    "ots_hotem:str_build_15": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/str_build_15"],
+      "subtitle": "subtitles.ots_hotem.str_build"
+    },
+    "ots_hotem:str_build_30": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/str_build_30"],
+      "subtitle": "subtitles.ots_hotem.str_build"
+    },
+    "ots_hotem:str_build_50": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/str_build_50"],
+      "subtitle": "subtitles.ots_hotem.str_build"
+    },
+    "ots_hotem:str_select": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/str_select"],
+      "subtitle": "subtitles.ots_hotem.str_select"
+    },
+    "ots_hotem:str_cancel": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/str_cancel"],
+      "subtitle": "subtitles.ots_hotem.str_cancel"
+    },
+    "ots_hotem:str_refund": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/str_refund"],
+      "subtitle": "subtitles.ots_hotem.str_refund"
+    },
+    "ots_hotem:str_remove": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/str_remove"],
+      "subtitle": "subtitles.ots_hotem.str_remove"
+    },
+    //ui sounds
+    "ots_hotem:ui_build_str": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/ui_build_str"],
+      "subtitle": "subtitles.ots_hotem.ui_build_str"
+    },
+    "ots_hotem:ui_close": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/ui_close"],
+      "subtitle": "subtitles.ots_hotem.ui_close"
+    },
+    "ots_hotem:ui_done_str": {
+      "category": "neutral",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/ui_done_str"],
+      "subtitle": "subtitles.ots_hotem.ui_done_str"
+    },
+    "ots_hotem:ui_mega_warning": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/ui_mega_warning"],
+      "subtitle": "subtitles.ots_hotem.ui_mega_warning"
+    },
+    "ots_hotem:ui_left_click": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/ui_left_click"],
+      "subtitle": "subtitles.ots_hotem.ui_left_click"
+    },
+    "ots_hotem:ui_move_button": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/ui_move_button"],
+      "subtitle": "subtitles.ots_hotem.ui_move_button"
+    },
+    "ots_hotem:ui_open": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/ui_open"],
+      "subtitle": "subtitles.ots_hotem.ui_open"
+    },
+    "ots_hotem:ui_right_click": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/ui_right_click"],
+      "subtitle": "subtitles.ots_hotem.ui_right_click"
+    },
+    "ots_hotem:ui_select_str": {
+      "category": "ui",
+      "__use_legacy_max_distance": "true",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": ["sounds/ots/hotem/ui_select_str"],
+      "subtitle": "subtitles.ots_hotem.ui_select_str"
+    },
+    //use vanilla sound
+    "ots_hotem:villager_hammer": {
+      "__use_legacy_max_distance": "true",
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "load_on_low_memory": true,
+          "name": "sounds/block/scaffold/place1",
+          "pitch": 0.3,
+          "volume": 0.4
+        },
+        {
+          "name": "sounds/block/scaffold/place2",
+          "pitch": 0.35,
+          "volume": 0.4
+        },
+        {
+          "name": "sounds/block/scaffold/place3",
+          "pitch": 0.5,
+          "volume": 0.4
+        },
+        {
+          "name": "sounds/block/scaffold/place4",
+          "pitch": 0.2,
+          "volume": 0.4
+        }
+      ],
+      "subtitle": "subtitles.ots_hotem.villager_hammer"
+    },
+    "ots_hotem:random.pop": {
+      "__use_legacy_max_distance": "true",
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/random/pop",
+          "volume": 0.25,
+          "pitch": 1.5
+        }
+      ],
+      "subtitle": "subtitles.entity.item.pickup"
+    },
+    "ots_hotem:random.pop2": {
+      "__use_legacy_max_distance": "true",
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/random/pop",
+          "volume": 0.25,
+          "pitch": 0.75
+        }
+      ],
+      "subtitle": "subtitles.entity.item.pickup"
+    },
+    "ots_hotem:mob.parrot.fly": {
+      "__use_legacy_max_distance": "true",
+      "category": "neutral",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "name": "sounds/mob/parrot/fly1",
+          "volume": 0.5,
+          "pitch": 1
+        },
+        {
+          "name": "sounds/mob/parrot/fly2",
+          "volume": 0.5,
+          "pitch": 1
+        },
+        {
+          "name": "sounds/mob/parrot/fly3",
+          "volume": 0.5,
+          "pitch": 1
+        },
+        {
+          "name": "sounds/mob/parrot/fly4",
+          "volume": 0.5,
+          "pitch": 1
+        },
+        {
+          "name": "sounds/mob/parrot/fly5",
+          "volume": 0.5,
+          "pitch": 1
+        },
+        {
+          "name": "sounds/mob/parrot/fly6",
+          "volume": 0.5,
+          "pitch": 1
+        },
+        {
+          "name": "sounds/mob/parrot/fly7",
+          "volume": 0.5,
+          "pitch": 1
+        },
+        {
+          "name": "sounds/mob/parrot/fly8",
+          "volume": 0.5,
+          "pitch": 1
+        }
+      ],
+      "subtitle": "subtitles.entity.parrot.fly"
+    },
+    "ots_hotem:mob.villager.say" : {
+         "__use_legacy_max_distance" : "true",
+         "category" : "neutral",
+         "max_distance" : null,
+         "min_distance" : null,
+         "sounds" : [
+            {
+              "name": "sounds/mob/villager/haggle1",
+              "volume": 0.5,
+              "pitch": 1
+            },
+            {
+              "name": "sounds/mob/villager/haggle2",
+              "volume": 0.5,
+              "pitch": 1
+            },
+            {
+              "name": "sounds/mob/villager/haggle3",
+              "volume": 0.5,
+              "pitch": 1
+            },
+            {
+              "name": "sounds/mob/villager/no1",
+              "volume": 0.5,
+              "pitch": 1
+            },
+            {
+              "name": "sounds/mob/villager/no2",
+              "volume": 0.5,
+              "pitch": 1
+            },
+            {
+              "name": "sounds/mob/villager/no3",
+              "volume": 0.5,
+              "pitch": 1
+            },
+            {
+              "name": "sounds/mob/villager/yes1",
+              "volume": 0.5,
+              "pitch": 1
+            },
+            {
+              "name": "sounds/mob/villager/yes2",
+              "volume": 0.5,
+              "pitch": 1
+            },
+            {
+              "name": "sounds/mob/villager/yes3",
+              "volume": 0.5,
+              "pitch": 1
+            }
+         ],
+         "subtitle" : "subtitles.entity.villager.ambient"
+      }
+  }
+}

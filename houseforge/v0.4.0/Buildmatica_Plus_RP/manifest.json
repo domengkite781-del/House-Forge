@@ -1,0 +1,313 @@
+{
+  "format_version": 3,
+  "header": {
+    "name": "Buildmatica Plus",
+    "description": "Buildmatica with Auto Build, the stick menu and more. Add your builds with a builds pack from the website.",
+    "uuid": "21fc82eb-aa77-4ab8-984e-8fc20148583d",
+    "version": "1.0.1",
+    "min_engine_version": "1.21.110"
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5855a9c5-f187-4553-b8b0-62873140e0fa",
+      "version": "1.0.1"
+    }
+  ],
+  "settings": [
+    {
+      "type": "label",
+      "text": "Live block count shows how many blocks you already have. It reads your inventory all the time and can lag on low-end devices. Turn it on or off in the subpack list."
+    },
+    {
+      "type": "label",
+      "text": ""
+    },
+    {
+      "type": "slider",
+      "text": "Texture strength (%)",
+      "name": "holo:opacity",
+      "min": 5,
+      "max": 100,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "toggle",
+      "text": "Blueprint grid",
+      "name": "holo:grid",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "text": "Build outline box",
+      "name": "holo:bbox",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "text": "Center the build on the armor stand",
+      "name": "holo:center",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "text": "Hide armor stands that show a build",
+      "name": "holo:hide_stand",
+      "default": false
+    },
+    {
+      "type": "toggle",
+      "text": "Hide entities in builds (mobs, minecarts, boats, armor stands)",
+      "name": "holo:hide_entities",
+      "default": false
+    },
+    {
+      "type": "slider",
+      "text": "Grid line width (1 thin, 2 normal, 3 bold)",
+      "name": "holo:grid_width",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "dropdown",
+      "text": "Grid color",
+      "name": "holo:grid_color",
+      "options": [
+        {
+          "name": "default",
+          "text": "Default"
+        },
+        {
+          "name": "white",
+          "text": "White"
+        },
+        {
+          "name": "light_gray",
+          "text": "Light gray"
+        },
+        {
+          "name": "black",
+          "text": "Black"
+        },
+        {
+          "name": "red",
+          "text": "Red"
+        },
+        {
+          "name": "orange",
+          "text": "Orange"
+        },
+        {
+          "name": "yellow",
+          "text": "Yellow"
+        },
+        {
+          "name": "lime",
+          "text": "Lime"
+        },
+        {
+          "name": "green",
+          "text": "Green"
+        },
+        {
+          "name": "cyan",
+          "text": "Cyan"
+        },
+        {
+          "name": "blue",
+          "text": "Blue"
+        },
+        {
+          "name": "purple",
+          "text": "Purple"
+        },
+        {
+          "name": "pink",
+          "text": "Pink"
+        },
+        {
+          "name": "rgb",
+          "text": "RGB (animated)"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "toggle",
+      "text": "Grid tint on blocks",
+      "name": "holo:grid_fill",
+      "default": true
+    },
+    {
+      "type": "label",
+      "text": ""
+    },
+    {
+      "type": "toggle",
+      "text": "Show first build on an empty stand",
+      "name": "holo:plain",
+      "default": false
+    },
+    {
+      "type": "dropdown",
+      "text": "Armor stand looks like",
+      "name": "holo:layout",
+      "options": [
+        {
+          "name": "projector",
+          "text": "Projector"
+        },
+        {
+          "name": "stand",
+          "text": "Armor stand"
+        }
+      ],
+      "default": "projector"
+    },
+    {
+      "type": "label",
+      "text": "The other one is only shown beside it. Always tap the spot where you placed the armor stand."
+    },
+    {
+      "type": "label",
+      "text": ""
+    },
+    {
+      "type": "dropdown",
+      "text": "With a helmet show",
+      "name": "holo:layer_mode",
+      "options": [
+        {
+          "name": "single",
+          "text": "One layer"
+        },
+        {
+          "name": "below",
+          "text": "This and below"
+        },
+        {
+          "name": "above",
+          "text": "This and above"
+        }
+      ],
+      "default": "single"
+    },
+    {
+      "type": "dropdown",
+      "text": "Change layer with",
+      "name": "holo:helmet",
+      "options": [
+        {
+          "name": "tap",
+          "text": "Sneak + tap"
+        },
+        {
+          "name": "feet",
+          "text": "Your feet (live)"
+        },
+        {
+          "name": "look",
+          "text": "Look up + jump or crouch"
+        }
+      ],
+      "default": "tap"
+    },
+    {
+      "type": "dropdown",
+      "text": "Your feet shows",
+      "name": "holo:feet_layer",
+      "options": [
+        {
+          "name": "both",
+          "text": "Under you + your layer"
+        },
+        {
+          "name": "under",
+          "text": "Layer under you"
+        },
+        {
+          "name": "feet",
+          "text": "Your layer"
+        },
+        {
+          "name": "next",
+          "text": "Layer above you"
+        }
+      ],
+      "default": "both"
+    },
+    {
+      "type": "label",
+      "text": "Old builds packs only"
+    },
+    {
+      "type": "dropdown",
+      "text": "Hologram look",
+      "name": "holo:type",
+      "options": [
+        {
+          "name": "material",
+          "text": "Materials"
+        },
+        {
+          "name": "texture",
+          "text": "Texture"
+        }
+      ],
+      "default": "texture"
+    },
+    {
+      "type": "slider",
+      "text": "Grid strength (%)",
+      "name": "holo:grid_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "type": "dropdown",
+      "text": "On the projector show",
+      "name": "holo:top",
+      "options": [
+        {
+          "name": "item",
+          "text": "Item"
+        },
+        {
+          "name": "model",
+          "text": "Small build"
+        },
+        {
+          "name": "both",
+          "text": "Both"
+        }
+      ],
+      "default": "item"
+    }
+  ],
+  "subpacks": [
+    {
+      "folder_name": "live_off",
+      "name": "Live block count: Off",
+      "memory_performance_tier": 1
+    },
+    {
+      "folder_name": "live_on",
+      "name": "Live block count: On (can lag)",
+      "memory_performance_tier": 0
+    }
+  ],
+  "capabilities": [
+    "pbr"
+  ],
+  "dependencies": [
+    {
+      "uuid": "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9",
+      "version": "1.0.1"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:villager_fly_1",
+            "geometry": {
+                "default": "geometry.ots_hotem.fly_allay_block.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/villager_all"
+            },
+            "materials": {
+                "default": "entity_emissive_alpha"
+            },
+            "animations": {
+                "anim1": "animation.ots_hotem.fly_allay_block.anim1"
+            },
+            "scripts": {
+                "animate": [
+                    "anim1"
+                ],
+                "should_update_bones_and_effects_offscreen": true
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem"
+            ]
+        }
+    }
+}

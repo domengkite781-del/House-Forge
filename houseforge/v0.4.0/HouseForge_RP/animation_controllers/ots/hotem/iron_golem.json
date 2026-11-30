@@ -1,0 +1,91 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.ots_hotem.iron_golem.moving": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "variables": {
+                        "update_time_moving": {
+                            "input": "((q.modified_distance_moved/30) + (q.delta_time + q.anim_time))*0.7"
+                        },
+                        "move_speed": {
+                            "input": "q.modified_move_speed",
+                            "remap_curve": {
+                                "0.0": 2.5,
+                                "0.5": 1.5,
+                                "0.75": 1,
+                                "1.0": 1
+                            }
+                        }
+                    },
+                    "animations": [
+                        {
+                            "move": "q.modified_move_speed * v.move_speed"
+                        }
+                    ],
+                    "transitions": [
+                        {
+                            "in_air": "!q.is_on_ground"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "in_air": {
+                    "transitions": [
+                        {
+                            "default": "q.is_on_ground"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                }
+            }
+        },
+        "controller.animation.ots_hotem.iron_golem.attack": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "attack": "v.attack_time"
+                        }
+                    ]
+                },
+                "attack": {
+                    "animations": [
+                        "attack"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.ots_hotem.iron_golem.raise": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "raise": "q.is_item_equipped('main_hand')"
+                        }
+                    ],
+                    "blend_transition": 0.1
+                },
+                "raise": {
+                    "animations": [
+                        "raise"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!q.is_item_equipped('main_hand')"
+                        }
+                    ],
+                    "blend_transition": 0.1
+                }
+            }
+        }
+    }
+}

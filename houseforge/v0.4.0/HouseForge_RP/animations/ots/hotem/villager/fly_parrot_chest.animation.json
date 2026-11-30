@@ -1,0 +1,25 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.ots_hotem.fly_parrot_chest.anim1": {
+			"loop": true,
+			"bones": {
+				"parrot_left_wing": {
+					"rotation": [0, 0, "-5.0 - (math.sin(q.anim_time * 57.3 * 40.0) + 1.0) * 57.3"]
+				},
+				"parrot_right_wing": {
+					"rotation": [0, 0, "5.0 + (math.sin(q.anim_time * 57.3 * 40.0) + 1.0) * 57.3"]
+				},
+				"parrot_tail": {
+					"rotation": ["math.cos(q.anim_time * 38.17) * 17.0 - this", 0, 0]
+				},
+				"parrot": {
+					"position": [0, "(math.sin(q.anim_time * 57.3 * 40.0) + 1.0) * 0.3", 0]
+				},
+				"chest": {
+					"rotation": ["-22.5 - math.cos(q.anim_time * 57.3 * 40)", 0, "math.sin(q.anim_time * 180) * 8"]
+				}
+			}
+		}
+	}
+}

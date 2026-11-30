@@ -1,0 +1,17 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "ots_hotem:tree_feature"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:feature_pool_element",
+                    "feature": "ots_hotem:village_tree_all_sc"
+                },
+                "weight": 3
+            }
+        ]
+    }
+}

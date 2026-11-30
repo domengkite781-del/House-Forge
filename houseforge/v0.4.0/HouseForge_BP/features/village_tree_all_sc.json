@@ -1,0 +1,38 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "ots_hotem:village_tree_all_sc"
+    },
+    "places_feature": "ots_hotem:village_tree_all_rd",
+    "distribution": {
+      "iterations": 4,
+      "scatter_chance": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "x": {
+        "distribution": "uniform",
+        "extent": [
+          -6,
+          6
+        ]
+      },
+      "y": {
+        "distribution": "uniform",
+        "extent": [
+          -1,
+          0
+        ]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [
+          -6,
+          6
+        ]
+      }
+    },
+    "project_input_to_floor": true
+  }
+}

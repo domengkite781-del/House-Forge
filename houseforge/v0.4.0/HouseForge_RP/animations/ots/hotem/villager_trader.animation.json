@@ -1,0 +1,159 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.ots_hotem.villager_trader.lookat": {
+			"loop": true,
+			"bones": {
+				"head_rot": {
+					"rotation": ["q.target_x_rotation", "q.target_y_rotation", 0]
+				}
+			}
+		},
+		"animation.ots_hotem.villager_trader.vertical": {
+			"loop": true,
+			"bones": {
+				"head_rot": {
+					"rotation": ["v.main_vertical*5", 0, 0],
+					"position": [0, "v.main_vertical/2", 0]
+				},
+				"arms": {
+					"rotation": ["v.main_vertical*5", 0, 0],
+					"position": [0, "-v.main_vertical/2", 0]
+				},
+				"right_leg": {
+					"position": [0, "-v.main_vertical/2", 0]
+				},
+				"left_leg": {
+					"position": [0, "-v.main_vertical/2", 0]
+				},
+				"waist": {
+					"position": [0, "v.main_vertical/2", 0]
+				},
+				"barrel": {
+					"rotation": ["v.main_vertical*5", 0, 0]
+				}
+			}
+		},
+		"animation.ots_hotem.villager_trader.idle": {
+			"loop": true,
+			"bones": {
+				"head_rot": {
+					"rotation": ["-math.sin(q.anim_time*96+50)*5", 0, "math.cos(q.anim_time*96/2+50)*2"],
+					"position": [0, "-math.sin(q.anim_time*96-50)*0.25", 0]
+				},
+				"arms": {
+					"rotation": ["-math.cos(q.anim_time*96)*5", 0, 0]
+				},
+				"waist": {
+					"rotation": ["math.sin(q.anim_time*96)*2.5", 0, "math.cos(q.anim_time*96/2)*1"],
+					"position": [0, "-math.sin(q.anim_time*96)*0.25", 0]
+				},
+				"rightItem": {
+					"position": [0, "v.raise_y", "v.raise_z"]
+				}
+			}
+		},
+		"animation.ots_hotem.villager_trader.idle_water": {
+			"loop": true,
+			"bones": {
+				"arms": {
+					"rotation": ["math.cos(q.anim_time*387)*30-15", 0, 0],
+					"position": [0, "math.sin(q.anim_time*387)*1", 0]
+				},
+				"right_leg": {
+					"rotation": ["math.cos(q.anim_time*387*1.1+100)*30", 0, "-math.sin(q.anim_time*387*1.1+100)*15+15"],
+					"position": [0, "math.sin(q.anim_time*387)*2", 0]
+				},
+				"left_leg": {
+					"rotation": ["math.cos(q.anim_time*387*1.2+100)*30", 0, "math.sin(q.anim_time*387*1.2+100)*15-15"],
+					"position": [0, "math.sin(q.anim_time*387)*2", 0]
+				},
+				"waist": {
+					"rotation": ["-math.cos(q.anim_time*387)*5", 0, 0],
+					"position": [0, "math.sin(q.anim_time*387)*1", 0]
+				},
+				"barrel": {
+					"rotation": ["math.cos(q.anim_time*387)*5", 0, 0]
+				},
+				"iron_shovel": {
+					"rotation": ["-math.sin(q.anim_time*387)*15", 0, 0]
+				},
+				"iron_axe": {
+					"rotation": ["math.sin(q.anim_time*387)*5", 0, 0]
+				},
+				"iron_pickaxe": {
+					"rotation": [0, 0, "math.sin(q.anim_time*387)*15"]
+				},
+				"lantern": {
+					"rotation": ["-math.sin(q.anim_time*387)*5+5", 0, 0]
+				}
+			}
+		},
+		"animation.ots_hotem.villager_trader.move": {
+			"loop": true,
+			"anim_time_update": "v.update_time_moving",
+			"bones": {
+				"head_rot": {
+					"rotation": ["math.cos(q.anim_time*387*2)*5", "math.cos(q.anim_time*387)*10", "math.sin(q.anim_time*387)*5"],
+					"position": [0, "math.cos(q.anim_time*387*2)*0.5", 0]
+				},
+				"arms": {
+					"rotation": ["-math.cos(q.anim_time*387*2)*10", 0, 0]
+				},
+				"right_leg": {
+					"rotation": ["math.cos(q.anim_time*387-25)*60", 0, 0],
+					"position": [0, "math.sin(q.anim_time*387)*2+1", "math.cos(q.anim_time*387)*1"]
+				},
+				"left_leg": {
+					"rotation": ["-math.cos(q.anim_time*387-25)*60", 0, 0],
+					"position": [0, "-math.sin(q.anim_time*387)*2+1", "-math.cos(q.anim_time*387)*1"]
+				},
+				"waist": {
+					"rotation": [0, "-math.cos(q.anim_time*387)*10", 0],
+					"position": [0, "-math.sin(q.anim_time*387*2)*2", 0]
+				},
+				"barrel": {
+					"rotation": [0, "-math.sin(q.anim_time*387)*10", 0]
+				},
+				"iron_shovel": {
+					"rotation": ["-math.sin(q.anim_time*387)*15", 0, 0],
+					"position": [0, "math.cos(q.anim_time*387*2)*1", 0]
+				},
+				"iron_axe": {
+					"rotation": [0, 0, "math.sin(q.anim_time*387)*10"]
+				},
+				"iron_pickaxe": {
+					"rotation": [0, 0, "math.sin(q.anim_time*387)*15"]
+				},
+				"lantern": {
+					"rotation": [0, "math.cos(q.anim_time*387)*30", "math.sin(q.anim_time*387)*15"]
+				}
+			}
+		},
+		"animation.ots_hotem.villager_trader.raise": {
+			"loop": true,
+			"bones": {
+				"arms": {
+					"rotation": [-15, 0, 0]
+				}
+			}
+		},
+		"animation.ots_hotem.villager_trader.sleep": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [-90, 0, 0],
+					"position": [0, 1.5, -15.25]
+				}
+			}
+		},
+		"animation.ots_hotem.villager_trader.drink": {
+			"loop": true,
+			"bones": {
+				"arms": {
+					"rotation": ["-math.sin(q.anim_time*1256)*7.5", 0, 0]
+				}
+			}
+		}
+	}
+}

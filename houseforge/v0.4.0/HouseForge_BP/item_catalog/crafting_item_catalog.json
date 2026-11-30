@@ -1,0 +1,62 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:crafting_items_catalog": {
+        "categories": [
+            {
+                "category_name": "construction",
+                "groups": [
+                    {
+                        "group_identifier": {
+                            "icon": "ots_hotem:preview_block",
+                            "name": "ots_hotem:itemGroup.construction.preview_block"
+                        },
+                        "items": [
+                            "ots_hotem:preview_block",
+                            "ots_hotem:preview_slab",
+                            "ots_hotem:preview_stair",
+                            "ots_hotem:preview_leaves",
+                            "ots_hotem:preview_glass",
+                            "ots_hotem:preview_glass_pane",
+                            "ots_hotem:preview_wall",
+                            "ots_hotem:preview_lantern",
+                            "ots_hotem:construction_block",
+                            "ots_hotem:construction_fence",
+                            "ots_hotem:construction_ladder",
+                            "ots_hotem:construction_plank",
+                            "ots_hotem:preview_dirt",
+                            "ots_hotem:preview_hard_block",
+                            "ots_hotem:villager_job_block"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
+                            "icon": "ots_hotem:builder_table",
+                            "name": "ots_hotem:itemGroup.construction.builder_table"
+                        },
+                        "items": [
+                            "ots_hotem:builder_table",
+                            "ots_hotem:plot_table"
+                        ]
+                    }
+                ]
+            },
+            {
+                "category_name": "items",
+                "groups": [
+                    {
+                        "group_identifier": {
+                            "icon": "ots_hotem:guidebook",
+                            "name": "ots_hotem:itemGroup.items.items"
+                        },
+                        "items": [
+                            "ots_hotem:guidebook",
+                            "ots_hotem:chicken_plushie",
+                            "ots_hotem:reroll_token",
+                            "ots_hotem:hammer"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

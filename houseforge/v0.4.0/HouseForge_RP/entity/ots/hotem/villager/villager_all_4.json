@@ -1,0 +1,37 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:villager_all_4",
+            "geometry": {
+                "default": "geometry.ots_hotem.all_copper_sorting.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/villager_all"
+            },
+            "materials": {
+                "default": "entity_emissive_alpha"
+            },
+            "animations": {
+                "idle": "animation.ots_hotem.all_copper_sorting.idle",
+                "anim1": "animation.ots_hotem.all_copper_sorting.anim1"
+            },
+            "scripts": {
+                "animate": [
+                    "idle",
+                    "anim1"
+                ],
+                "should_update_bones_and_effects_offscreen": true
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem"
+            ],
+            "sound_effects": {
+                "random.pop": "ots_hotem:random.pop",
+                "random.pop2": "ots_hotem:random.pop2",
+                "put_item": "mob.copper_golem.chest_interaction.put_item",
+                "take_item": "mob.copper_golem.chest_interaction.take_item"
+            }
+        }
+    }
+}

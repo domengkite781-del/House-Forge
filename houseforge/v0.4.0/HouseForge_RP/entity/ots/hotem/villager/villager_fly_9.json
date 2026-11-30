@@ -1,0 +1,39 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:villager_fly_9",
+            "geometry": {
+                "default": "geometry.ots_hotem.fly_parrot_copper_golem.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/villager_all"
+            },
+            "materials": {
+                "default": "entity_emissive_alpha"
+            },
+            "animations": {
+                "idle": "animation.ots_hotem.fly_parrot_copper_golem.idle",
+                "anim1": "animation.ots_hotem.fly_parrot_copper_golem.anim1",
+                "anim1.math": "animation.ots_hotem.fly_parrot_copper_golem.anim1.math",
+                "ac.sound": "controller.animation.ots_hotem.villager_block.parrot_fly"
+            },
+            "scripts": {
+                "animate": [
+                    "idle",
+                    "anim1",
+                    "anim1.math",
+                    "ac.sound"
+                ],
+                "should_update_bones_and_effects_offscreen": true
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem"
+            ],
+            "sound_effects": {
+                "spin": "mob.copper_golem.spin",
+                "mob.parrot.fly": "ots_hotem:mob.parrot.fly"
+            }
+        }
+    }
+}

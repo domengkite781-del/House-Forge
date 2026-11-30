@@ -1,0 +1,84 @@
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.ots_hotem.in_water": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "idle_water": "q.is_in_water && !q.is_on_ground"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "idle_water": {
+                    "animations": [
+                        "idle_water"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!q.is_in_water && q.is_on_ground"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                }
+            }
+        },
+        "controller.animation.ots_hotem.turn_in_place": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "turn.left": "v.turn_amount >= 0.5"
+                        },
+                        {
+                            "turn.right": "v.turn_amount <= -0.5"
+                        },
+                        {
+                            "move": "q.modified_move_speed > 0.01"
+                        }
+                    ],
+                    "blend_transition": 0.1
+                },
+                "turn.left": {
+                    "animations": [
+                        "turn.left"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.turn_amount < 0.25"
+                        },
+                        {
+                            "move": "q.modified_move_speed > 0.01"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "turn.right": {
+                    "animations": [
+                        "turn.right"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "v.turn_amount > -0.25"
+                        },
+                        {
+                            "move": "q.modified_move_speed > 0.01"
+                        }
+                    ],
+                    "blend_transition": 0.25
+                },
+                "move": {
+                    "transitions": [
+                        {
+                            "default": "q.modified_move_speed <= 0.01"
+                        }
+                    ],
+                    "blend_transition": 0.1
+                }
+            }
+        }
+    }
+}

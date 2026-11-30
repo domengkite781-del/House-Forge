@@ -1,0 +1,95 @@
+{
+	"format_version": "1.26.0",
+	"minecraft:block": {
+		"description": {
+			"identifier": "ots_hotem:preview_slab",
+			"menu_category": {
+				"category": "construction",
+				"is_hidden_in_commands": false
+			},
+			"traits": {
+				"minecraft:placement_position": {
+					"enabled_states": [
+						"minecraft:vertical_half"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:destructible_by_mining": false,
+			"minecraft:collision_box": {
+				"origin": [
+					-8,
+					0,
+					-8
+				],
+				"size": [
+					16,
+					8,
+					16
+				]
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-8,
+					0,
+					-8
+				],
+				"size": [
+					16,
+					8,
+					16
+				]
+			},
+			"minecraft:light_dampening": 0,
+			"minecraft:flammable": false,
+			"minecraft:destructible_by_explosion": false,
+			"minecraft:geometry": {
+				"identifier": "geometry.ots_hotem.slab.geo",
+				"culling": "ots_hotem:slab_culling"
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "ots_hotem:preview_block",
+					"render_method": "opaque",
+					"ambient_occlusion": 0.5
+				}
+			},
+			"minecraft:loot": "loot_tables/empty.json",
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"can_contain_liquid": false,
+						"liquid_type": "water",
+						"on_liquid_touches": "blocking"
+					}
+				]
+			},
+			"minecraft:movable": {
+				"movement_type": "immovable"
+			},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			},
+			"minecraft:map_color": "#b8945f",
+			"minecraft:connection_rule": {
+				"accepts_connections_from": "none"
+			},
+			"tag:ots_hotem": {}
+		},
+		"permutations": [
+			{
+				"condition": "query.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:transformation": {
+						"translation": [
+							0,
+							0.5,
+							0
+						]
+					}
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,49 @@
+{
+  "format_version": 3,
+  "header": {
+    "name": "HouseForge | House Builder Resources",
+    "description": "Original House Builder resources for HouseForge.",
+    "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120006",
+    "pack_scope": "world",
+    "version": [
+      0,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "82b83733-1422-5ecd-8478-4de1171cea94",
+      "version": [
+        0,
+        4,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120005",
+      "version": [
+        0,
+        4,
+        0
+      ]
+    }
+  ],
+  "capabilities": [
+    "pbr"
+  ],
+  "metadata": {
+    "authors": [
+      "Overtales Studio"
+    ],
+    "product_type": "addon"
+  }
+}

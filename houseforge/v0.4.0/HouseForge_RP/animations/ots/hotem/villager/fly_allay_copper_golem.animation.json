@@ -1,0 +1,118 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.ots_hotem.fly_allay_copper_golem.idle": {
+			"loop": true,
+			"bones": {
+				"copper_golem_body": {
+					"rotation": ["math.sin(q.anim_time*96)*2.5", 0, "math.cos(q.anim_time*96/2)*1"],
+					"position": [0, "-math.sin(q.anim_time*96)*0.25", 0]
+				},
+				"copper_golem_head": {
+					"rotation": ["-math.sin(q.anim_time*96+50)*2.5", 0, "math.cos(q.anim_time*96/2+50)*2"],
+					"position": [0, "-math.sin(q.anim_time*96-50)*0.25", 0]
+				},
+				"copper_golem_right_arm": {
+					"rotation": ["-math.sin(q.anim_time*96)*5", 0, "math.cos(q.anim_time*96)*2.5+2.5"]
+				},
+				"copper_golem_left_arm": {
+					"rotation": ["-math.sin(q.anim_time*96)*5", 0, "-math.cos(q.anim_time*96)*2.5-2.5"]
+				}
+			}
+		},
+		"animation.ots_hotem.fly_allay_copper_golem.anim1": {
+			"loop": true,
+			"animation_length": 6.0417,
+			"bones": {
+				"copper_golem_body": {
+					"rotation": {
+						"0.0": [7.5, 0, 0],
+						"1.875": [7.5, 0, 0],
+						"2.0": [7.5, -35, 0],
+						"2.5": [7.5, -35, 0],
+						"2.625": [7.5, 35, 0],
+						"4.0": [7.5, 35, 0],
+						"4.125": [7.5, 0, 0]
+					},
+					"position": [0, 1, 0]
+				},
+				"copper_golem_head": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"4.1667": [0, 0, 0],
+						"4.5417": [0, 335, 0],
+						"4.7083": [0, 335, 0],
+						"4.7917": [-25, 335, 0],
+						"5.75": [-25, 335, 0],
+						"6.0417": [0, 360, 0]
+					}
+				},
+				"copper_golem_right_arm": {
+					"rotation": [-77.5, 0, 0],
+					"position": [0, 1, -0.5]
+				},
+				"copper_golem_left_arm": {
+					"rotation": {
+						"0.0": [-45, 0, -72.5],
+						"1.875": [-45, 0, -72.5],
+						"2.0": [-82.5, 0, -72.5],
+						"2.5": [-82.5, 0, -72.5],
+						"2.625": [-10, 0, -75],
+						"4.0": [-10, 0, -75],
+						"4.125": [-45, 0, -72.5]
+					},
+					"position": {
+						"0.0": [0, 0, 0],
+						"1.875": [0, 0, 0],
+						"2.0": [1, -1, 0],
+						"2.5": [1, -1, 0],
+						"2.625": [1, 0, 0],
+						"4.0": [1, 0, 0],
+						"4.125": [0, 0, 0]
+					}
+				},
+				"copper_golem_left_leg": {
+					"rotation": [45, 0, 0],
+					"position": [0, 1, 1]
+				},
+				"copper_golem_spyglass": {
+					"rotation": [12.5, 77.5, -80],
+					"position": [2.5, 4, -2.5]
+				}
+			},
+			"sound_effects": {
+				"4.125": {
+					"effect": "spin"
+				}
+			}
+		},
+		"animation.ots_hotem.fly_allay_copper_golem.anim1.math": {
+			"loop": true,
+			"bones": {
+				"allay": {
+					"rotation": ["-math.sin(q.anim_time*387)*5", 0, 0],
+					"position": [0, "math.cos(q.anim_time*387)*1", 0]
+				},
+				"allay_body": {
+					"rotation": ["-math.cos(q.anim_time*387)*5+45", 0, 0]
+				},
+				"allay_right_arm": {
+					"rotation": [-67.5, 22.5, 15]
+				},
+				"allay_left_arm": {
+					"rotation": [-67.5, -22.5, -15]
+				},
+				"allay_left_wing": {
+					"rotation": [15, "-math.sin(q.anim_time*387*3)*30+45", 30]
+				},
+				"allay_right_wing": {
+					"rotation": [15, "math.sin(q.anim_time*387*3)*30-45", -30]
+				},
+				"platform": {
+					"rotation": ["-math.sin(q.anim_time*387/2)*5", 0, "math.cos(q.anim_time*387/4)*5"],
+					"position": [0, "math.cos(q.anim_time*387)*1", 0]
+				}
+			}
+		}
+	}
+}

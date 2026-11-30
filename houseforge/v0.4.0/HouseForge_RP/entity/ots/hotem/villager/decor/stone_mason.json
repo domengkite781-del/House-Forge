@@ -1,0 +1,20 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:stone_mason",
+            "geometry": {
+                "default": "geometry.ots_hotem.stone_mason.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/stone_mason"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem"
+            ]
+        }
+    }
+}

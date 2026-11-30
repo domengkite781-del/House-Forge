@@ -1,0 +1,142 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "ots_hotem:plot_table",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:cardinal_direction"
+                    ],
+                    "y_rotation_offset": 180
+                }
+            },
+            "states": {
+                "ots_hotem:plot_table.state": [
+                    "default",
+                    "selected",
+                    "completed"
+                ]
+            }
+        },
+        "components": {
+            "minecraft:selection_box": true,
+            "minecraft:collision_box": true,
+            "minecraft:geometry": {
+                "identifier": "geometry.ots_hotem.plot_table.geo"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "ots_hotem:plot_table",
+                    "render_method": "alpha_test_to_opaque",
+                    "ambient_occlusion": 0.5
+                }
+            },
+            "minecraft:destruction_particles": {
+                "texture": "ots_hotem:villager_job_block_down"
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "liquid_type": "water",
+                        "can_contain_liquid": false,
+                        "on_liquid_touches": "blocking"
+                    }
+                ]
+            },
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "minecraft:precipitation_interactions": {
+                "precipitation_behavior": "none"
+            },
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:light_dampening": 0,
+            "minecraft:flammable": false,
+            "ots_hotem:plot_table": {},
+            "minecraft:loot": "loot_tables/empty.json",
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+            "minecraft:map_color": "#b8945f",
+            "tag:ots_hotem": {}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            -90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:plot_table.state') == 'default'",
+                "components": {
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 2.5,
+                        "item_specific_speeds": [
+                            {
+                                "item": {
+                                    "tags": "q.any_tag('minecraft:is_axe')"
+                                },
+                                "destroy_speed": 1
+                            }
+                        ]
+                    },
+                    "tag:minecraft:is_axe_item_destructible": {}
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:plot_table.state') == 'selected' || q.block_state('ots_hotem:plot_table.state') == 'completed'",
+                "components": {
+                    "minecraft:destructible_by_mining": false
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,48 @@
+{
+    "tiers": [
+        {
+            "total_exp_required": 0,
+            "trades": [
+                {
+                    "max_uses": -1,
+                    "reward_exp": false,
+                    "wants": [
+                        {
+                            "item": "minecraft:emerald",
+                            "quantity": 1
+                        }
+                    ],
+                    "gives": [
+                        {
+                            "item": "ots_hotem:builder_table"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "total_exp_required": 0,
+            "trades": [
+                {
+                    "max_uses": -1,
+                    "reward_exp": false,
+                    "wants": [
+                        {
+                            "item": "minecraft:emerald",
+                            "quantity": {
+                                "min": 8,
+                                "max": 16
+                            }
+                        }
+                    ],
+                    "gives": [
+                        {
+                            "item": "ots_hotem:reroll_token",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

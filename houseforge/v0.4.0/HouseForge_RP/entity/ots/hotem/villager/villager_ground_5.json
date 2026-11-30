@@ -1,0 +1,35 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:villager_ground_5",
+            "geometry": {
+                "default": "geometry.ots_hotem.ground_villager_copper_inspector.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/villager_all"
+            },
+            "materials": {
+                "default": "entity_emissive_alpha"
+            },
+            "animations": {
+                "idle": "animation.ots_hotem.ground_villager_copper_inspector.idle",
+                "anim1": "animation.ots_hotem.ground_villager_copper_inspector.anim1"
+            },
+            "scripts": {
+                "animate": [
+                    "idle",
+                    "anim1"
+                ],
+                "should_update_bones_and_effects_offscreen": true
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem"
+            ],
+            "sound_effects": {
+                "spin": "mob.copper_golem.spin",
+                "villager.say": "ots_hotem:mob.villager.say"
+            }
+        }
+    }
+}

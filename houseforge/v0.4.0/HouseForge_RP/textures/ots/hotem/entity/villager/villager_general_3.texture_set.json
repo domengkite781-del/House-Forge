@@ -1,0 +1,7 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:texture_set": {
+        "color": "villager_general_3",
+        "metalness_emissive_roughness": "villager_general_3_mer"
+    }
+}

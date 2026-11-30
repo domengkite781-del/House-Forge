@@ -1,0 +1,7 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:texture_set": {
+        "color": "materials_pile",
+        "metalness_emissive_roughness": "materials_pile_mer"
+    }
+}

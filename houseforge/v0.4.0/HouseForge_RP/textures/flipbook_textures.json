@@ -1,0 +1,7 @@
+[
+    {
+        "flipbook_texture": "textures/blocks/lantern",
+        "atlas_tile": "ots_hotem:preview_lantern",
+        "ticks_per_frame": 8
+    }
+]

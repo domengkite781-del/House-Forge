@@ -1,0 +1,20 @@
+{
+    "format_version": "1.1.0",
+    "ots_hotem:builder_table": { "sound": "wood" },
+    "ots_hotem:plot_table": { "sound": "wood" },
+    "ots_hotem:construction_block": { "sound": "wood" },
+    "ots_hotem:construction_fence": { "sound": "wood" },
+    "ots_hotem:construction_ladder": { "sound": "wood" },
+    "ots_hotem:construction_plank": { "sound": "wood" },
+    "ots_hotem:preview_block": { "sound": "bamboo" },
+    "ots_hotem:preview_dirt": { "sound": "gravel" },
+    "ots_hotem:preview_hard_block": { "sound": "wood" },
+    "ots_hotem:preview_slab": { "sound": "bamboo" },
+    "ots_hotem:preview_stair": { "sound": "bamboo" },
+    "ots_hotem:preview_wall": { "sound": "bamboo" },
+    "ots_hotem:preview_glass": { "sound": "bamboo" },
+    "ots_hotem:preview_glass_pane": { "sound": "bamboo" },
+    "ots_hotem:preview_leaves": { "sound": "bamboo" },
+    "ots_hotem:preview_lantern": { "sound": "lantern" },
+    "ots_hotem:villager_job_block": { "sound": "wood" }
+}

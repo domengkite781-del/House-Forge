@@ -1,0 +1,66 @@
+{
+  "format_version": 3,
+  "header": {
+    "name": "HouseForge | House Builder",
+    "description": "HouseForge building system. Original House Builder content integrated. Made by Shirou3078.",
+    "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120005",
+    "pack_scope": "world",
+    "version": [
+      0,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "afe86d48-ae0f-504a-9cd8-e3665dec2f95",
+      "version": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "description": "Script resources",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "d7b4eeab-c49e-56ac-8b75-62a8158f5570",
+      "version": [
+        0,
+        4,
+        0
+      ],
+      "entry": "scripts/ots/hotem/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120006",
+      "version": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.1.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Overtales Studio"
+    ],
+    "product_type": "addon"
+  }
+}

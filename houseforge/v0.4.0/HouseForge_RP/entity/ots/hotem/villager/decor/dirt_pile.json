@@ -1,0 +1,26 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:dirt_pile",
+            "geometry": {
+                "default": "geometry.ots_hotem.dirt_pile.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/dirt_pile_1",
+                "variant_1": "textures/ots/hotem/entity/villager/dirt_pile_2"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.random_variant = math.random_integer(1, 2);"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem.dirt_pile"
+            ]
+        }
+    }
+}

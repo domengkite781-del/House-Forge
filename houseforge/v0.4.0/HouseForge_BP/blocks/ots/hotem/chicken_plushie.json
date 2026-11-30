@@ -1,0 +1,47 @@
+{
+	"format_version": "1.26.0",
+	"minecraft:block": {
+		"description": {
+			"identifier": "ots_hotem:chicken_plushie",
+			"menu_category": {
+				"category": "construction",
+				"is_hidden_in_commands": true
+			}
+		},
+		"components": {
+			"minecraft:destructible_by_mining": false,
+			"minecraft:collision_box": true,
+			"minecraft:selection_box": true,
+			"minecraft:light_dampening": 15,
+			"minecraft:light_emission": 0,
+			"minecraft:flammable": false,
+			"minecraft:destructible_by_explosion": false,
+			"minecraft:geometry": {
+				"identifier": "geometry.ots_hotem.chicken_plushie.geo"
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "ots_hotem:chicken_plushie",
+					"render_method": "alpha_test",
+					"ambient_occlusion": 0,
+					"face_dimming": true
+				}
+			},
+			"minecraft:loot": "loot_tables/empty.json",
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"can_contain_liquid": false,
+						"liquid_type": "water",
+						"on_liquid_touches": "blocking"
+					}
+				]
+			},
+			"minecraft:movable": {
+				"movement_type": "immovable"
+			},
+			"minecraft:map_color": "#b8945f",
+			"tag:ots_hotem": {}
+		}
+	}
+}

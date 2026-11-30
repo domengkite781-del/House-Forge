@@ -1,0 +1,23 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:item": {
+        "description": {
+            "identifier": "ots_hotem:guidebook",
+            "menu_category": {
+                "category": "items",
+                "is_hidden_in_commands": false
+            }
+        },
+        "components": {
+            "minecraft:display_name": {
+                "value": "item.ots_hotem:guidebook.name"
+            },
+            "minecraft:icon": {
+                "textures": {
+                    "default": "ots_hotem:guidebook"
+                }
+            },
+            "minecraft:max_stack_size": 1
+        }
+    }
+}

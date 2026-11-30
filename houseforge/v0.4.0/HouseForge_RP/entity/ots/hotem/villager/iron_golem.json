@@ -1,0 +1,109 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:iron_golem",
+            "geometry": {
+                "default": "geometry.ots_hotem.iron_golem.geo"
+            },
+            "textures": {
+                "trader": "textures/ots/hotem/entity/iron_golem/ig_trader",
+                "trader_cracked_0": "textures/ots/hotem/entity/iron_golem/ig_trader_0",
+                "trader_cracked_1": "textures/ots/hotem/entity/iron_golem/ig_trader_1",
+                "trader_cracked_2": "textures/ots/hotem/entity/iron_golem/ig_trader_2",
+                "trader_cracked_3": "textures/ots/hotem/entity/iron_golem/ig_trader_3",
+                "defender": "textures/ots/hotem/entity/iron_golem/ig_defender",
+                "defender_cracked_0": "textures/ots/hotem/entity/iron_golem/ig_defender_0",
+                "defender_cracked_1": "textures/ots/hotem/entity/iron_golem/ig_defender_1",
+                "defender_cracked_2": "textures/ots/hotem/entity/iron_golem/ig_defender_2",
+                "defender_cracked_3": "textures/ots/hotem/entity/iron_golem/ig_defender_3",
+                "chicken": "textures/ots/hotem/entity/iron_golem/ig_chicken",
+                "chicken_cracked_0": "textures/ots/hotem/entity/iron_golem/ig_chicken_0",
+                "chicken_cracked_1": "textures/ots/hotem/entity/iron_golem/ig_chicken_1",
+                "chicken_cracked_2": "textures/ots/hotem/entity/iron_golem/ig_chicken_2",
+                "chicken_cracked_3": "textures/ots/hotem/entity/iron_golem/ig_chicken_3"
+            },
+            "materials": {
+                "default": "entity_multitexture_alpha_test"
+            },
+            "animations": {
+                "lookat": "animation.ots_hotem.iron_golem.lookat",
+                "main_vertical": "animation.ots_hotem.iron_golem.vertical",
+                "idle": "animation.ots_hotem.iron_golem.idle",
+                "idle_water": "animation.ots_hotem.iron_golem.idle_water",
+                "move": "animation.ots_hotem.iron_golem.move",
+                "attack": "animation.ots_hotem.iron_golem.attack",
+                "raise": "animation.ots_hotem.iron_golem.raise",
+                "turn.left": "animation.ots_hotem.turn_in_place.left.big",
+                "turn.right": "animation.ots_hotem.turn_in_place.right.big",
+
+                "ac.turn_in_place": "controller.animation.ots_hotem.turn_in_place",
+                "ac.in_water": "controller.animation.ots_hotem.in_water",
+                "ac.moving": "controller.animation.ots_hotem.iron_golem.moving",
+                "ac.attack": "controller.animation.ots_hotem.iron_golem.attack",
+                "ac.raise": "controller.animation.ots_hotem.iron_golem.raise"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.update_time_moving = 0;",
+                    "v.move_speed = 0;",
+                    "v.smooth_vertical = 0;",
+                    "v.main_vertical = 0;",
+                    "v.on_hurt = 0;",
+                    "v.body_y = q.body_y_rotation;",
+                    "v.target_x = q.target_x_rotation/2;",
+                    "v.turn_amount = 0;",
+                    "v.prev_body_rot = q.body_y_rotation;",
+                    "v.rotation_sum = 0;"
+                ],
+                "pre_animation": [
+                    "v.smooth_vertical = math.ease_in_out_sine(v.smooth_vertical,q.vertical_speed,1);",
+                    "v.main_vertical = v.main_vertical+(math.clamp(v.smooth_vertical,-5,5)-v.main_vertical)/10;",
+                    "v.body_y = math.lerprotate(v.body_y,q.body_y_rotation ,0.1);",
+                    "v.target_x = math.clamp(math.ease_in_out_sine(v.target_x,q.target_x_rotation/4,1),-7.5,7.5);",
+                    //turn in place
+                    "v.raw_body_delta = q.body_y_rotation - v.prev_body_rot;",
+                    "v.body_delta = math.mod(v.raw_body_delta + 540, 360) - 180;",
+                    "v.prev_body_rot = q.body_y_rotation;",
+                    "v.turn_dir = v.body_delta > 0 ? -1 : 1;",
+                    "v.body_speed = math.abs(v.body_delta) / q.delta_time;",
+                    "v.anim_speed = math.clamp(v.body_speed / 90, 0.8, 2);",
+                    //turn threshold
+                    "v.is_turning = math.abs(v.body_delta) > 0.5;",
+                    "v.rotation_sum = v.is_turning ? v.rotation_sum + math.abs(v.body_delta) : v.rotation_sum * 0.5;",
+                    "v.turn_threshold = v.rotation_sum > 10 ? 1 : 0;",
+                    //
+                    "v.target_turn = v.turn_dir * math.clamp(v.body_speed / 90, 0, 1) * v.turn_threshold;",
+                    "v.turn_amount = math.lerp(v.turn_amount, v.target_turn, 0.1);"
+                ],
+                "animate": [
+                    "ac.in_water",
+                    "lookat",
+                    "idle",
+                    "main_vertical",
+                    {
+                        "ac.moving": "!q.is_riding"
+                    },
+                    "ac.turn_in_place",
+                    "ac.raise",
+                    "ac.attack"
+                ]
+            },
+            "render_controllers": [
+                {
+                    "controller.render.ots_hotem.iron_golem.trader": "q.variant == 0"
+                },
+                {
+                    "controller.render.ots_hotem.iron_golem.defender": "q.variant == 1"
+                },
+                {
+                    "controller.render.ots_hotem.iron_golem.chicken": "q.variant == 2"
+                }
+            ],
+            "spawn_egg": {
+                "texture": "ots_hotem:iron_golem_spawn_egg"
+            },
+            "held_item_scale": 1.1
+        }
+    }
+}

@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","render_controllers":{"controller.render.bpl_mark":{"arrays":{"textures":{"Array.c":["Texture.red","Texture.green"]}},"geometry":"Geometry.default","materials":[{"*":"Material.default"}],"textures":["Array.c[q.property('bpl:c')]"],"ignore_lighting":true}}}

@@ -1,0 +1,101 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "ots_hotem:firework",
+            "is_spawnable": false,
+            "is_summonable": true
+        },
+        "component_groups": {
+            "ots_hotem:despawn": {
+                "minecraft:instant_despawn": {},
+                "minecraft:scale": {
+                    "value": 0
+                }
+            },
+            "ots_hotem:timer": {
+                "minecraft:timer": {
+                    "time": [
+                        10,
+                        15
+                    ],
+                    "looping": true,
+                    "time_down_event": {
+                        "event": "ots_hotem:despawn"
+                    }
+                }
+            },
+            "ots_hotem:start_firework": {
+                "minecraft:behavior.celebrate_survive": {
+                    "priority": 0,
+                    "duration": 15,
+                    "fireworks_interval": [
+                        0.5,
+                        1
+                    ],
+                    "on_celebration_end_event": {
+                        "event": "ots_hotem:despawn"
+                    }
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": [
+                    "ots_hotem"
+                ]
+            },
+            "minecraft:health": {
+                "value": 1,
+                "min": 1,
+                "max": 1
+            },
+            "minecraft:collision_box": {
+                "width": 0,
+                "height": 0
+            },
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1
+            },
+            "minecraft:cannot_be_attacked": {},
+            "minecraft:body_rotation_always_follows_head": {},
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:nameable": {
+                "allow_name_tag_renaming": false,
+                "always_show": false
+            },
+            "minecraft:persistent": {}
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "trigger": "ots_hotem:despawn"
+            },
+            "ots_hotem:despawn": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:despawn"
+                    ]
+                }
+            },
+            "ots_hotem:start_firework": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:start_firework",
+                        "ots_hotem:timer"
+                    ]
+                }
+            }
+        }
+    }
+}

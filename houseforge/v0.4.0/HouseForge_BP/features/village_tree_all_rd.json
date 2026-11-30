@@ -1,0 +1,20 @@
+  {
+  "format_version": "1.26.20",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "ots_hotem:village_tree_all_rd"
+    },
+    "features": [
+      [ "ots_hotem:village_tree_1_st", 1 ],
+      [ "ots_hotem:village_tree_2_st", 1 ],
+      [ "ots_hotem:village_tree_3_st", 1 ],
+      [ "ots_hotem:village_tree_4_st", 1 ],
+      [ "ots_hotem:village_tree_5_st", 1 ],
+      [ "ots_hotem:village_tree_6_st", 1 ],
+      [ "ots_hotem:village_tree_azalea_1_st", 1 ],
+      [ "ots_hotem:village_tree_azalea_2_st", 1 ],
+      [ "ots_hotem:village_tree_azalea_3_st", 1 ],
+      [ "ots_hotem:village_tree_azalea_4_st", 1 ]
+    ]
+  }
+}

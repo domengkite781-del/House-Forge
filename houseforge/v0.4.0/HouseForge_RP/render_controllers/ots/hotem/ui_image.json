@@ -1,0 +1,524 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ots_hotem.builder_img.str.1": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_1_1",
+            "texture.str_1_2",
+            "texture.str_1_3",
+            "texture.str_1_4",
+            "texture.str_1_5",
+            "texture.str_1_6",
+            "texture.str_1_7",
+            "texture.str_1_8",
+            "texture.str_1_9",
+            "texture.str_1_10",
+            "texture.str_1_11",
+            "texture.str_1_12",
+            "texture.str_1_13",
+            "texture.str_1_14",
+            "texture.str_1_15",
+            "texture.str_1_16",
+            "texture.str_1_17",
+            "texture.str_1_18",
+            "texture.str_1_19",
+            "texture.str_1_20",
+            "texture.str_1_21",
+            "texture.str_1_22",
+            "texture.str_1_23",
+            "texture.str_1_24",
+            "texture.str_1_25",
+            "texture.str_1_26",
+            "texture.str_1_27",
+            "texture.str_1_28",
+            "texture.str_1_29",
+            "texture.str_1_30",
+            "texture.str_1_31",
+            "texture.str_1_32",
+            "texture.str_1_33",
+            "texture.str_1_34",
+            "texture.str_1_35",
+            "texture.str_1_36",
+            "texture.str_1_37",
+            "texture.str_1_38",
+            "texture.str_1_39",
+            "texture.str_1_40",
+            "texture.str_1_41",
+            "texture.str_1_42",
+            "texture.str_1_43",
+            "texture.str_1_44",
+            "texture.str_1_45"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_1]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    },
+    "controller.render.ots_hotem.builder_img.str.2": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_2_1",
+            "texture.str_2_2",
+            "texture.str_2_3",
+            "texture.str_2_4",
+            "texture.str_2_5",
+            "texture.str_2_6",
+            "texture.str_2_7",
+            "texture.str_2_8",
+            "texture.str_2_9",
+            "texture.str_2_10",
+            "texture.str_2_11",
+            "texture.str_2_12",
+            "texture.str_2_13",
+            "texture.str_2_14",
+            "texture.str_2_15",
+            "texture.str_2_16",
+            "texture.str_2_17",
+            "texture.str_2_18",
+            "texture.str_2_19",
+            "texture.str_2_20",
+            "texture.str_2_21",
+            "texture.str_2_22",
+            "texture.str_2_23",
+            "texture.str_2_24",
+            "texture.str_2_25",
+            "texture.str_2_26",
+            "texture.str_2_27"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_2]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    },
+    "controller.render.ots_hotem.builder_img.str.3": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_3_1",
+            "texture.str_3_2",
+            "texture.str_3_3",
+            "texture.str_3_4",
+            "texture.str_3_5",
+            "texture.str_3_6",
+            "texture.str_3_7",
+            "texture.str_3_8",
+            "texture.str_3_9",
+            "texture.str_3_10",
+            "texture.str_3_11",
+            "texture.str_3_12",
+            "texture.str_3_13",
+            "texture.str_3_14",
+            "texture.str_3_15",
+            "texture.str_3_16",
+            "texture.str_3_17",
+            "texture.str_3_18",
+            "texture.str_3_19",
+            "texture.str_3_20"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_3]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    },
+    "controller.render.ots_hotem.builder_img.str.4": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_4_1",
+            "texture.str_4_2",
+            "texture.str_4_3",
+            "texture.str_4_4",
+            "texture.str_4_5",
+            "texture.str_4_6",
+            "texture.str_4_7",
+            "texture.str_4_8",
+            "texture.str_4_9",
+            "texture.str_4_10",
+            "texture.str_4_11",
+            "texture.str_4_12",
+            "texture.str_4_13",
+            "texture.str_4_14",
+            "texture.str_4_15",
+            "texture.str_4_16",
+            "texture.str_4_17",
+            "texture.str_4_18",
+            "texture.str_4_19",
+            "texture.str_4_20",
+            "texture.str_4_21",
+            "texture.str_4_22",
+            "texture.str_4_23",
+            "texture.str_4_24",
+            "texture.str_4_25",
+            "texture.str_4_26",
+            "texture.str_4_27",
+            "texture.str_4_28",
+            "texture.str_4_29",
+            "texture.str_4_30",
+            "texture.str_4_31",
+            "texture.str_4_32",
+            "texture.str_4_33",
+            "texture.str_4_34",
+            "texture.str_4_35",
+            "texture.str_4_36",
+            "texture.str_4_37",
+            "texture.str_4_38",
+            "texture.str_4_39",
+            "texture.str_4_40",
+            "texture.str_4_41",
+            "texture.str_4_42",
+            "texture.str_4_43",
+            "texture.str_4_44",
+            "texture.str_4_45",
+            "texture.str_4_46",
+            "texture.str_4_47",
+            "texture.str_4_48"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_4]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    },
+    //=================================================================================================
+    "controller.render.ots_hotem.plot_img.str.1": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_1_1",
+            "texture.str_1_2",
+            "texture.str_1_3",
+            "texture.str_1_4",
+            "texture.str_1_5",
+            "texture.str_1_6",
+            "texture.str_1_7",
+            "texture.str_1_8",
+            "texture.str_1_9",
+            "texture.str_1_10",
+            "texture.str_1_11",
+            "texture.str_1_12",
+            "texture.str_1_13",
+            "texture.str_1_14",
+            "texture.str_1_15",
+            "texture.str_1_16",
+            "texture.str_1_17",
+            "texture.str_1_18",
+            "texture.str_1_19",
+            "texture.str_1_20",
+            "texture.str_1_21",
+            "texture.str_1_22",
+            "texture.str_1_23",
+            "texture.str_1_24",
+            "texture.str_1_25",
+            "texture.str_1_26",
+            "texture.str_1_27",
+            "texture.str_1_28",
+            "texture.str_1_29",
+            "texture.str_1_30"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_1]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    },
+    "controller.render.ots_hotem.plot_img.str.2": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_2_1",
+            "texture.str_2_2",
+            "texture.str_2_3",
+            "texture.str_2_4",
+            "texture.str_2_5",
+            "texture.str_2_6",
+            "texture.str_2_7",
+            "texture.str_2_8",
+            "texture.str_2_9",
+            "texture.str_2_10",
+            "texture.str_2_11",
+            "texture.str_2_12",
+            "texture.str_2_13",
+            "texture.str_2_14",
+            "texture.str_2_15",
+            "texture.str_2_16",
+            "texture.str_2_17",
+            "texture.str_2_18",
+            "texture.str_2_19",
+            "texture.str_2_20",
+            "texture.str_2_21",
+            "texture.str_2_22",
+            "texture.str_2_23",
+            "texture.str_2_24",
+            "texture.str_2_25",
+            "texture.str_2_26",
+            "texture.str_2_27"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_2]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    },
+    "controller.render.ots_hotem.plot_img.str.3": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_3_1",
+            "texture.str_3_2",
+            "texture.str_3_3",
+            "texture.str_3_4",
+            "texture.str_3_5",
+            "texture.str_3_6",
+            "texture.str_3_7",
+            "texture.str_3_8",
+            "texture.str_3_9",
+            "texture.str_3_10",
+            "texture.str_3_11",
+            "texture.str_3_12",
+            "texture.str_3_13",
+            "texture.str_3_14",
+            "texture.str_3_15",
+            "texture.str_3_16",
+            "texture.str_3_17",
+            "texture.str_3_18",
+            "texture.str_3_19",
+            "texture.str_3_20",
+            "texture.str_3_21",
+            "texture.str_3_22",
+            "texture.str_3_23",
+            "texture.str_3_24",
+            "texture.str_3_25",
+            "texture.str_3_26",
+            "texture.str_3_27",
+            "texture.str_3_28",
+            "texture.str_3_29",
+            "texture.str_3_30",
+            "texture.str_3_31",
+            "texture.str_3_32",
+            "texture.str_3_33",
+            "texture.str_3_34",
+            "texture.str_3_35",
+            "texture.str_3_36",
+            "texture.str_3_37",
+            "texture.str_3_38",
+            "texture.str_3_39",
+            "texture.str_3_40",
+            "texture.str_3_41",
+            "texture.str_3_42",
+            "texture.str_3_43",
+            "texture.str_3_44",
+            "texture.str_3_45",
+            "texture.str_3_46",
+            "texture.str_3_47",
+            "texture.str_3_48",
+            "texture.str_3_49",
+            "texture.str_3_50",
+            "texture.str_3_51",
+            "texture.str_3_52",
+            "texture.str_3_53"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_3]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    },
+    "controller.render.ots_hotem.plot_img.str.4": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_4_1",
+            "texture.str_4_2",
+            "texture.str_4_3",
+            "texture.str_4_4",
+            "texture.str_4_5",
+            "texture.str_4_6",
+            "texture.str_4_7",
+            "texture.str_4_8",
+            "texture.str_4_9",
+            "texture.str_4_10",
+            "texture.str_4_11",
+            "texture.str_4_12",
+            "texture.str_4_13",
+            "texture.str_4_14",
+            "texture.str_4_15",
+            "texture.str_4_16",
+            "texture.str_4_17",
+            "texture.str_4_18",
+            "texture.str_4_19",
+            "texture.str_4_20",
+            "texture.str_4_21",
+            "texture.str_4_22",
+            "texture.str_4_23",
+            "texture.str_4_24",
+            "texture.str_4_25"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_4]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    },
+    "controller.render.ots_hotem.plot_img.str.5": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_5_1",
+            "texture.str_5_2",
+            "texture.str_5_3",
+            "texture.str_5_4",
+            "texture.str_5_5",
+            "texture.str_5_6",
+            "texture.str_5_7",
+            "texture.str_5_8",
+            "texture.str_5_9",
+            "texture.str_5_10",
+            "texture.str_5_11",
+            "texture.str_5_12",
+            "texture.str_5_13",
+            "texture.str_5_14",
+            "texture.str_5_15",
+            "texture.str_5_16",
+            "texture.str_5_17",
+            "texture.str_5_18",
+            "texture.str_5_19",
+            "texture.str_5_20",
+            "texture.str_5_21",
+            "texture.str_5_22",
+            "texture.str_5_23",
+            "texture.str_5_24",
+            "texture.str_5_25",
+            "texture.str_5_26",
+            "texture.str_5_27"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_5]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    },
+    "controller.render.ots_hotem.plot_img.str.6": {
+      "arrays": {
+        "textures": {
+          "array.single": [
+            "texture.empty",
+            "texture.str_6_1",
+            "texture.str_6_2",
+            "texture.str_6_3",
+            "texture.str_6_4",
+            "texture.str_6_5",
+            "texture.str_6_6"
+          ]
+        }
+      },
+      "geometry": "Geometry.ui_img",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "array.single[v.select_6]"
+      ],
+      "is_hurt_color": {},
+      "on_fire_color": {"a": 0},
+      "ignore_lighting": true
+    }
+  }
+}

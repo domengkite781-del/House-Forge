@@ -1,0 +1,64 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "ots_hotem:village_building_fix"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_building_m_fix_1",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_building_m_fix_2",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_building_m_fix_3",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_building_m_fix_4",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_building_m_fix_5",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "ots_hotem/village_building_m_fix_6",
+                    "processors": "ots_hotem:processors_village",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            }
+        ]
+    }
+}

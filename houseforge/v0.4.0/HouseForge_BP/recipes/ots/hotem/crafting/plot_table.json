@@ -1,0 +1,36 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "ots_hotem:plot_table"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "AAA",
+            "BCB",
+            "AAA"
+        ],
+        "key": {
+            "A": {
+                "tag": "minecraft:planks"
+            },
+            "B": {
+                "item": "minecraft:iron_ingot"
+            },
+            "C": {
+                "item": "minecraft:crafting_table"
+            }
+        },
+        "result": {
+            "item": "ots_hotem:plot_table",
+            "count": 1
+        },
+        "unlock": [
+            {
+                "item": "ots_hotem:builder_table" //get from chief chick
+            }
+        ]
+    }
+}

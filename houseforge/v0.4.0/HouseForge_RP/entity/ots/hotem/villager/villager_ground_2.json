@@ -1,0 +1,31 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:villager_ground_2",
+            "geometry": {
+                "default": "geometry.ots_hotem.ground_iron_golem_carry.geo"
+            },
+            "textures": {
+                "default": "textures/ots/hotem/entity/villager/villager_all"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "animations": {
+                "idle": "animation.ots_hotem.ground_iron_golem_carry.idle",
+                "anim1": "animation.ots_hotem.ground_iron_golem_carry.anim1"
+            },
+            "scripts": {
+                "animate": [
+                    "idle",
+                    "anim1"
+                ],
+                "should_update_bones_and_effects_offscreen": true
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem"
+            ]
+        }
+    }
+}

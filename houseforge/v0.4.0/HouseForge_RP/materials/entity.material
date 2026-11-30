@@ -1,0 +1,81 @@
+{
+    "materials":{
+        "version":"1.0.0",
+
+        "ots_hotem.see_through:entity_alphatest":{
+            "-defines": ["FANCY"],
+            "+states": ["DisableDepthTest", "DisableDepthWrite"]
+        },
+
+        "ots_hotem.flat_alphatest:entity_alphatest":{
+            "-defines": ["FANCY"]
+        },
+        "ots_hotem.flat_alphatest_xray:entity_alphatest":{
+            "-defines": ["FANCY"],
+            "+states": ["DisableDepthTest", "DisableDepthWrite"]
+        },
+        "ots_hotem.flat_alphatest_emissive:entity_emissive_alpha":{
+            "-defines": ["FANCY"]
+        },
+        "ots_hotem.flat_alphablend:entity_alphablend": {
+            "-defines": ["FANCY"]
+        },
+        "ots_hotem.flat_alphablend2:entity_alphablend":{
+            "-defines": ["FANCY"],
+            "+states": ["DisableDepthWrite"]
+        },
+        "ots_hotem.flat_animated:entity_alphatest":{
+            "-defines": ["FANCY"],
+            "+defines": ["USE_UV_ANIM"],
+            "+samplerStates": [
+                {
+                    "samplerIndex": 0,
+                    "textureWrap": "Repeat"
+                }
+            ]
+        },
+        "ots_hotem.flat_blend_animated:entity_alphablend":{
+            "-defines": ["FANCY"],
+            "+defines": ["USE_UV_ANIM"],
+            "+states": ["DisableDepthWrite"],
+            "+samplerStates": [
+                {
+                    "samplerIndex": 0,
+                    "textureWrap": "Repeat"
+                }
+            ]
+        },
+        "ots_hotem.light:entity": {
+            "-defines": ["FANCY"],
+            "+states": [ "Blending", "DisableDepthWrite", "DisableCulling", "DisableAlphaWrite"],
+            "blendSrc": "SourceAlpha",
+            "blendDst": "One"
+        },
+        "ots_hotem.light_outline:entity":{
+            "-defines": ["FANCY"],
+            "+defines": [ "USE_EMISSIVE" ],
+            "+states": ["InvertCulling"]
+        },
+        "ots_hotem.outline:entity":{
+            "-defines": ["FANCY"],
+            "+states": ["Blending", "DisableDepthWrite", "DisableAlphaWrite", "InvertCulling"],
+            "blendSrc": "SourceAlpha",
+            "blendDst": "One"
+        },
+        "ots_hotem.outline_alphatest:entity":{
+            "-defines": ["FANCY"],
+            "+defines": [ "ALPHA_TEST" ],
+            "+states": ["InvertCulling"]
+        },
+        "ots_hotem.outline_alphablend:entity_alphablend":{
+            "-defines": ["FANCY"],
+            "+states": ["InvertCulling","DisableDepthWrite"]
+        },
+        "ots_hotem.outline_light:entity_alphablend":{
+            "-defines": ["FANCY"],
+            "+states": ["InvertCulling","DisableDepthWrite"],
+            "blendSrc": "SourceAlpha",
+            "blendDst": "One"
+        }
+    }
+}

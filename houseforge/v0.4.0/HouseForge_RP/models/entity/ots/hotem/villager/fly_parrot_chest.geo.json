@@ -1,0 +1,113 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.ots_hotem.fly_parrot_chest.geo",
+				"texture_width": 256,
+				"texture_height": 256,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "parrot",
+					"parent": "root",
+					"pivot": [0, 12, 1]
+				},
+				{
+					"name": "parrot_waist",
+					"parent": "parrot",
+					"pivot": [0, 13.5, 0],
+					"rotation": [22.5, 0, 0]
+				},
+				{
+					"name": "parrot_tail",
+					"parent": "parrot_waist",
+					"pivot": [0, 14.9, 2.2],
+					"rotation": [45, 0, 0],
+					"cubes": [
+						{"origin": [-1.5, 11.9, 1.2], "size": [3, 4, 1], "uv": [55, 1]}
+					]
+				},
+				{
+					"name": "parrot_head",
+					"parent": "parrot_waist",
+					"pivot": [0, 20, 0.5],
+					"rotation": [-22.5, 0, 0],
+					"cubes": [
+						{"origin": [-1, 18.5, -0.5], "size": [2, 3, 2], "uv": [35, 2]},
+						{"origin": [-1, 19.5, -2.5], "size": [2, 3, 4], "inflate": 0.5, "pivot": [0, 21, -0.5], "rotation": [-10, 0, 0], "uv": [53, 25]},
+						{"origin": [-1, 21.5, -2.5], "size": [2, 1, 4], "uv": [43, 0]},
+						{"origin": [-0.5, 19.5, -1.5], "size": [1, 2, 1], "uv": [44, 7]},
+						{"origin": [-0.5, 19.75, -2.45], "size": [1, 2, 1], "inflate": -0.01, "uv": [49, 7]}
+					]
+				},
+				{
+					"name": "parrot_feather",
+					"parent": "parrot_head",
+					"pivot": [0, 21.5, -1.5],
+					"rotation": [-15, 0, 0],
+					"cubes": [
+						{"origin": [0, 21.5, -1.5], "size": [0, 5, 4], "uv": [35, 18]}
+					]
+				},
+				{
+					"name": "parrot_body",
+					"parent": "parrot_waist",
+					"pivot": [0, 19.5, 0],
+					"cubes": [
+						{"origin": [-1.5, 13.5, -1.5], "size": [3, 6, 3], "uv": [35, 8]}
+					]
+				},
+				{
+					"name": "parrot_left_wing",
+					"parent": "parrot_waist",
+					"pivot": [1.5, 19.1, 0.2],
+					"cubes": [
+						{"origin": [4, 14.1, -2.9], "size": [1, 5, 3], "pivot": [3, 12, -0.6], "rotation": [-180, 0, 180], "uv": [52, 8]}
+					]
+				},
+				{
+					"name": "parrot_right_wing",
+					"parent": "parrot_waist",
+					"pivot": [-1.5, 19.1, 0.2],
+					"cubes": [
+						{"origin": [-5, 14.1, -2.9], "size": [1, 5, 3], "pivot": [-3, 12, -0.6], "rotation": [-180, 0, 180], "uv": [52, 8]}
+					]
+				},
+				{
+					"name": "chest",
+					"parent": "parrot_waist",
+					"pivot": [0, 12, 0],
+					"cubes": [
+						{"origin": [-4, -0.5, -4], "size": [8, 12, 8], "inflate": 0.5, "uv": [218, 4]},
+						{"origin": [-1, 21.5, 38], "size": [2, 3, 1], "pivot": [0, 13.5, 17], "rotation": [180, 0, 0], "uv": [188, 12]},
+						{"origin": [-4, -0.5, -4], "size": [8, 8, 8], "uv": [186, 8]}
+					]
+				},
+				{
+					"name": "parrot_left_leg",
+					"parent": "parrot",
+					"pivot": [1, 14, 0],
+					"cubes": [
+						{"origin": [-1.5, 12, -0.5], "size": [1, 2, 1], "uv": [47, 18]}
+					]
+				},
+				{
+					"name": "parrot_right_leg",
+					"parent": "parrot",
+					"pivot": [-1, 14, 0],
+					"cubes": [
+						{"origin": [0.5, 12, -0.5], "size": [1, 2, 1], "uv": [47, 18]}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,358 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "ots_hotem:construction_block",
+            "menu_category": {
+                "category": "construction",
+                "is_hidden_in_commands": false
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:cardinal_direction"
+                    ],
+                    "y_rotation_offset": 180
+                }
+            },
+            "states": {
+                "ots_hotem:construction_block.state": [
+                    "default",
+                    "left",
+                    "right",
+                    "none",
+                    "cloth_up_1",
+                    "cloth_up_2",
+                    "cloth_up_3",
+                    "cloth_down_1",
+                    "cloth_down_2",
+                    "cloth_down_3",
+                    "cloth_down_4",
+                    "cloth_down_5",
+                    "cloth_down_6"
+                ],
+                "ots_hotem:construction_block.slab": [
+                    false,
+                    true
+                ],
+                "ots_hotem:construction_block.cloth": [
+                    false,
+                    true
+                ],
+                "ots_hotem:construction_block.cloth.expand": [
+                    "none",
+                    "left1",
+                    "left2",
+                    "right1",
+                    "right2",
+                    "leftright1",
+                    "leftright2"
+                ]
+            }
+        },
+        "components": {
+            "minecraft:selection_box": true,
+            "minecraft:collision_box": false,
+            "minecraft:geometry": {
+                "identifier": "geometry.ots_hotem.construction_block.geo",
+                "bone_visibility": {
+                    "p": "q.block_state('ots_hotem:construction_block.state') == 'default' && q.block_state('ots_hotem:construction_block.slab') == false",
+                    "p_l": "q.block_state('ots_hotem:construction_block.state') == 'left' && q.block_state('ots_hotem:construction_block.slab') == false",
+                    "p_r": "q.block_state('ots_hotem:construction_block.state') == 'right' && q.block_state('ots_hotem:construction_block.slab') == false",
+                    "s": "q.block_state('ots_hotem:construction_block.state') == 'none' && q.block_state('ots_hotem:construction_block.slab') == true",
+                    "ps": "q.block_state('ots_hotem:construction_block.state') == 'default' && q.block_state('ots_hotem:construction_block.slab') == true",
+                    "ps_l": "q.block_state('ots_hotem:construction_block.state') == 'left' && q.block_state('ots_hotem:construction_block.slab') == true",
+                    "ps_r": "q.block_state('ots_hotem:construction_block.state') == 'right' && q.block_state('ots_hotem:construction_block.slab') == true",
+                    "cu1": "q.block_state('ots_hotem:construction_block.state') == 'cloth_up_1' && q.block_state('ots_hotem:construction_block.cloth') == true",
+                    "cu2": "q.block_state('ots_hotem:construction_block.state') == 'cloth_up_2' && q.block_state('ots_hotem:construction_block.cloth') == true",
+                    "cu3": "q.block_state('ots_hotem:construction_block.state') == 'cloth_up_3' && q.block_state('ots_hotem:construction_block.cloth') == true",
+                    "cd1": "q.block_state('ots_hotem:construction_block.state') == 'cloth_down_1' && q.block_state('ots_hotem:construction_block.cloth') == true",
+                    "cd2": "q.block_state('ots_hotem:construction_block.state') == 'cloth_down_2' && q.block_state('ots_hotem:construction_block.cloth') == true",
+                    "cd3": "q.block_state('ots_hotem:construction_block.state') == 'cloth_down_3' && q.block_state('ots_hotem:construction_block.cloth') == true",
+                    "cd4": "q.block_state('ots_hotem:construction_block.state') == 'cloth_down_4' && q.block_state('ots_hotem:construction_block.cloth') == true",
+                    "cd5": "q.block_state('ots_hotem:construction_block.state') == 'cloth_down_5' && q.block_state('ots_hotem:construction_block.cloth') == true",
+                    "cd6": "q.block_state('ots_hotem:construction_block.state') == 'cloth_down_6' && q.block_state('ots_hotem:construction_block.cloth') == true",
+                    "cu_l1": "q.block_state('ots_hotem:construction_block.cloth') == true && q.block_state('ots_hotem:construction_block.cloth.expand') == 'left1' || q.block_state('ots_hotem:construction_block.cloth.expand') == 'leftright1'",
+                    "cu_l2": "q.block_state('ots_hotem:construction_block.cloth') == true && q.block_state('ots_hotem:construction_block.cloth.expand') == 'left2' || q.block_state('ots_hotem:construction_block.cloth.expand') == 'leftright2'",
+                    "cu_r1": "q.block_state('ots_hotem:construction_block.cloth') == true && q.block_state('ots_hotem:construction_block.cloth.expand') == 'right1' || q.block_state('ots_hotem:construction_block.cloth.expand') == 'leftright1'",
+                    "cu_r2": "q.block_state('ots_hotem:construction_block.cloth') == true && q.block_state('ots_hotem:construction_block.cloth.expand') == 'right2' || q.block_state('ots_hotem:construction_block.cloth.expand') == 'leftright2'"
+                }
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "ots_hotem:construction_block",
+                    "render_method": "alpha_test_to_opaque",
+                    "ambient_occlusion": 0.5
+                }
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "liquid_type": "water",
+                        "can_contain_liquid": false,
+                        "on_liquid_touches": "blocking"
+                    }
+                ]
+            },
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "minecraft:precipitation_interactions": {
+                "precipitation_behavior": "none"
+            },
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:light_dampening": 0,
+            "minecraft:light_emission": 1,
+            "minecraft:flammable": false,
+            "minecraft:loot": "loot_tables/empty.json",
+            "minecraft:destructible_by_mining": false,
+            "minecraft:connection_rule": {
+                "accepts_connections_from": "none"
+            },
+            "minecraft:map_color": "#b8945f",
+            "tag:minecraft:is_axe_item_destructible": {},
+            "tag:ots_hotem": {}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            -90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_block.cloth') == true",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "ots_hotem:construction_cloth",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": 0.1
+                        }
+                    }
+                }
+            },
+            //collision box
+            {
+                "condition": "q.block_state('ots_hotem:construction_block.state') == 'default' && q.block_state('ots_hotem:construction_block.slab') == false",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_block.state') == 'left' && q.block_state('ots_hotem:construction_block.slab') == false",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            0,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_block.state') == 'right' && q.block_state('ots_hotem:construction_block.slab') == false",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_block.state') == 'none' && q.block_state('ots_hotem:construction_block.slab') == true",
+                "components": {
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_block.state') == 'default' && q.block_state('ots_hotem:construction_block.slab') == true",
+                "components": {
+                    "minecraft:collision_box": [
+                        {
+                            "origin": [
+                                -4,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                8,
+                                16,
+                                8
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -8,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                16,
+                                8,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_block.state') == 'left' && q.block_state('ots_hotem:construction_block.slab') == true",
+                "components": {
+                    "minecraft:collision_box": [
+                        {
+                            "origin": [
+                                0,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                8,
+                                16,
+                                8
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -8,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                16,
+                                8,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_block.state') == 'right' && q.block_state('ots_hotem:construction_block.slab') == true",
+                "components": {
+                    "minecraft:collision_box": [
+                        {
+                            "origin": [
+                                -8,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                8,
+                                16,
+                                8
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -8,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                16,
+                                8,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "condition": "q.block_state('ots_hotem:construction_block.cloth') == true",
+                "components": {
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -2
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            4
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,132 @@
+{
+	"format_version": "1.26.0",
+	"minecraft:block": {
+		"description": {
+			"identifier": "ots_hotem:villager_job_block",
+			"menu_category": {
+				"category": "construction",
+				"is_hidden_in_commands": false
+			},
+			"traits": {
+				"minecraft:placement_direction": {
+					"enabled_states": [
+						"minecraft:cardinal_direction"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:collision_box": true,
+			"minecraft:selection_box": true,
+			"minecraft:light_dampening": 15,
+			"minecraft:flammable": false,
+			"minecraft:destructible_by_explosion": false,
+			"minecraft:geometry": {
+				"identifier": "minecraft:geometry.full_block"
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "ots_hotem:villager_job_block_side",
+					"render_method": "opaque",
+					"ambient_occlusion": 0.5
+				},
+				"up": {
+					"texture": "ots_hotem:villager_job_block_top",
+					"render_method": "opaque",
+					"ambient_occlusion": 0.5
+				},
+				"down": {
+					"texture": "ots_hotem:villager_job_block_down",
+					"render_method": "opaque",
+					"ambient_occlusion": 0.5
+				},
+				"north": {
+					"texture": "ots_hotem:villager_job_block_north",
+					"render_method": "opaque",
+					"ambient_occlusion": 0.5
+				},
+				"south": {
+					"texture": "ots_hotem:villager_job_block_south",
+					"render_method": "opaque",
+					"ambient_occlusion": 0.5
+				}
+			},
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"can_contain_liquid": false,
+						"liquid_type": "water",
+						"on_liquid_touches": "blocking"
+					}
+				]
+			},
+			"minecraft:movable": {
+				"movement_type": "immovable"
+			},
+			"minecraft:destructible_by_mining": {
+				"seconds_to_destroy": 2.5,
+				"item_specific_speeds": [
+					{
+						"item": {
+							"tags": "q.any_tag('minecraft:is_axe')"
+						},
+						"destroy_speed": 1
+					}
+				]
+			},
+			"tag:minecraft:is_axe_item_destructible": {},
+			"minecraft:map_color": "#5da818",
+			"tag:ots_hotem": {}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					}
+				}
+			}
+		]
+	}
+}

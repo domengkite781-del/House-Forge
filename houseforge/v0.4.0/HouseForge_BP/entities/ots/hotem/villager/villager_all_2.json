@@ -1,0 +1,173 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "ots_hotem:villager_all_2",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "animations": {
+                "clear_effect": "animation.ots_hotem.clear_effect"
+            },
+            "scripts": {
+                "animate": [
+                    "clear_effect"
+                ]
+            },
+            "properties": {
+                "ots_hotem:villager_animation": {
+                    "type": "int",
+                    "range": [
+                        1,
+                        5
+                    ],
+                    "default": 1,
+                    "client_sync": true
+                }
+            }
+        },
+        "component_groups": {
+            "ots_hotem:despawn": {
+                "minecraft:instant_despawn": {},
+                "minecraft:scale": {
+                    "value": 0
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": [
+                    "ots_hotem",
+                    "ots_villager",
+                    "ots_villager_all"
+                ]
+            },
+            "minecraft:health": {
+                "value": 1,
+                "min": 1,
+                "max": 1
+            },
+            "minecraft:collision_box": {
+                "width": 0,
+                "height": 0
+            },
+            "minecraft:custom_hit_test": {
+                "hitboxes": [
+                    {
+                        "width": 0.5,
+                        "height": 2,
+                        "pivot": [
+                            0,
+                            1,
+                            0
+                        ]
+                    }
+                ]
+            },
+            "minecraft:physics": {
+                "has_collision": false,
+                "has_gravity": false
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1
+            },
+            "minecraft:cannot_be_attacked": {},
+            "minecraft:body_rotation_always_follows_head": {},
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no",
+                        "on_damage": {
+                            "filters": {
+                                "all_of": [
+                                    {
+                                        "test": "is_family",
+                                        "subject": "other",
+                                        "value": "player"
+                                    },
+                                    {
+                                        "test": "has_equipment",
+                                        "subject": "other",
+                                        "domain": "hand",
+                                        "value": "ots_hotem:hammer"
+                                    }
+                                ]
+                            },
+                            "event": "ots_hotem:despawn"
+                        }
+                    },
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:nameable": {
+                "allow_name_tag_renaming": false,
+                "always_show": false
+            },
+            "minecraft:persistent": {}
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "trigger": "ots_hotem:despawn"
+            },
+            "ots_hotem:despawn": {
+                "add": {
+                    "component_groups": [
+                        "ots_hotem:despawn"
+                    ]
+                }
+            },
+            "ots_hotem:villager_spawn": {
+                "randomize": [
+                    {
+                        "weight": 1,
+                        "trigger": "ots_hotem:villager_animation.1"
+                    },
+                    {
+                        "weight": 1,
+                        "trigger": "ots_hotem:villager_animation.2"
+                    },
+                    {
+                        "weight": 1,
+                        "trigger": "ots_hotem:villager_animation.3"
+                    },
+                    {
+                        "weight": 1,
+                        "trigger": "ots_hotem:villager_animation.4"
+                    },
+                    {
+                        "weight": 1,
+                        "trigger": "ots_hotem:villager_animation.5"
+                    }
+                ]
+            },
+            "ots_hotem:villager_animation.1": {
+                "set_property": {
+                    "ots_hotem:villager_animation": 1
+                }
+            },
+            "ots_hotem:villager_animation.2": {
+                "set_property": {
+                    "ots_hotem:villager_animation": 2
+                }
+            },
+            "ots_hotem:villager_animation.3": {
+                "set_property": {
+                    "ots_hotem:villager_animation": 3
+                }
+            },
+            "ots_hotem:villager_animation.4": {
+                "set_property": {
+                    "ots_hotem:villager_animation": 4
+                }
+            },
+            "ots_hotem:villager_animation.5": {
+                "set_property": {
+                    "ots_hotem:villager_animation": 5
+                }
+            }
+        }
+    }
+}

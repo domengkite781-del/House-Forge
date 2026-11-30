@@ -1,0 +1,52 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.ots_hotem.fly_allay_material.anim1": {
+			"loop": true,
+			"bones": {
+				"platform": {
+					"rotation": ["-math.sin(q.anim_time*387-50)*5", "-math.cos(q.anim_time*387/4-50)*2.5", "math.cos(q.anim_time*387-50)*1"],
+					"position": [0, "math.cos(q.anim_time*387)*1", 0]
+				},
+				"allay1": {
+					"rotation": ["-math.sin(q.anim_time*387)*5", 0, 0],
+					"position": [0, "math.cos(q.anim_time*387)*1", 0]
+				},
+				"allay1_body": {
+					"rotation": ["-math.cos(q.anim_time*387)*5+45", 0, 0]
+				},
+				"allay1_right_arm": {
+					"rotation": [-67.5, -22.5, -15]
+				},
+				"allay1_left_arm": {
+					"rotation": [-67.5, 22.5, 15]
+				},
+				"allay1_left_wing": {
+					"rotation": [15, "-math.sin(q.anim_time*387*3)*30+45", 30]
+				},
+				"allay1_right_wing": {
+					"rotation": [15, "math.sin(q.anim_time*387*3)*30-45", -30]
+				},
+				"allay2": {
+					"rotation": ["-math.sin(q.anim_time*387)*5", 0, 0],
+					"position": [0, "math.cos(q.anim_time*387)*1", 0]
+				},
+				"allay2_body": {
+					"rotation": ["-math.cos(q.anim_time*387)*5+45", 0, 0]
+				},
+				"allay2_right_arm": {
+					"rotation": [-67.5, -22.5, -15]
+				},
+				"allay2_left_arm": {
+					"rotation": [-67.5, 22.5, 15]
+				},
+				"allay2_left_wing": {
+					"rotation": [15, "-math.sin(q.anim_time*387*3)*30+45", 30]
+				},
+				"allay2_right_wing": {
+					"rotation": [15, "math.sin(q.anim_time*387*3)*30-45", -30]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,84 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ots_hotem:copper_golem",
+            "geometry": {
+                "default": "geometry.ots_hotem.copper_golem.geo"
+            },
+            "textures": {
+                "variant_0": "textures/ots/hotem/entity/copper_golem/copper_golem_0",
+                "variant_1": "textures/ots/hotem/entity/copper_golem/copper_golem_1",
+                "variant_2": "textures/ots/hotem/entity/copper_golem/copper_golem_2",
+                "variant_3": "textures/ots/hotem/entity/copper_golem/copper_golem_3"
+            },
+            "materials": {
+                "default": "entity_alphatest",
+                "emissive": "entity_emissive"
+            },
+            "animations": {
+                "lookat": "animation.ots_hotem.copper_golem.lookat",
+                "main_vertical": "animation.ots_hotem.copper_golem.vertical",
+                "idle": "animation.ots_hotem.copper_golem.idle",
+                "idle_water": "animation.ots_hotem.copper_golem.idle_water",
+                "spin": "animation.ots_hotem.copper_golem.spin",
+                "move": "animation.ots_hotem.copper_golem.move",
+                "sleep.start": "animation.ots_hotem.copper_golem.sleep.start",
+                "sleep": "animation.ots_hotem.copper_golem.sleep",
+                "sleep.stop": "animation.ots_hotem.copper_golem.sleep.stop",
+                "turn.left": "animation.ots_hotem.turn_in_place.left",
+                "turn.right": "animation.ots_hotem.turn_in_place.right",
+
+                "ac.turn_in_place": "controller.animation.ots_hotem.turn_in_place",
+                "ac.in_water": "controller.animation.ots_hotem.in_water",
+                "ac.moving": "controller.animation.ots_hotem.copper_golem.moving",
+                "ac.sleep": "controller.animation.ots_hotem.copper_golem.sleep"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.update_time_moving = 0;",
+                    "v.move_speed = 0;",
+                    "v.smooth_vertical = 0;",
+                    "v.main_vertical = 0;",
+                    "v.turn_amount = 0;",
+                    "v.prev_body_rot = q.body_y_rotation;",
+                    "v.rotation_sum = 0;"
+                ],
+                "pre_animation": [
+                    "v.smooth_vertical = math.ease_in_out_sine(v.smooth_vertical,q.vertical_speed,1);",
+                    "v.main_vertical = v.main_vertical+(math.clamp(v.smooth_vertical,-5,5)-v.main_vertical)/10;",
+                    //turn in place
+                    "v.raw_body_delta = q.body_y_rotation - v.prev_body_rot;",
+                    "v.body_delta = math.mod(v.raw_body_delta + 540, 360) - 180;",
+                    "v.prev_body_rot = q.body_y_rotation;",
+                    "v.turn_dir = v.body_delta > 0 ? -1 : 1;",
+                    "v.body_speed = math.abs(v.body_delta) / q.delta_time;",
+                    "v.anim_speed = math.clamp(v.body_speed / 90, 0.8, 2);",
+                    //turn threshold
+                    "v.is_turning = math.abs(v.body_delta) > 0.5;",
+                    "v.rotation_sum = v.is_turning ? v.rotation_sum + math.abs(v.body_delta) : v.rotation_sum * 0.5;",
+                    "v.turn_threshold = v.rotation_sum > 10 ? 1 : 0;",
+                    //
+                    "v.target_turn = v.turn_dir * math.clamp(v.body_speed / 90, 0, 1) * v.turn_threshold;",
+                    "v.turn_amount = math.lerp(v.turn_amount, v.target_turn, 0.1);"
+                ],
+                "animate": [
+                    "ac.in_water",
+                    "lookat",
+                    "main_vertical",
+                    {
+                        "ac.moving": "!q.is_riding"
+                    },
+                    "ac.sleep",
+                    "ac.turn_in_place"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.ots_hotem.copper_golem"
+            ],
+            "spawn_egg": {
+                "texture": "ots_hotem:copper_golem_spawn_egg"
+            }
+        }
+    }
+}

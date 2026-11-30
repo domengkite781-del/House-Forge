@@ -1,0 +1,49 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.ots_hotem.ui_background_b.geo",
+				"texture_width": 256,
+				"texture_height": 256,
+				"visible_bounds_width": 14,
+				"visible_bounds_height": 134,
+				"visible_bounds_offset": [0, 65, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 8, 0]
+				},
+				{
+					"name": "bg",
+					"parent": "root",
+					"pivot": [0, 8, 0],
+					"cubes": [
+						{
+							"origin": [-33, -16, -8],
+							"size": [66, 48, 0],
+							"uv": {
+								"north": {"uv": [85.3333, 0], "uv_size": [85.33333, 64]}
+							}
+						},
+						{
+							"origin": [-99, -16, -8],
+							"size": [66, 48, 0],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [85.33333, 64]}
+							}
+						},
+						{
+							"origin": [33, -16, -8],
+							"size": [66, 48, 0],
+							"uv": {
+								"north": {"uv": [170.66667, 0], "uv_size": [85.33333, 64]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}
