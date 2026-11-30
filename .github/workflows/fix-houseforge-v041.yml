@@ -1,0 +1,229 @@
+name: Fix HouseForge Integrated v0.4.1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download v0.4.0 package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming dist
+          gh release download houseforge-integrated-v0.4.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "HouseForge_Integrated_v0.4.0.mcaddon" \
+            --dir incoming
+          test -s incoming/HouseForge_Integrated_v0.4.0.mcaddon
+
+      - name: Repair and validate manifests
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import io, json, zipfile
+
+          source = Path("incoming/HouseForge_Integrated_v0.4.0.mcaddon")
+          output = Path("dist/HouseForge_Integrated_v0.4.1.mcaddon")
+          temp = Path("repair_work")
+          temp.mkdir(exist_ok=True)
+
+          HF_BP = "b8c9d210-1f31-4d66-9b42-3b9a0a120005"
+          HF_RP = "b8c9d210-1f31-4d66-9b42-3b9a0a120006"
+
+          def semver(value):
+              if isinstance(value, (list, tuple)):
+                  return ".".join(str(int(x)) for x in value)
+              if isinstance(value, str):
+                  return value
+              raise ValueError(f"Invalid version: {value!r}")
+
+          def repair_manifest(folder):
+              path = folder / "manifest.json"
+              if not path.is_file():
+                  raise RuntimeError(f"Missing manifest: {folder}")
+
+              data = json.loads(path.read_text(encoding="utf-8-sig"))
+              header = data.get("header", {})
+              pack_uuid = header.get("uuid", "").lower()
+
+              if pack_uuid not in (HF_BP, HF_RP):
+                  return data
+
+              if data.get("format_version") != 3:
+                  raise RuntimeError("Unexpected HouseForge manifest format")
+
+              # Format 3 requires SemVer strings.
+              for key in ("version", "min_engine_version",
+                          "base_game_version"):
+                  if key in header:
+                      header[key] = semver(header[key])
+
+              # Bump the pack version.
+              header["version"] = "0.4.1"
+
+              for module in data.get("modules", []):
+                  module["version"] = "0.4.1"
+
+              for dep in data.get("dependencies", []):
+                  if "uuid" in dep:
+                      dep["version"] = semver(dep["version"])
+                      if dep["uuid"].lower() in (HF_BP, HF_RP):
+                          dep["version"] = "0.4.1"
+
+              metadata = data.setdefault("metadata", {})
+              if not metadata.get("authors"):
+                  metadata["authors"] = ["Shirou3078"]
+
+              path.write_text(json.dumps(data, indent=2) + "\n")
+              return data
+
+          def validate(folder):
+              path = folder / "manifest.json"
+              data = json.loads(path.read_text(encoding="utf-8"))
+              fmt = data.get("format_version")
+              header = data.get("header", {})
+
+              if fmt not in (2, 3):
+                  raise RuntimeError(f"Unsupported manifest format: {fmt}")
+
+              for key in ("name", "uuid", "version"):
+                  if not header.get(key):
+                      raise RuntimeError(f"Missing header.{key}")
+
+              if fmt == 3:
+                  if not isinstance(header.get("version"), str):
+                      raise RuntimeError("Format 3 header version is not a string")
+                  if not isinstance(header.get("min_engine_version"), str):
+                      raise RuntimeError("Format 3 minimum engine version is not a string")
+                  if not data.get("metadata", {}).get("authors"):
+                      raise RuntimeError("Format 3 metadata authors missing")
+
+                  for module in data.get("modules", []):
+                      if not isinstance(module.get("version"), str):
+                          raise RuntimeError("Format 3 module version is not a string")
+
+                  for dep in data.get("dependencies", []):
+                      if "uuid" in dep and not isinstance(dep.get("version"), str):
+                          raise RuntimeError("Format 3 pack dependency version is not a string")
+
+              return data
+
+          with zipfile.ZipFile(source) as outer:
+              entries = {
+                  info.filename: outer.read(info.filename)
+                  for info in outer.infolist()
+                  if not info.is_dir()
+              }
+
+          mcpack_names = [
+              name for name in entries
+              if name.lower().endswith(".mcpack")
+          ]
+
+          if len(mcpack_names) != 4:
+              raise RuntimeError(
+                  f"Expected four inner MCPACK files; found {len(mcpack_names)}"
+              )
+
+          repaired = {}
+          found_bp = False
+          found_rp = False
+          structure_count = 0
+
+          for index, name in enumerate(mcpack_names):
+              folder = temp / f"pack_{index}"
+              folder.mkdir(parents=True, exist_ok=True)
+
+              with zipfile.ZipFile(io.BytesIO(entries[name])) as pack:
+                  pack.extractall(folder)
+
+              manifest = repair_manifest(folder)
+              checked = validate(folder)
+              pack_uuid = checked["header"]["uuid"].lower()
+
+              if pack_uuid == HF_BP:
+                  found_bp = True
+                  structure_count = sum(
+                      1 for f in folder.rglob("*.mcstructure")
+                  )
+
+              if pack_uuid == HF_RP:
+                  found_rp = True
+
+              buffer = io.BytesIO()
+              with zipfile.ZipFile(
+                  buffer, "w", zipfile.ZIP_DEFLATED, compresslevel=9
+              ) as pack:
+                  for file in folder.rglob("*"):
+                      if file.is_file():
+                          pack.write(
+                              file,
+                              file.relative_to(folder).as_posix()
+                          )
+
+              repaired[name] = buffer.getvalue()
+
+          if not found_bp or not found_rp:
+              raise RuntimeError("HouseForge BP or RP was not found")
+
+          if structure_count < 80:
+              raise RuntimeError(
+                  f"Original structures missing: found {structure_count}"
+              )
+
+          with zipfile.ZipFile(
+              output, "w", zipfile.ZIP_DEFLATED, compresslevel=9
+          ) as addon:
+              for name, data in entries.items():
+                  addon.writestr(name, repaired.get(name, data))
+
+          report = Path("dist/houseforge-v0.4.1-report.md")
+          report.write_text(
+              "# HouseForge Integrated v0.4.1\n\n"
+              "- Corrected HouseForge format 3 manifest versions.\n"
+              "- Updated HouseForge pack and module versions to 0.4.1.\n"
+              "- Validated all four pack manifests.\n"
+              f"- Preserved House Builder structures: {structure_count}.\n"
+              "- Preserved original pack assets and scripts.\n"
+              "- Buildmatica Plus remains included as companion packs.\n"
+              "- Runtime testing in Minecraft is still required.\n"
+          )
+
+          print("Manifest validation passed.")
+          print("House Builder structures:", structure_count)
+          print("Created:", output)
+          PY
+
+      - name: Publish v0.4.1 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create houseforge-integrated-v0.4.1 \
+            dist/HouseForge_Integrated_v0.4.1.mcaddon \
+            dist/houseforge-v0.4.1-report.md \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "HouseForge Integrated v0.4.1" \
+            --prerelease \
+            --notes "Manifest repair release. Original House Builder content and Buildmatica Plus companion packs preserved. Runtime testing required."
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Integrated-v0.4.1
+          path: |
+            dist/HouseForge_Integrated_v0.4.1.mcaddon
+            dist/houseforge-v0.4.1-report.md
+          retention-days: 30
+          
