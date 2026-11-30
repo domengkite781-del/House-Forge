@@ -1,0 +1,480 @@
+
+name: Build HouseForge Integrated v0.4.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: python -m pip install --upgrade pillow
+
+      - name: Download original authorized packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          gh release download V.1.0 --repo "$GITHUB_REPOSITORY" --pattern "House.Builder.Add-On.addon.mcaddon" --dir incoming
+          gh release download V.1.0 --repo "$GITHUB_REPOSITORY" --pattern "Buildmatica_Plus.mcaddon" --dir incoming
+          test -s incoming/House.Builder.Add-On.addon.mcaddon
+          test -s incoming/Buildmatica_Plus.mcaddon
+
+      - name: Integrate and package
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import io, json, shutil, uuid, zipfile, os
+          from PIL import Image, ImageDraw
+
+          ROOT = Path.cwd()
+          IN = ROOT / "incoming"
+          WORK = ROOT / "work"
+          DIST = ROOT / "dist"
+          SOURCE = ROOT / "houseforge" / "v0.4.0"
+
+          for p in (WORK, DIST, SOURCE):
+              if p.exists():
+                  shutil.rmtree(p)
+              p.mkdir(parents=True)
+
+          HB_BP = "c4155428-5127-4889-8dc9-5a176d48212a"
+          HB_RP = "a3fb18b9-66ff-45ea-96e6-c0a620f12da7"
+          BM_BP = "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9"
+          BM_RP = "21fc82eb-aa77-4ab8-984e-8fc20148583d"
+          HF_BP = "b8c9d210-1f31-4d66-9b42-3b9a0a120005"
+          HF_RP = "b8c9d210-1f31-4d66-9b42-3b9a0a120006"
+
+          def safe_extract(zf, dest):
+              base = dest.resolve()
+              for info in zf.infolist():
+                  target = (dest / info.filename).resolve()
+                  if target != base and base not in target.parents:
+                      raise RuntimeError("Unsafe archive path: " + info.filename)
+              zf.extractall(dest)
+
+          def unpack_addon(path, dest):
+              dest.mkdir(parents=True, exist_ok=True)
+              packs = []
+              with zipfile.ZipFile(path) as outer:
+                  for info in outer.infolist():
+                      if info.is_dir():
+                          continue
+                      data = outer.read(info.filename)
+                      if info.filename.lower().endswith((".mcpack", ".zip")):
+                          try:
+                              nested = zipfile.ZipFile(io.BytesIO(data))
+                              target = dest / Path(info.filename).stem
+                              safe_extract(nested, target)
+                              packs.append(target)
+                          except zipfile.BadZipFile:
+                              pass
+
+                  if not packs and any(x.filename.endswith("manifest.json") for x in outer.infolist()):
+                      target = dest / "direct"
+                      safe_extract(outer, target)
+                      packs.append(target)
+              return packs
+
+          def find_pack(roots, wanted_uuid):
+              for root in roots:
+                  for manifest_path in root.rglob("manifest.json"):
+                      try:
+                          obj = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+                          if obj.get("header", {}).get("uuid", "").lower() == wanted_uuid.lower():
+                              return manifest_path.parent
+                      except Exception:
+                          pass
+              raise RuntimeError("Could not locate pack UUID " + wanted_uuid)
+
+          hb_roots = unpack_addon(
+              IN / "House.Builder.Add-On.addon.mcaddon", WORK / "hb"
+          )
+          bm_roots = unpack_addon(
+              IN / "Buildmatica_Plus.mcaddon", WORK / "bm"
+          )
+
+          hb_bp_src = find_pack(hb_roots, HB_BP)
+          hb_rp_src = find_pack(hb_roots, HB_RP)
+          bm_bp_src = find_pack(bm_roots, BM_BP)
+          bm_rp_src = find_pack(bm_roots, BM_RP)
+
+          hf_bp = SOURCE / "HouseForge_BP"
+          hf_rp = SOURCE / "HouseForge_RP"
+          bm_bp = SOURCE / "Buildmatica_Plus_BP"
+          bm_rp = SOURCE / "Buildmatica_Plus_RP"
+
+          shutil.copytree(hb_bp_src, hf_bp)
+          shutil.copytree(hb_rp_src, hf_rp)
+          shutil.copytree(bm_bp_src, bm_bp)
+          shutil.copytree(bm_rp_src, bm_rp)
+
+          bp_file = hf_bp / "manifest.json"
+          rp_file = hf_rp / "manifest.json"
+          bp = json.loads(bp_file.read_text(encoding="utf-8-sig"))
+          rp = json.loads(rp_file.read_text(encoding="utf-8-sig"))
+
+          bp["header"].update({
+              "name": "HouseForge | House Builder",
+              "description": "HouseForge building system. Original House Builder content integrated. Made by Shirou3078.",
+              "uuid": HF_BP,
+              "version": [0, 4, 0],
+              "min_engine_version": [1, 26, 50]
+          })
+
+          rp["header"].update({
+              "name": "HouseForge | House Builder Resources",
+              "description": "Original House Builder resources for HouseForge.",
+              "uuid": HF_RP,
+              "version": [0, 4, 0],
+              "min_engine_version": [1, 26, 50]
+          })
+
+          def stable_uuid(label):
+              return str(uuid.uuid5(
+                  uuid.UUID(HF_BP), label
+              ))
+
+          for i, module in enumerate(bp.get("modules", [])):
+              module["uuid"] = stable_uuid("houseforge-bp-module-" + str(i))
+              module["version"] = [0, 4, 0]
+
+          for i, module in enumerate(rp.get("modules", [])):
+              module["uuid"] = stable_uuid("houseforge-rp-module-" + str(i))
+              module["version"] = [0, 4, 0]
+
+          for dep in bp.get("dependencies", []):
+              if dep.get("uuid", "").lower() == HB_RP:
+                  dep["uuid"] = HF_RP
+                  dep["version"] = [0, 4, 0]
+
+          for dep in rp.get("dependencies", []):
+              if dep.get("uuid", "").lower() == HB_BP:
+                  dep["uuid"] = HF_BP
+                  dep["version"] = [0, 4, 0]
+
+          bp_file.write_text(json.dumps(bp, indent=2) + "\n")
+          rp_file.write_text(json.dumps(rp, indent=2) + "\n")
+
+          entry = next(
+              (m.get("entry") for m in bp.get("modules", [])
+               if m.get("type") == "script"),
+              None
+          )
+
+          if not entry:
+              raise RuntimeError("House Builder BP has no script entry.")
+
+          entry_file = hf_bp / entry
+          if not entry_file.is_file():
+              raise RuntimeError("Missing original script entry: " + entry)
+
+          launcher = r'''
+          import { world, ItemStack } from "@minecraft/server";
+          import { ActionFormData } from "@minecraft/server-ui";
+
+          const PREFIX = "§8[§5HouseForge§8]§r ";
+          const TABLES = [
+              "ots_hotem:builder_table",
+              "ots_hotem:plot_table"
+          ];
+
+          function msg(player, text) {
+              try { player.sendMessage(PREFIX + text); } catch {}
+          }
+
+          function show(player, form, callback) {
+              form.show(player).then(r => {
+                  if (!r.canceled && r.selection !== undefined) {
+                      callback(r.selection);
+                  }
+              }).catch(() => msg(player, "Could not open HouseForge."));
+          }
+
+          function giveTables(player) {
+              try {
+                  const inventory =
+                      player.getComponent("minecraft:inventory")?.container;
+
+                  if (!inventory) {
+                      return msg(player, "Inventory unavailable.");
+                  }
+
+                  const missing = TABLES.filter(id => {
+                      for (let i = 0; i < inventory.size; i++) {
+                          if (inventory.getItem(i)?.typeId === id) {
+                              return false;
+                          }
+                      }
+                      return true;
+                  });
+
+                  if (!missing.length) {
+                      return msg(player, "You already have both tables.");
+                  }
+
+                  let failed = false;
+
+                  for (const id of missing) {
+                      const leftover = inventory.addItem(new ItemStack(id, 1));
+                      if (leftover) failed = true;
+                  }
+
+                  msg(
+                      player,
+                      failed
+                          ? "Inventory full. Make room and try again."
+                          : "Builder and Plot tables added. Place and interact to use the original joystick interface."
+                  );
+              } catch {
+                  msg(player, "Could not add tables. Check active packs.");
+              }
+          }
+
+          function home(player) {
+              show(
+                  player,
+                  new ActionFormData()
+                      .title("§l§5HOUSEFORGE §8/ §fBUILDER HUB")
+                      .body(
+                          "§7YOUR BUILDING WORKSPACE\n\n" +
+                          "§fOriginal House Builder content integrated.\n" +
+                          "§fBuildmatica Plus included in this addon.\n\n" +
+                          "§8Made by §dShirou3078"
+                      )
+                      .button("§bGet Builder Tables")
+                      .button("§dHow to Build")
+                      .button("§6Credits")
+                      .button("§7About"),
+                  choice => {
+                      if (choice === 0) giveTables(player);
+
+                      if (choice === 1) {
+                          show(
+                              player,
+                              new ActionFormData()
+                                  .title("§l§dHOW TO BUILD")
+                                  .body(
+                                      "§f1. Get a Builder or Plot Table.\n" +
+                                      "2. Place the table.\n" +
+                                      "3. Interact with it.\n" +
+                                      "4. Use your joystick/controller stick to navigate the original structure-selection interface.\n" +
+                                      "5. Follow the on-screen prompts."
+                                  )
+                                  .button("Back"),
+                              () => home(player)
+                          );
+                      }
+
+                      if (choice === 2) {
+                          show(
+                              player,
+                              new ActionFormData()
+                                  .title("§l§6CREDITS")
+                                  .body(
+                                      "§dIntegration: §fShirou3078\n\n" +
+                                      "§dHouse Builder: §fOvertales Studio\n" +
+                                      "§dBuildmatica Plus: §fVoxenMC2"
+                                  )
+                                  .button("Back"),
+                              () => home(player)
+                          );
+                      }
+
+                      if (choice === 3) {
+                          show(
+                              player,
+                              new ActionFormData()
+                                  .title("§l§5ABOUT HOUSEFORGE")
+                                  .body(
+                                      "§fHOUSEFORGE v0.4.0\n\n" +
+                                      "§7House Builder BP/RP integrated with original structures, scripts and UI.\n\n" +
+                                      "§8Made by Shirou3078."
+                                  )
+                                  .button("Back"),
+                              () => home(player)
+                          );
+                      }
+                  }
+              );
+          }
+
+          world.afterEvents.itemUse.subscribe(event => {
+              if (
+                  event.itemStack?.typeId === "minecraft:compass" &&
+                  event.source?.typeId === "minecraft:player"
+              ) {
+                  home(event.source);
+              }
+          });
+          '''
+
+          launcher_path = hf_bp / "scripts" / "houseforge_launcher.js"
+          launcher_path.parent.mkdir(parents=True, exist_ok=True)
+          launcher_path.write_text(launcher.strip() + "\n")
+
+          entry_text = entry_file.read_text(encoding="utf-8-sig")
+          rel_import = Path(
+              os.path.relpath(launcher_path, entry_file.parent)
+          ).as_posix()
+
+          if not rel_import.startswith("."):
+              rel_import = "./" + rel_import
+
+          import_line = 'import "' + rel_import + '";'
+
+          if import_line not in entry_text:
+              entry_file.write_text(
+                  entry_text.rstrip() + "\n\n" + import_line + "\n"
+              )
+
+          def make_icon(path):
+              im = Image.new("RGBA", (256, 256), (13, 10, 28, 255))
+              d = ImageDraw.Draw(im)
+
+              d.rounded_rectangle(
+                  (12, 12, 244, 244),
+                  radius=42,
+                  fill=(30, 18, 58, 255),
+                  outline=(159, 92, 255, 255),
+                  width=8
+              )
+
+              d.polygon(
+                  [(54, 118), (128, 58), (202, 118), (202, 198), (54, 198)],
+                  fill=(103, 57, 178, 255),
+                  outline=(220, 195, 255, 255)
+              )
+
+              d.rectangle((108, 142, 148, 198), fill=(35, 20, 60, 255))
+
+              d.polygon(
+                  [(43, 119), (128, 45), (213, 119), (198, 132),
+                   (128, 72), (58, 132)],
+                  fill=(194, 150, 255, 255)
+              )
+
+              d.ellipse((181, 38, 211, 68), fill=(255, 220, 120, 255))
+              im.save(path)
+
+          make_icon(hf_bp / "pack_icon.png")
+          make_icon(hf_rp / "pack_icon.png")
+
+          def pack(folder, output):
+              with zipfile.ZipFile(
+                  output, "w", zipfile.ZIP_DEFLATED, compresslevel=9
+              ) as z:
+                  for f in folder.rglob("*"):
+                      if f.is_file():
+                          z.write(f, f.relative_to(folder).as_posix())
+
+          pack(hf_bp, DIST / "HouseForge_BP.mcpack")
+          pack(hf_rp, DIST / "HouseForge_RP.mcpack")
+          pack(bm_bp, DIST / "Buildmatica_Plus_BP.mcpack")
+          pack(bm_rp, DIST / "Buildmatica_Plus_RP.mcpack")
+
+          addon = DIST / "HouseForge_Integrated_v0.4.0.mcaddon"
+
+          with zipfile.ZipFile(
+              addon, "w", zipfile.ZIP_DEFLATED, compresslevel=9
+          ) as z:
+              for name in (
+                  "HouseForge_BP.mcpack",
+                  "HouseForge_RP.mcpack",
+                  "Buildmatica_Plus_BP.mcpack",
+                  "Buildmatica_Plus_RP.mcpack"
+              ):
+                  z.write(DIST / name, name)
+
+          structures = sum(
+              1 for f in hf_bp.rglob("*.mcstructure") if f.is_file()
+          )
+
+          if structures < 80:
+              raise RuntimeError(
+                  f"Expected original structures; found {structures}."
+              )
+
+          if not launcher_path.is_file() or not entry_file.is_file():
+              raise RuntimeError("Launcher or original script entry missing.")
+
+          report = f"""# HouseForge Integrated v0.4.0
+
+          - House Builder BP/RP integrated into HouseForge.
+          - Original House Builder structures retained: {structures}.
+          - Original House Builder script entry retained: {entry}.
+          - Compass launcher added as a separate script module.
+          - Builder table IDs retained:
+            - ots_hotem:builder_table
+            - ots_hotem:plot_table
+          - Buildmatica Plus BP/RP included in the same .mcaddon.
+          - House Builder manifest UUIDs regenerated.
+          - Buildmatica Plus original content and UUIDs retained.
+
+          ## Testing notes
+
+          This is one .mcaddon import containing four packs. Bedrock may display
+          and activate those packs separately. Buildmatica Plus remains companion
+          packs rather than source-level merged scripts. Import and runtime
+          compatibility must be tested in a backup world.
+          """
+
+          (DIST / "houseforge-integration-report.md").write_text(report)
+          (SOURCE / "houseforge_launcher.js").write_text(launcher.strip() + "\n")
+          (SOURCE / "BUILD-NOTES.md").write_text(report)
+
+          print(report)
+          print("Built:", addon, "bytes:", addon.stat().st_size)
+          PY
+
+      - name: Commit reproducible source
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add houseforge/v0.4.0
+          if ! git diff --cached --quiet; then
+            git commit -m "Add HouseForge integrated v0.4.0 source"
+            git push origin HEAD:main
+          fi
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="houseforge-integrated-v0.4.0"
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              dist/HouseForge_Integrated_v0.4.0.mcaddon \
+              dist/houseforge-integration-report.md \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" \
+              dist/HouseForge_Integrated_v0.4.0.mcaddon \
+              dist/houseforge-integration-report.md \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "HouseForge Integrated v0.4.0" \
+              --prerelease \
+              --notes "House Builder BP/RP integrated into HouseForge, with Buildmatica Plus included as companion packs. Made by Shirou3078. Runtime testing required."
+          fi
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Integrated-v0.4.0
+          path: |
+            dist/HouseForge_Integrated_v0.4.0.mcaddon
+            dist/houseforge-integration-report.md
+          retention-days: 30
+          
