@@ -10,14 +10,17 @@ on:
         default: "V.1.0"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Download original add-ons
         env:
           GH_TOKEN: ${{ github.token }}
@@ -29,25 +32,33 @@ jobs:
             --dir incoming \
             --pattern "*.mcaddon"
 
-      - name: Extract and analyze packs
+          if ! find incoming -maxdepth 1 -name "*.mcaddon" | grep -q .; then
+            echo "No .mcaddon files found in release $TAG"
+            exit 1
+          fi
+
+      - name: Extract and analyze add-ons
         run: |
-          python3 - <<'PY'
+          python3 <<'PY'
           import pathlib
           import zipfile
           import json
           import hashlib
           import shutil
           import re
+          import stat
           from collections import Counter
 
-          incoming = pathlib.Path("incoming")
-          root = pathlib.Path("work/extracted")
-          report_dir = pathlib.Path("work/report")
-          root.mkdir(parents=True, exist_ok=True)
-          report_dir.mkdir(parents=True, exist_ok=True)
+          INCOMING = pathlib.Path("incoming")
+          ROOT = pathlib.Path("work/extracted")
+          REPORT = pathlib.Path("work/report")
+
+          ROOT.mkdir(parents=True, exist_ok=True)
+          REPORT.mkdir(parents=True, exist_ok=True)
 
           MAX_ENTRIES = 50000
           MAX_SIZE = 1024 * 1024 * 1024
+
           entry_count = 0
           total_size = 0
 
@@ -56,14 +67,30 @@ jobs:
 
               for info in archive.infolist():
                   entry_count += 1
+
                   if entry_count > MAX_ENTRIES:
                       raise ValueError("Archive entry limit exceeded")
 
-                  path = pathlib.PurePosixPath(info.filename)
+                  name = info.filename
+
+                  if "\\" in name:
+                      raise ValueError("Unsafe archive path")
+
+                  path = pathlib.PurePosixPath(name)
+
                   if path.is_absolute() or ".." in path.parts:
                       raise ValueError("Unsafe archive path")
 
+                  if path.parts and ":" in path.parts[0]:
+                      raise ValueError("Unsafe archive path")
+
+                  mode = info.external_attr >> 16
+
+                  if stat.S_ISLNK(mode):
+                      raise ValueError("Symbolic links are not allowed")
+
                   total_size += info.file_size
+
                   if total_size > MAX_SIZE:
                       raise ValueError("Uncompressed size limit exceeded")
 
@@ -73,28 +100,148 @@ jobs:
                       target.mkdir(parents=True, exist_ok=True)
                   else:
                       target.parent.mkdir(parents=True, exist_ok=True)
-                      with archive.open(info) as src, target.open("wb") as dst:
-                          shutil.copyfileobj(src, dst)
+
+                      with archive.open(info) as src:
+                          with target.open("wb") as dst:
+                              shutil.copyfileobj(src, dst)
 
           def extract_nested(folder):
-              for pack in list(folder.rglob("*.mcpack")):
-                  destination = pack.parent / (pack.stem + "_extracted")
-                  destination.mkdir(parents=True, exist_ok=True)
-                  with zipfile.ZipFile(pack) as archive:
-                      safe_extract(archive, destination)
+              processed = set()
+
+              while True:
+                  packs = [
+                      p for p in folder.rglob("*.mcpack")
+                      if p not in processed
+                  ]
+
+                  if not packs:
+                      break
+
+                  for pack in packs:
+                      processed.add(pack)
+
+                      destination = (
+                          pack.parent / (pack.stem + "_extracted")
+                      )
+
+                      destination.mkdir(parents=True, exist_ok=True)
+
+                      with zipfile.ZipFile(pack) as archive:
+                          safe_extract(archive, destination)
+
+          def get_manifest(path):
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+
+                  return {
+                      "path": str(path),
+                      "header": data.get("header", {}),
+                      "modules": data.get("modules", []),
+                      "dependencies": data.get("dependencies", [])
+                  }
+
+              except Exception as error:
+                  return {
+                      "path": str(path),
+                      "error": str(error)
+                  }
+
+          FEATURE_TERMS = [
+              "structure", "place", "build", "undo",
+              "autobuild", "camera", "menu", "job",
+              "area", "protect", "stand", "blueprint",
+              "village", "house", "preset", "geometry",
+              "block", "rotation", "dimension",
+              "inventory", "selection", "preview",
+              "animation", "sound", "permission"
+          ]
+
+          PRIORITY_TERMS = [
+              "main.js", "placer", "structure",
+              "menu", "build", "undo", "autobuild",
+              "config", "protect", "geometry",
+              "registry", "feature", "preset",
+              "camera", "placement", "stand"
+          ]
+
+          def analyze_script(script, pack_folder):
+              source = script.read_text(
+                  encoding="utf-8",
+                  errors="replace"
+              )
+
+              relative = str(script.relative_to(pack_folder))
+              lower = source.lower()
+
+              imports = sorted(set(re.findall(
+                  r"""(?:import\s+(?:.*?\s+from\s+)?|require\s*\()[
+                  '"]([^'"]+)['"]""",
+                  source,
+                  re.VERBOSE
+              )))
+
+              api_symbols = sorted(set(re.findall(
+                  r"\b(?:world|system|BlockPermutation|ItemStack|"
+                  r"EntityComponentTypes|BlockComponentTypes|"
+                  r"ActionFormData|ModalFormData|MessageFormData)\b",
+                  source
+              )))
+
+              events = sorted(set(re.findall(
+                  r"\b(?:beforeEvents|afterEvents)\."
+                  r"([A-Za-z_$][\w$]*)",
+                  source
+              )))
+
+              functions = sorted(set(re.findall(
+                  r"\bfunction\s+([A-Za-z_$][\w$]*)\s*\(",
+                  source
+              )))
+
+              classes = sorted(set(re.findall(
+                  r"\bclass\s+([A-Za-z_$][\w$]*)",
+                  source
+              )))
+
+              features = [
+                  term for term in FEATURE_TERMS
+                  if term in lower
+              ]
+
+              priority = sum(
+                  1 for term in PRIORITY_TERMS
+                  if term in relative.lower()
+              )
+
+              return {
+                  "path": relative,
+                  "lines": source.count("\n") + 1,
+                  "bytes": len(source.encode("utf-8")),
+                  "imports": imports,
+                  "api_symbols": api_symbols,
+                  "events": events,
+                  "functions": functions[:150],
+                  "classes": classes,
+                  "features": features,
+                  "priority_score": priority
+              }
 
           assets = []
 
-          for addon in sorted(incoming.glob("*.mcaddon")):
-              folder = root / addon.stem
+          for addon in sorted(INCOMING.glob("*.mcaddon")):
+              folder = ROOT / addon.stem
               folder.mkdir(parents=True, exist_ok=True)
 
               item = {
                   "name": addon.name,
-                  "sha256": hashlib.sha256(addon.read_bytes()).hexdigest(),
+                  "sha256": hashlib.sha256(
+                      addon.read_bytes()
+                  ).hexdigest(),
                   "status": "failed",
                   "manifests": [],
-                  "scripts": []
+                  "scripts": [],
+                  "file_types": {},
+                  "structures": []
               }
 
               try:
@@ -103,90 +250,45 @@ jobs:
 
                   extract_nested(folder)
 
+                  files = [
+                      p for p in folder.rglob("*")
+                      if p.is_file()
+                  ]
+
+                  item["file_types"] = dict(
+                      Counter(p.suffix.lower() or "[no extension]"
+                              for p in files)
+                  )
+
+                  item["structures"] = [
+                      str(p.relative_to(folder))
+                      for p in files
+                      if p.suffix.lower() == ".mcstructure"
+                  ]
+
                   for manifest in folder.rglob("manifest.json"):
-                      try:
-                          data = json.loads(
-                              manifest.read_text(encoding="utf-8")
-                          )
-                          item["manifests"].append({
-                              "path": str(manifest.relative_to(folder)),
-                              "header": data.get("header", {}),
-                              "modules": data.get("modules", []),
-                              "dependencies": data.get("dependencies", [])
-                          })
-                      except Exception as error:
-                          item["manifests"].append({
-                              "path": str(manifest.relative_to(folder)),
-                              "error": str(error)
-                          })
+                      item["manifests"].append(
+                          get_manifest(manifest)
+                      )
 
                   for script in folder.rglob("*.js"):
                       try:
-                          source = script.read_text(
-                              encoding="utf-8", errors="replace"
+                          item["scripts"].append(
+                              analyze_script(script, folder)
                           )
-                      except Exception:
-                          continue
+                      except Exception as error:
+                          item["scripts"].append({
+                              "path": str(script.relative_to(folder)),
+                              "error": str(error)
+                          })
 
-                      relative = str(script.relative_to(folder))
+                  item["scripts"].sort(
+                      key=lambda x: (
+                          -x.get("priority_score", 0),
+                          x["path"]
+                      )
+                  )
 
-                      imports = sorted(set(re.findall(
-                          r"""(?:import\s+(?:.*?\s+from\s+)?|require\s*\()[
-                          '"]([^'"]+)['"]""",
-                          source,
-                          re.VERBOSE
-                      )))
-
-                      api_symbols = sorted(set(re.findall(
-                          r"\b(?:world|system|BlockPermutation|ItemStack|"
-                          r"EntityComponentTypes|BlockComponentTypes|"
-                          r"ActionFormData|ModalFormData|MessageFormData)\b",
-                          source
-                      )))
-
-                      event_names = sorted(set(re.findall(
-                          r"\b(?:beforeEvents|afterEvents)\."
-                          r"([A-Za-z_$][\w$]*)",
-                          source
-                      )))
-
-                      function_names = sorted(set(re.findall(
-                          r"\bfunction\s+([A-Za-z_$][\w$]*)\s*\(",
-                          source
-                      )))
-
-                      class_names = sorted(set(re.findall(
-                          r"\bclass\s+([A-Za-z_$][\w$]*)",
-                          source
-                      )))
-
-                      feature_terms = [
-                          "structure", "place", "build", "undo",
-                          "autobuild", "camera", "menu", "job",
-                          "area", "protect", "stand", "blueprint",
-                          "village", "house", "preset", "geometry",
-                          "block", "rotation", "dimension"
-                      ]
-
-                      lower = source.lower()
-                      features = [
-                          term for term in feature_terms
-                          if term in lower
-                      ]
-
-                      item["scripts"].append({
-                          "path": relative,
-                          "lines": source.count("\n") + 1,
-                          "bytes": len(source.encode("utf-8")),
-                          "imports": imports,
-                          "api_symbols": api_symbols,
-                          "events": event_names,
-                          "functions": function_names[:150],
-                          "classes": class_names,
-                          "feature_keywords": features
-                      })
-
-                  item["scripts"].sort(key=lambda x: x["path"])
                   item["status"] = "analyzed"
 
               except Exception as error:
@@ -194,51 +296,76 @@ jobs:
 
               assets.append(item)
 
-          # Build a technical report without including original source.
-          lines = [
+          # JSON: full metadata inventory, without original source code.
+          (REPORT / "technical-analysis.json").write_text(
+              json.dumps(assets, indent=2, ensure_ascii=False),
+              encoding="utf-8"
+          )
+
+          # Overview report.
+          overview = [
               "# CART3R HOUSEFORGE — Technical Inspection",
               "",
-              "This report contains extracted metadata and code-analysis "
-              "summaries only. Original JavaScript source is not uploaded.",
+              "Automated inspection of the original Minecraft Bedrock add-ons.",
+              "This report contains metadata and code-analysis summaries,",
+              "not copied original JavaScript source.",
               "",
-              "## Overview",
+              "## Global limits",
+              "",
+              f"- Archive entries processed: {entry_count}",
+              f"- Uncompressed bytes processed: {total_size}",
+              "",
+              "## Add-on overview",
               ""
           ]
 
           for asset in assets:
-              scripts = asset.get("scripts", [])
-              all_imports = sorted({
-                  value for script in scripts
-                  for value in script["imports"]
-              })
-              all_events = sorted({
-                  value for script in scripts
-                  for value in script["events"]
-              })
-              all_apis = sorted({
-                  value for script in scripts
-                  for value in script["api_symbols"]
+              scripts = asset["scripts"]
+
+              imports = sorted({
+                  value
+                  for script in scripts
+                  for value in script.get("imports", [])
               })
 
-              lines += [
+              events = sorted({
+                  value
+                  for script in scripts
+                  for value in script.get("events", [])
+              })
+
+              apis = sorted({
+                  value
+                  for script in scripts
+                  for value in script.get("api_symbols", [])
+              })
+
+              overview += [
                   "### " + asset["name"],
                   "",
                   "- Status: " + asset["status"],
                   "- SHA-256: `" + asset["sha256"] + "`",
-                  "- JavaScript files analyzed: " + str(len(scripts)),
-                  "- Total JavaScript lines: " + str(sum(
-                      script["lines"] for script in scripts
+                  "- Script files: " + str(len(scripts)),
+                  "- Total script lines: " + str(sum(
+                      s.get("lines", 0) for s in scripts
                   )),
+                  "- Structure files: " + str(
+                      len(asset["structures"])
+                  ),
+                  "- File types: `" + json.dumps(
+                      asset["file_types"],
+                      ensure_ascii=False
+                  ) + "`",
                   "- Imports: " + (
-                      ", ".join("`" + x + "`" for x in all_imports)
+                      ", ".join("`" + x + "`" for x in imports)
                       or "None detected"
                   ),
                   "- Minecraft API symbols: " + (
-                      ", ".join("`" + x + "`" for x in all_apis)
+                      ", ".join("`" + x + "`" for x in apis)
                       or "None detected"
                   ),
                   "- Event subscriptions: " + (
-                      ", ".join("`" + x + "`" for x in all_events)
+                      ", ".join("`" + x + "`" for x in events)
                       or "None detected"
                   ),
                   "",
@@ -246,11 +373,11 @@ jobs:
                   ""
               ]
 
-              for manifest in asset.get("manifests", []):
-                  lines += [
-                      "- Path: `" + manifest["path"] + "`",
+              for manifest in asset["manifests"]:
+                  overview += [
+                      "- **" + manifest["path"] + "**",
                       "- Header: `" + json.dumps(
-                          manifest.get("header", {}),
+                          manifest.get("header", manifest.get("error")),
                           ensure_ascii=False
                       ) + "`",
                       "- Modules: `" + json.dumps(
@@ -264,59 +391,121 @@ jobs:
                       ""
                   ]
 
-              lines += ["#### Script inventory", ""]
+              overview += [
+                  "#### Structure inventory",
+                  ""
+              ]
 
-              for script in scripts:
+              overview.extend(
+                  "- `" + path + "`"
+                  for path in asset["structures"]
+              )
+
+              overview.append("")
+
+          (REPORT / "technical-analysis.md").write_text(
+              "\n".join(overview),
+              encoding="utf-8"
+          )
+
+          # One detailed script inventory per add-on.
+          for asset in assets:
+              safe_name = re.sub(
+                  r"[^A-Za-z0-9_-]+",
+                  "_",
+                  pathlib.Path(asset["name"]).stem
+              )
+
+              lines = [
+                  "# Script Inventory — " + asset["name"],
+                  "",
+                  "Scripts are sorted by likely architectural importance.",
+                  "Priority is based on filename keywords, not a judgment",
+                  "that the code is correct or safe.",
+                  ""
+              ]
+
+              for script in asset["scripts"]:
                   lines += [
-                      "**" + script["path"] + "**",
-                      "- Lines: " + str(script["lines"]),
+                      "## `" + script["path"] + "`",
+                      "",
+                      "- Lines: " + str(script.get("lines", 0)),
+                      "- Bytes: " + str(script.get("bytes", 0)),
+                      "- Priority score: " + str(
+                          script.get("priority_score", 0)
+                      ),
                       "- Imports: " + (
-                          ", ".join("`" + x + "`"
-                                    for x in script["imports"])
-                          or "None detected"
+                          ", ".join(
+                              "`" + x + "`"
+                              for x in script.get("imports", [])
+                          ) or "None detected"
                       ),
                       "- Events: " + (
-                          ", ".join("`" + x + "`"
-                                    for x in script["events"])
-                          or "None detected"
+                          ", ".join(
+                              "`" + x + "`"
+                              for x in script.get("events", [])
+                          ) or "None detected"
                       ),
                       "- API symbols: " + (
-                          ", ".join("`" + x + "`"
-                                    for x in script["api_symbols"])
-                          or "None detected"
+                          ", ".join(
+                              "`" + x + "`"
+                              for x in script.get("api_symbols", [])
+                          ) or "None detected"
                       ),
                       "- Classes: " + (
-                          ", ".join("`" + x + "`"
-                                    for x in script["classes"])
-                          or "None detected"
+                          ", ".join(
+                              "`" + x + "`"
+                              for x in script.get("classes", [])
+                          ) or "None detected"
                       ),
                       "- Functions: " + (
-                          ", ".join("`" + x + "`"
-                                    for x in script["functions"])
-                          or "None detected"
+                          ", ".join(
+                              "`" + x + "`"
+                              for x in script.get("functions", [])
+                          ) or "None detected"
                       ),
-                      "- Feature keywords: " + ", ".join(
-                          script["feature_keywords"]
+                      "- Feature keywords: " + (
+                          ", ".join(script.get("features", []))
+                          or "None detected"
                       ),
                       ""
                   ]
 
-          (report_dir / "technical-analysis.md").write_text(
-              "\n".join(lines), encoding="utf-8"
-          )
+                  if script.get("error"):
+                      lines.append("- Analysis error: " + script["error"])
+                      lines.append("")
 
-          (report_dir / "technical-analysis.json").write_text(
-              json.dumps(assets, indent=2, ensure_ascii=False),
-              encoding="utf-8"
-          )
+              (REPORT / (safe_name + "-scripts.md")).write_text(
+                  "\n".join(lines),
+                  encoding="utf-8"
+              )
 
-          print("\n".join(lines))
+          print("Inspection completed.")
+          print("Reports generated:", len(list(REPORT.iterdir())))
           PY
 
-      - name: Upload technical report
+      - name: Publish reports to repository
+        run: |
+          mkdir -p reports
+          cp work/report/*.md reports/
+          cp work/report/technical-analysis.json reports/
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add reports/
+
+          if git diff --cached --quiet; then
+            echo "No report changes to publish."
+          else
+            git commit -m "Publish HouseForge technical inspection"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
+
+      - name: Upload report artifact
         uses: actions/upload-artifact@v4
         with:
           name: houseforge-technical-analysis
           path: work/report/
-          retention-days: 3
+          retention-days: 7
           
