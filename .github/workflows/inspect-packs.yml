@@ -1,0 +1,178 @@
+
+name: Inspect HouseForge Add-ons
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag containing the original add-ons"
+        required: true
+        default: "V.1.0"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Download original add-ons
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          mkdir -p incoming
+          gh release download "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --dir incoming \
+            --pattern "*.mcaddon"
+
+      - name: Extract and inspect safely
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile, json, hashlib, shutil
+          from collections import Counter
+
+          source = pathlib.Path("incoming")
+          output = pathlib.Path("work/extracted")
+          reports = pathlib.Path("work/report")
+          output.mkdir(parents=True, exist_ok=True)
+          reports.mkdir(parents=True, exist_ok=True)
+
+          MAX_ENTRIES = 50000
+          MAX_SIZE = 1024 * 1024 * 1024
+          entries = 0
+          total_size = 0
+          results = []
+
+          def extract_safe(zf, destination):
+              global entries, total_size
+              entries += len(zf.infolist())
+              if entries > MAX_ENTRIES:
+                  raise ValueError("Too many archive entries")
+
+              for info in zf.infolist():
+                  p = pathlib.PurePosixPath(info.filename)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise ValueError("Unsafe archive path")
+                  total_size += info.file_size
+                  if total_size > MAX_SIZE:
+                      raise ValueError("Archive size limit exceeded")
+
+                  target = destination.joinpath(*p.parts)
+                  if info.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with zf.open(info) as src, target.open("wb") as dst:
+                          shutil.copyfileobj(src, dst)
+
+          for addon in sorted(source.glob("*.mcaddon")):
+              folder = output / addon.stem
+              folder.mkdir(parents=True, exist_ok=True)
+
+              item = {
+                  "filename": addon.name,
+                  "sha256": hashlib.sha256(addon.read_bytes()).hexdigest(),
+                  "status": "pending",
+                  "manifests": []
+              }
+
+              try:
+                  with zipfile.ZipFile(addon) as archive:
+                      extract_safe(archive, folder)
+
+                  for pack in list(folder.rglob("*.mcpack")):
+                      dest = pack.parent / (pack.stem + "_extracted")
+                      dest.mkdir(parents=True, exist_ok=True)
+                      with zipfile.ZipFile(pack) as archive:
+                          extract_safe(archive, dest)
+
+                  for manifest in folder.rglob("manifest.json"):
+                      try:
+                          data = json.loads(
+                              manifest.read_text(encoding="utf-8")
+                          )
+                          header = data.get("header", {})
+                          item["manifests"].append({
+                              "path": str(manifest.relative_to(folder)),
+                              "name": header.get("name"),
+                              "uuid": header.get("uuid"),
+                              "version": header.get("version"),
+                              "min_engine_version": header.get("min_engine_version"),
+                              "modules": data.get("modules", []),
+                              "dependencies": data.get("dependencies", [])
+                          })
+                      except Exception as error:
+                          item["manifests"].append({
+                              "path": str(manifest.relative_to(folder)),
+                              "error": str(error)
+                          })
+
+                  files = [p for p in folder.rglob("*") if p.is_file()]
+                  item["file_count"] = len(files)
+                  item["file_types"] = dict(Counter(
+                      p.suffix.lower() or "[no extension]" for p in files
+                  ))
+                  item["key_paths"] = [
+                      str(p.relative_to(folder)) for p in files
+                      if p.name.lower() == "manifest.json"
+                      or p.suffix.lower() in {".js", ".ts", ".mcstructure"}
+                  ][:1000]
+                  item["status"] = "extracted"
+
+              except Exception as error:
+                  item["status"] = "failed"
+                  item["error"] = str(error)
+
+              results.append(item)
+
+          report = {
+              "note": "Only metadata and file paths are retained. Original pack contents stay in temporary runner storage.",
+              "assets": results
+          }
+
+          (reports / "pack-inventory.json").write_text(
+              json.dumps(report, indent=2), encoding="utf-8"
+          )
+
+          lines = ["# HouseForge Pack Inventory", ""]
+          for item in results:
+              lines += [
+                  "## " + item["filename"],
+                  "",
+                  "- Status: " + item["status"],
+                  "- SHA-256: " + item["sha256"],
+                  "- File count: " + str(item.get("file_count", 0)),
+                  "- File types: " + json.dumps(item.get("file_types", {})),
+                  ""
+              ]
+              for manifest in item["manifests"]:
+                  lines += [
+                      "### Manifest: " + manifest["path"],
+                      "- Name: " + str(manifest.get("name")),
+                      "- UUID: " + str(manifest.get("uuid")),
+                      "- Version: " + str(manifest.get("version")),
+                      "- Minimum engine: " + str(manifest.get("min_engine_version")),
+                      "- Modules: " + json.dumps(manifest.get("modules", [])),
+                      "- Dependencies: " + json.dumps(manifest.get("dependencies", [])),
+                      ""
+                  ]
+              lines += ["### Key paths"]
+              lines += ["- `" + p + "`" for p in item.get("key_paths", [])]
+              lines += [""]
+
+          (reports / "pack-inventory.md").write_text(
+              "\n".join(lines), encoding="utf-8"
+          )
+          print("\n".join(lines))
+          PY
+
+      - name: Upload inventory report
+        uses: actions/upload-artifact@v4
+        with:
+          name: houseforge-pack-inventory
+          path: work/report/
+          retention-days: 3
