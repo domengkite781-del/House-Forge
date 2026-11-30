@@ -1,3 +1,4 @@
+
 name: Fix HouseForge Integrated v0.4.1
 
 on:
@@ -20,18 +21,23 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p incoming dist
+
           gh release download houseforge-integrated-v0.4.0 \
             --repo "$GITHUB_REPOSITORY" \
             --pattern "HouseForge_Integrated_v0.4.0.mcaddon" \
             --dir incoming
+
           test -s incoming/HouseForge_Integrated_v0.4.0.mcaddon
 
       - name: Repair and validate manifests
         run: |
           set -euo pipefail
+
           python - <<'PY'
           from pathlib import Path
-          import io, json, zipfile
+          import io
+          import json
+          import zipfile
 
           source = Path("incoming/HouseForge_Integrated_v0.4.0.mcaddon")
           output = Path("dist/HouseForge_Integrated_v0.4.1.mcaddon")
@@ -41,81 +47,180 @@ jobs:
           HF_BP = "b8c9d210-1f31-4d66-9b42-3b9a0a120005"
           HF_RP = "b8c9d210-1f31-4d66-9b42-3b9a0a120006"
 
+          # Known original pack UUIDs and their original creators.
+          CREATOR_BY_UUID = {
+              HF_BP: ["Shirou3078"],
+              HF_RP: ["Shirou3078"],
+              "c4155428-5127-4889-8dc9-5a176d48212a": [
+                  "Overtales Studio"
+              ],
+              "a3fb18b9-66ff-45ea-96e6-c0a620f12da7": [
+                  "Overtales Studio"
+              ],
+              "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9": [
+                  "VoxenMC2"
+              ],
+              "21fc82eb-aa77-4ab8-984e-8fc20148583d": [
+                  "VoxenMC2"
+              ],
+          }
+
           def semver(value):
               if isinstance(value, (list, tuple)):
                   return ".".join(str(int(x)) for x in value)
+
               if isinstance(value, str):
                   return value
+
               raise ValueError(f"Invalid version: {value!r}")
+
+          def safe_extract(archive, destination):
+              root = destination.resolve()
+
+              for info in archive.infolist():
+                  target = (destination / info.filename).resolve()
+
+                  if not target.is_relative_to(root):
+                      raise RuntimeError(
+                          f"Unsafe ZIP path rejected: {info.filename}"
+                      )
+
+                  if info.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                      continue
+
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(archive.read(info))
 
           def repair_manifest(folder):
               path = folder / "manifest.json"
+
               if not path.is_file():
                   raise RuntimeError(f"Missing manifest: {folder}")
 
-              data = json.loads(path.read_text(encoding="utf-8-sig"))
+              data = json.loads(
+                  path.read_text(encoding="utf-8-sig")
+              )
+
+              fmt = data.get("format_version")
               header = data.get("header", {})
               pack_uuid = header.get("uuid", "").lower()
 
-              if pack_uuid not in (HF_BP, HF_RP):
+              if fmt not in (2, 3):
+                  raise RuntimeError(
+                      f"Unsupported manifest format {fmt}: {path}"
+                  )
+
+              # Format 2 manifests are retained unchanged.
+              if fmt == 2:
                   return data
 
-              if data.get("format_version") != 3:
-                  raise RuntimeError("Unexpected HouseForge manifest format")
-
-              # Format 3 requires SemVer strings.
-              for key in ("version", "min_engine_version",
-                          "base_game_version"):
+              # Normalize every Format 3 manifest, not only HouseForge.
+              for key in (
+                  "version",
+                  "min_engine_version",
+                  "base_game_version",
+              ):
                   if key in header:
                       header[key] = semver(header[key])
 
-              # Bump the pack version.
-              header["version"] = "0.4.1"
-
               for module in data.get("modules", []):
-                  module["version"] = "0.4.1"
+                  if "version" in module:
+                      module["version"] = semver(
+                          module["version"]
+                      )
 
-              for dep in data.get("dependencies", []):
-                  if "uuid" in dep:
-                      dep["version"] = semver(dep["version"])
-                      if dep["uuid"].lower() in (HF_BP, HF_RP):
-                          dep["version"] = "0.4.1"
+              for dependency in data.get("dependencies", []):
+                  if "uuid" in dependency:
+                      dependency["version"] = semver(
+                          dependency["version"]
+                      )
 
+                      dependency_uuid = dependency["uuid"].lower()
+
+                      if dependency_uuid in (HF_BP, HF_RP):
+                          dependency["version"] = "0.4.1"
+
+              # Update HouseForge's own version.
+              if pack_uuid in (HF_BP, HF_RP):
+                  header["version"] = "0.4.1"
+
+                  for module in data.get("modules", []):
+                      module["version"] = "0.4.1"
+
+              # Preserve existing creator credits.
               metadata = data.setdefault("metadata", {})
-              if not metadata.get("authors"):
-                  metadata["authors"] = ["Shirou3078"]
+              authors = metadata.get("authors")
 
-              path.write_text(json.dumps(data, indent=2) + "\n")
+              if not authors:
+                  authors = CREATOR_BY_UUID.get(
+                      pack_uuid,
+                      ["HouseForge Integration"]
+                  )
+                  metadata["authors"] = authors
+
+              path.write_text(
+                  json.dumps(data, indent=2) + "\n",
+                  encoding="utf-8"
+              )
+
               return data
 
           def validate(folder):
               path = folder / "manifest.json"
-              data = json.loads(path.read_text(encoding="utf-8"))
+
+              data = json.loads(
+                  path.read_text(encoding="utf-8")
+              )
+
               fmt = data.get("format_version")
               header = data.get("header", {})
 
               if fmt not in (2, 3):
-                  raise RuntimeError(f"Unsupported manifest format: {fmt}")
+                  raise RuntimeError(
+                      f"Unsupported manifest format: {fmt}"
+                  )
 
               for key in ("name", "uuid", "version"):
                   if not header.get(key):
-                      raise RuntimeError(f"Missing header.{key}")
+                      raise RuntimeError(
+                          f"Missing header.{key} in {path}"
+                      )
 
               if fmt == 3:
                   if not isinstance(header.get("version"), str):
-                      raise RuntimeError("Format 3 header version is not a string")
-                  if not isinstance(header.get("min_engine_version"), str):
-                      raise RuntimeError("Format 3 minimum engine version is not a string")
-                  if not data.get("metadata", {}).get("authors"):
-                      raise RuntimeError("Format 3 metadata authors missing")
+                      raise RuntimeError(
+                          f"Format 3 header version is not a string: {path}"
+                      )
+
+                  if not isinstance(
+                      header.get("min_engine_version"), str
+                  ):
+                      raise RuntimeError(
+                          f"Format 3 minimum engine version is not a string: {path}"
+                      )
+
+                  authors = data.get("metadata", {}).get("authors")
+
+                  if not isinstance(authors, list) or not authors:
+                      raise RuntimeError(
+                          f"Format 3 metadata authors missing: {path}"
+                      )
 
                   for module in data.get("modules", []):
                       if not isinstance(module.get("version"), str):
-                          raise RuntimeError("Format 3 module version is not a string")
+                          raise RuntimeError(
+                              f"Format 3 module version is invalid: {path}"
+                          )
 
-                  for dep in data.get("dependencies", []):
-                      if "uuid" in dep and not isinstance(dep.get("version"), str):
-                          raise RuntimeError("Format 3 pack dependency version is not a string")
+                  for dependency in data.get("dependencies", []):
+                      if "uuid" in dependency:
+                          if not isinstance(
+                              dependency.get("version"), str
+                          ):
+                              raise RuntimeError(
+                                  f"Format 3 dependency version is invalid: {path}"
+                              )
 
               return data
 
@@ -140,30 +245,45 @@ jobs:
           found_bp = False
           found_rp = False
           structure_count = 0
+          validated_count = 0
 
           for index, name in enumerate(mcpack_names):
               folder = temp / f"pack_{index}"
+
+              if folder.exists():
+                  import shutil
+                  shutil.rmtree(folder)
+
               folder.mkdir(parents=True, exist_ok=True)
 
               with zipfile.ZipFile(io.BytesIO(entries[name])) as pack:
-                  pack.extractall(folder)
+                  safe_extract(pack, folder)
 
-              manifest = repair_manifest(folder)
+              repair_manifest(folder)
               checked = validate(folder)
+              validated_count += 1
+
               pack_uuid = checked["header"]["uuid"].lower()
+              pack_name = checked["header"].get("name", name)
+
+              print(f"Validated: {pack_name} ({pack_uuid})")
 
               if pack_uuid == HF_BP:
                   found_bp = True
                   structure_count = sum(
-                      1 for f in folder.rglob("*.mcstructure")
+                      1 for file in folder.rglob("*.mcstructure")
                   )
 
               if pack_uuid == HF_RP:
                   found_rp = True
 
               buffer = io.BytesIO()
+
               with zipfile.ZipFile(
-                  buffer, "w", zipfile.ZIP_DEFLATED, compresslevel=9
+                  buffer,
+                  "w",
+                  zipfile.ZIP_DEFLATED,
+                  compresslevel=9
               ) as pack:
                   for file in folder.rglob("*"):
                       if file.is_file():
@@ -175,7 +295,9 @@ jobs:
               repaired[name] = buffer.getvalue()
 
           if not found_bp or not found_rp:
-              raise RuntimeError("HouseForge BP or RP was not found")
+              raise RuntimeError(
+                  "HouseForge BP or RP was not found"
+              )
 
           if structure_count < 80:
               raise RuntimeError(
@@ -183,24 +305,33 @@ jobs:
               )
 
           with zipfile.ZipFile(
-              output, "w", zipfile.ZIP_DEFLATED, compresslevel=9
+              output,
+              "w",
+              zipfile.ZIP_DEFLATED,
+              compresslevel=9
           ) as addon:
               for name, data in entries.items():
                   addon.writestr(name, repaired.get(name, data))
 
           report = Path("dist/houseforge-v0.4.1-report.md")
+
           report.write_text(
               "# HouseForge Integrated v0.4.1\n\n"
-              "- Corrected HouseForge format 3 manifest versions.\n"
-              "- Updated HouseForge pack and module versions to 0.4.1.\n"
-              "- Validated all four pack manifests.\n"
-              f"- Preserved House Builder structures: {structure_count}.\n"
-              "- Preserved original pack assets and scripts.\n"
+              f"- Validated pack manifests: {validated_count}/4.\n"
+              "- Normalized Format 3 manifest version fields.\n"
+              "- Added missing Format 3 author metadata.\n"
+              "- Preserved existing creator credits where present.\n"
+              "- Updated HouseForge BP/RP versions to 0.4.1.\n"
+              f"- House Builder structures found: {structure_count}.\n"
+              "- Original pack assets and scripts preserved in the package.\n"
               "- Buildmatica Plus remains included as companion packs.\n"
-              "- Runtime testing in Minecraft is still required.\n"
+              "- Runtime testing in Minecraft is still required.\n",
+              encoding="utf-8"
           )
 
-          print("Manifest validation passed.")
+          print("")
+          print("ALL MANIFEST VALIDATION PASSED")
+          print("Validated packs:", validated_count)
           print("House Builder structures:", structure_count)
           print("Created:", output)
           PY
@@ -210,13 +341,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+
           gh release create houseforge-integrated-v0.4.1 \
             dist/HouseForge_Integrated_v0.4.1.mcaddon \
             dist/houseforge-v0.4.1-report.md \
             --repo "$GITHUB_REPOSITORY" \
             --title "HouseForge Integrated v0.4.1" \
             --prerelease \
-            --notes "Manifest repair release. Original House Builder content and Buildmatica Plus companion packs preserved. Runtime testing required."
+            --notes "Manifest repair release. Original pack contents and companion packs preserved. Runtime testing required."
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
