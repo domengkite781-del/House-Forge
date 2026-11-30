@@ -1,0 +1,369 @@
+name: HouseForge Ultimate - Source Audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download original authorized packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+
+          gh release download V.1.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "House.Builder.Add-On.addon.mcaddon" \
+            --dir incoming
+
+          gh release download V.1.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "Buildmatica_Plus.mcaddon" \
+            --dir incoming
+
+          test -s incoming/House.Builder.Add-On.addon.mcaddon
+          test -s incoming/Buildmatica_Plus.mcaddon
+
+      - name: Extract and audit source packs
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+          import io
+          import json
+          import re
+          import zipfile
+          import hashlib
+          import collections
+
+          root = Path.cwd()
+          work = root / "audit-work"
+          work.mkdir(exist_ok=True)
+
+          def safe_extract(zf, dest):
+              base = dest.resolve()
+              for info in zf.infolist():
+                  target = (dest / info.filename).resolve()
+                  if target != base and base not in target.parents:
+                      raise RuntimeError(
+                          "Unsafe archive path: " + info.filename
+                      )
+              zf.extractall(dest)
+
+          def unpack(path, dest):
+              dest.mkdir(parents=True, exist_ok=True)
+              roots = []
+
+              with zipfile.ZipFile(path) as outer:
+                  for info in outer.infolist():
+                      if info.is_dir():
+                          continue
+
+                      if info.filename.lower().endswith(
+                          (".mcpack", ".zip")
+                      ):
+                          try:
+                              nested = zipfile.ZipFile(
+                                  io.BytesIO(outer.read(info.filename))
+                              )
+                              target = dest / Path(info.filename).stem
+                              safe_extract(nested, target)
+                              roots.append(target)
+                          except zipfile.BadZipFile:
+                              pass
+
+                  if not roots and any(
+                      x.filename.endswith("manifest.json")
+                      for x in outer.infolist()
+                  ):
+                      target = dest / "direct"
+                      safe_extract(outer, target)
+                      roots.append(target)
+
+              return roots
+
+          hb_roots = unpack(
+              root / "incoming/House.Builder.Add-On.addon.mcaddon",
+              work / "house-builder"
+          )
+
+          bm_roots = unpack(
+              root / "incoming/Buildmatica_Plus.mcaddon",
+              work / "buildmatica"
+          )
+
+          def manifests(roots):
+              found = []
+              for base in roots:
+                  for file in base.rglob("manifest.json"):
+                      try:
+                          obj = json.loads(
+                              file.read_text(encoding="utf-8-sig")
+                          )
+                          found.append((file.parent, obj))
+                      except Exception:
+                          pass
+              return found
+
+          hb_manifests = manifests(hb_roots)
+          bm_manifests = manifests(bm_roots)
+
+          def identify(items, wanted):
+              for folder, manifest in items:
+                  if manifest.get("header", {}).get(
+                      "uuid", ""
+                  ).lower() == wanted.lower():
+                      return folder, manifest
+
+              raise RuntimeError(
+                  "Missing required pack UUID: " + wanted
+              )
+
+          hb_bp, hb_bp_m = identify(
+              hb_manifests,
+              "c4155428-5127-4889-8dc9-5a176d48212a"
+          )
+          hb_rp, hb_rp_m = identify(
+              hb_manifests,
+              "a3fb18b9-66ff-45ea-96e6-c0a620f12da7"
+          )
+          bm_bp, bm_bp_m = identify(
+              bm_manifests,
+              "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9"
+          )
+          bm_rp, bm_rp_m = identify(
+              bm_manifests,
+              "21fc82eb-aa77-4ab8-984e-8fc20148583d"
+          )
+
+          def inventory(folder):
+              files = [
+                  p for p in folder.rglob("*")
+                  if p.is_file()
+              ]
+
+              types = collections.Counter(
+                  p.suffix.lower() for p in files
+              )
+
+              scripts = []
+              for file in files:
+                  if file.suffix.lower() == ".js":
+                      try:
+                          scripts.append((
+                              file,
+                              file.read_text(encoding="utf-8-sig")
+                          ))
+                      except UnicodeDecodeError:
+                          pass
+
+              structures = [
+                  p for p in files
+                  if p.suffix.lower() == ".mcstructure"
+              ]
+
+              json_files = [
+                  p for p in files
+                  if p.suffix.lower() == ".json"
+              ]
+
+              return files, types, scripts, structures, json_files
+
+          hb = inventory(hb_bp)
+          bm = inventory(bm_bp)
+
+          def script_lines(scripts):
+              return sum(
+                  len(source.splitlines())
+                  for _, source in scripts
+              )
+
+          # Identify actual House Builder registry source files.
+          registry_sources = []
+          registry_candidates = set()
+
+          for file, source in hb[2]:
+              if any(key in source for key in (
+                  "STRUCT_META",
+                  "STRUCT_SLOTS",
+                  "getStructureFromSlot"
+              )):
+                  registry_sources.append(
+                      str(file.relative_to(hb_bp))
+                  )
+
+                  for match in re.finditer(
+                      r"""['"]([a-zA-Z0-9_]+)['"]\s*:""",
+                      source
+                  ):
+                      registry_candidates.add(match.group(1))
+
+          # Locate Buildmatica catalog and preset metadata.
+          bm_catalog_files = []
+          bm_named_entries = set()
+
+          for file in bm[4]:
+              try:
+                  obj = json.loads(
+                      file.read_text(encoding="utf-8-sig")
+                  )
+              except Exception:
+                  continue
+
+              rel = str(file.relative_to(bm_bp)).lower()
+
+              if any(word in rel for word in (
+                  "build", "pack", "structure",
+                  "preset", "catalog", "list"
+              )):
+                  bm_catalog_files.append(
+                      str(file.relative_to(bm_bp))
+                  )
+
+              if isinstance(obj, dict):
+                  for key in (
+                      "name", "title", "id",
+                      "structure", "structures",
+                      "builds", "presets"
+                  ):
+                      value = obj.get(key)
+
+                      if isinstance(value, str):
+                          bm_named_entries.add(value)
+
+                      elif isinstance(value, list):
+                          bm_named_entries.update(
+                              str(x) for x in value
+                              if isinstance(x, (str, int))
+                          )
+
+          def manifest_summary(manifest):
+              return {
+                  "name": manifest.get("header", {}).get("name"),
+                  "uuid": manifest.get("header", {}).get("uuid"),
+                  "version": manifest.get("header", {}).get("version"),
+                  "min_engine_version":
+                      manifest.get("header", {}).get(
+                          "min_engine_version"
+                      ),
+                  "modules": manifest.get("modules", []),
+                  "dependencies":
+                      manifest.get("dependencies", [])
+              }
+
+          summary = {
+              "house_builder": {
+                  "files": len(hb[0]),
+                  "javascript_files": len(hb[2]),
+                  "javascript_lines": script_lines(hb[2]),
+                  "mcstructure_files": len(hb[3]),
+                  "file_types": dict(hb[1]),
+                  "registry_sources": sorted(set(registry_sources)),
+                  "registry_candidate_keys":
+                      sorted(registry_candidates),
+                  "binary_structure_names":
+                      sorted(p.stem for p in hb[3])
+              },
+
+              "buildmatica_plus": {
+                  "files": len(bm[0]),
+                  "javascript_files": len(bm[2]),
+                  "javascript_lines": script_lines(bm[2]),
+                  "mcstructure_files": len(bm[3]),
+                  "file_types": dict(bm[1]),
+                  "catalog_metadata_files":
+                      sorted(set(bm_catalog_files)),
+                  "named_metadata_entries":
+                      sorted(bm_named_entries)
+              },
+
+              "manifests": {
+                  "house_builder_bp": manifest_summary(hb_bp_m),
+                  "house_builder_rp": manifest_summary(hb_rp_m),
+                  "buildmatica_bp": manifest_summary(bm_bp_m),
+                  "buildmatica_rp": manifest_summary(bm_rp_m)
+              },
+
+              "source_sha256": {
+                  "house_builder": hashlib.sha256(
+                      (root / "incoming/House.Builder.Add-On.addon.mcaddon")
+                      .read_bytes()
+                  ).hexdigest(),
+
+                  "buildmatica_plus": hashlib.sha256(
+                      (root / "incoming/Buildmatica_Plus.mcaddon")
+                      .read_bytes()
+                  ).hexdigest()
+              }
+          }
+
+          out = root / "houseforge-source-audit"
+          out.mkdir(exist_ok=True)
+
+          (out / "source-audit.json").write_text(
+              json.dumps(summary, indent=2) + "\n"
+          )
+
+          lines = [
+              "# HouseForge Ultimate - Source Audit",
+              "",
+              "This is an inventory of the original authorized packs.",
+              "It is not a completed or tested addon.",
+              "",
+              "## House Builder",
+              f"- Files: {len(hb[0])}",
+              f"- JavaScript files: {len(hb[2])}",
+              f"- JavaScript lines: {script_lines(hb[2])}",
+              f"- Binary structures: {len(hb[3])}",
+              f"- Registry candidate keys: {len(registry_candidates)}",
+              "",
+              "## Buildmatica Plus",
+              f"- Files: {len(bm[0])}",
+              f"- JavaScript files: {len(bm[2])}",
+              f"- JavaScript lines: {script_lines(bm[2])}",
+              f"- Binary structures: {len(bm[3])}",
+              f"- Catalog metadata files: {len(set(bm_catalog_files))}",
+              f"- Named metadata entries: {len(bm_named_entries)}",
+              "",
+              "## Required implementation",
+              "1. Reconcile the advertised 300+ catalog against",
+              "   real registry entries, presets and external build packs.",
+              "2. Refactor StructureMenu to use a compass-driven",
+              "   virtual player anchor.",
+              "3. Preserve joystick navigation, preview, confirmation,",
+              "   sounds, animations and placement behavior.",
+              "4. Remove Builder Table, Plot Table, Plushie and",
+              "   Guidebook items, recipes and runtime dependencies.",
+              "5. Merge both systems into one BP and one RP.",
+              "6. Validate manifests, imports, assets and catalog entries.",
+              "",
+              "No release is produced by this audit workflow.",
+              "An incomplete launcher or four-pack bundle must not",
+              "be labelled HouseForge Ultimate 1.0.0."
+          ]
+
+          (out / "source-audit.md").write_text(
+              "\n".join(lines) + "\n"
+          )
+
+          print("\n".join(lines))
+          PY
+
+      - name: Upload audit reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Ultimate-Source-Audit
+          path: houseforge-source-audit/
+          retention-days: 30
+          
