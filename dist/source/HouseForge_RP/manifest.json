@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "CART3R HouseForge Fusion Resources",
-    "description": "HouseForge resource pack",
-    "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120002",
+    "name": "HouseForge | Visual Identity",
+    "description": "HouseForge visual resources. Made by Shirou3078.",
+    "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120006",
     "version": [
       0,
-      2,
+      3,
       0
     ],
     "min_engine_version": [
@@ -18,10 +18,10 @@
   "modules": [
     {
       "type": "resources",
-      "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120004",
+      "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120008",
       "version": [
         0,
-        2,
+        3,
         0
       ]
     }

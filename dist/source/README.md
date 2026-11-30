@@ -1,19 +1,24 @@
-# CART3R HOUSEFORGE FUSION v0.2.0
+# HouseForge Fusion v0.3.0
 
-Bundles HouseForge with the four original resource and behavior packs.
-Original pack contents are preserved and repackaged into MCPACK files.
+Made by Shirou3078.
 
 ## Included
-- HouseForge launcher BP/RP
-- Original House Builder BP/RP
-- Original Buildmatica Plus BP/RP
+- Custom HouseForge pack icon
+- Compass Builder Hub
+- Builder Tables, Building Systems, Controls, Credits and About pages
+- Original House Builder behavior and resource packs
+- Original Buildmatica Plus behavior and resource packs
 
-## Install
-1. Import HouseForge_Fusion_v0.2.0.mcaddon.
+## Installation
+1. Import HouseForge_Fusion_v0.3.0.mcaddon.
 2. Activate all six packs in world settings.
-3. Use a compass and choose Get Builder Tables.
-4. Place the House Builder Table and interact with it.
-5. Use the joystick/controller stick to navigate the original structure grid.
+3. Use a compass to open the Builder Hub.
+4. Select Builder Tables to receive the original tables.
+5. Place a House Builder Table and interact with it.
 
-This is an integration foundation, not a full source-level rewrite.
-Test in a backup world first.
+## Credits
+- HouseForge integration: Shirou3078
+- House Builder: Overtales Studio
+- Buildmatica Plus: VoxenMC2
+
+The original building systems remain separate dependencies. Test in a backup world first.
