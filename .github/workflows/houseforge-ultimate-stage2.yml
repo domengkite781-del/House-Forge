@@ -1,0 +1,346 @@
+name: HouseForge Ultimate - Stage 2 Compass Command Center
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  compass-command-center:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Download Stage 1 source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+
+          gh run download 46425950246 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name HouseForge-Ultimate-Integration-Stage1 \
+            --dir incoming
+
+          test -s incoming/HouseForge-Ultimate-Integration-Stage1.zip
+
+      - name: Extract development source
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+
+          outer = Path("incoming/HouseForge-Ultimate-Integration-Stage1.zip")
+          destination = Path("work")
+          destination.mkdir(exist_ok=True)
+
+          with zipfile.ZipFile(outer) as archive:
+              names = archive.namelist()
+              nested = next(
+                  (n for n in names
+                   if n.endswith("HouseForge-Ultimate-Integration-Stage1.zip")),
+                  None
+              )
+
+              if not nested:
+                  raise RuntimeError("Stage 1 source ZIP not found")
+
+              archive.extract(nested, destination)
+
+          nested_path = destination / nested
+          with zipfile.ZipFile(nested_path) as archive:
+              archive.extractall(destination / "payload")
+
+          print("Stage 1 source extracted.")
+          PY
+
+      - name: Build compass command center
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          import re
+
+          root = Path("work/payload")
+          bp = root / "HouseForge Ultimate BP"
+          rp = root / "HouseForge Ultimate RP"
+
+          for path in (bp, rp):
+              if not (path / "manifest.json").is_file():
+                  raise RuntimeError("Missing pack: " + str(path))
+
+          wrapper = bp / "scripts/houseforge/main.js"
+          menu = bp / "scripts/plus/menu.js"
+
+          if not wrapper.is_file() or not menu.is_file():
+              raise RuntimeError("Required script entry files are missing")
+
+          compass_script = r'''
+          import { world, system } from "@minecraft/server";
+          import { ActionFormData } from "@minecraft/server-ui";
+          import { freshMenu } from "../plus/menu.js";
+
+          const busyPlayers = new Set();
+
+          async function openHouseForgeCompass(player) {
+            if (!player || player.typeId !== "minecraft:player") return;
+            if (busyPlayers.has(player.id)) return;
+
+            busyPlayers.add(player.id);
+
+            try {
+              const form = new ActionFormData()
+                .title("§l§5HOUSEFORGE")
+                .body(
+                  "§7ULTIMATE BUILDING COMMAND CENTER\n\n" +
+                  "§fChoose a building system.\n" +
+                  "§8Your original building content is preserved."
+                )
+                .button("§l§dHouse Builder\n§r§7Original joystick structure builder")
+                .button("§l§bBuildmatica Plus\n§r§7Advanced structure placement tools")
+                .button("§l§6Credits & Information\n§r§7Project and creator information");
+
+              const result = await form.show(player);
+
+              if (result.canceled || result.selection === undefined) return;
+
+              if (result.selection === 0) {
+                player.sendMessage(
+                  "§5HouseForge §8» §fThe original House Builder joystick interface " +
+                  "is preserved. Until its compass-driven anchor migration is complete, " +
+                  "use the existing Builder Table or Plot Table to open it."
+                );
+                return;
+              }
+
+              if (result.selection === 1) {
+                player.sendMessage("§5HouseForge §8» §fOpening Buildmatica Plus...");
+                system.run(() => {
+                  try {
+                    freshMenu(player, "Opened from HouseForge Compass");
+                  } catch (error) {
+                    player.sendMessage(
+                      "§cBuildmatica Plus could not open. Check the content log."
+                    );
+                  }
+                });
+                return;
+              }
+
+              if (result.selection === 2) {
+                const credits = new ActionFormData()
+                  .title("§l§5HOUSEFORGE")
+                  .body(
+                    "§dHouseForge Ultimate\n" +
+                    "§7Unified building project\n\n" +
+                    "§fMain developer: §bShirou3078\n" +
+                    "§fHouse Builder: §7Overtales Studio\n" +
+                    "§fBuildmatica Plus: §7VoxenMC2\n\n" +
+                    "§8The original building systems and their content " +
+                    "are being integrated into one compass-driven addon."
+                  )
+                  .button("Back");
+
+                await credits.show(player);
+              }
+            } catch (error) {
+              try {
+                player.sendMessage(
+                  "§cHouseForge menu error. Check the Minecraft content log."
+                );
+              } catch (_) {}
+            } finally {
+              busyPlayers.delete(player.id);
+            }
+          }
+
+          world.afterEvents.itemUse.subscribe(event => {
+            const item = event.itemStack;
+            const player = event.source;
+
+            if (item?.typeId !== "minecraft:compass") return;
+            if (!player || player.typeId !== "minecraft:player") return;
+
+            system.run(() => {
+              void openHouseForgeCompass(player);
+            });
+          });
+          '''
+
+          compass_path = bp / "scripts/houseforge/compass.js"
+          compass_path.parent.mkdir(parents=True, exist_ok=True)
+          compass_path.write_text(compass_script.strip() + "\n", encoding="utf-8")
+
+          wrapper_text = wrapper.read_text(encoding="utf-8-sig")
+
+          if 'import "./compass.js";' not in wrapper_text:
+              wrapper_text = wrapper_text.rstrip() + '\nimport "./compass.js";\n'
+
+          wrapper.write_text(wrapper_text, encoding="utf-8")
+
+          # Remove the old regular-stick menu shortcut.
+          # Special Buildmatica placer sticks remain supported.
+          menu_text = menu.read_text(encoding="utf-8-sig")
+
+          old_listener = re.compile(
+              r'\nworld\.afterEvents\.itemUse\.subscribe\(ev => \{\s*'
+              r'if \(!LEAD\) return;\s*'
+              r'if \(ev\.itemStack\?\.typeId !== "minecraft:stick" \|\| isPlacer\(ev\.itemStack\)\) return;\s*'
+              r'const player = ev\.source;\s*'
+              r'if \(formOpen\.has\(player\.id\)\) return;\s*'
+              r'system\.run\(\(\) => freshMenu\(player\)\);\s*'
+              r'\}\);\s*',
+              re.MULTILINE
+          )
+
+          menu_text, removed = old_listener.subn("\n", menu_text, count=1)
+
+          if removed != 1:
+              raise RuntimeError(
+                  "Could not safely locate the regular-stick menu shortcut. "
+                  "No guessed replacement was made."
+              )
+
+          menu.write_text(menu_text, encoding="utf-8")
+
+          # Bump development manifests consistently.
+          version = "0.6.0"
+
+          bp_manifest_path = bp / "manifest.json"
+          rp_manifest_path = rp / "manifest.json"
+
+          bp_manifest = json.loads(
+              bp_manifest_path.read_text(encoding="utf-8-sig")
+          )
+          rp_manifest = json.loads(
+              rp_manifest_path.read_text(encoding="utf-8-sig")
+          )
+
+          for manifest in (bp_manifest, rp_manifest):
+              manifest["header"]["version"] = version
+              for module in manifest.get("modules", []):
+                  module["version"] = version
+
+          for dependency in rp_manifest.get("dependencies", []):
+              if "uuid" in dependency:
+                  dependency["version"] = version
+
+          for dependency in bp_manifest.get("dependencies", []):
+              if "uuid" in dependency:
+                  dependency["version"] = version
+
+          bp_manifest_path.write_text(
+              json.dumps(bp_manifest, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          rp_manifest_path.write_text(
+              json.dumps(rp_manifest, indent=2) + "\n",
+              encoding="utf-8"
+          )
+
+          report = """# HouseForge Ultimate - Stage 2
+
+          ## Implemented
+          - Added a compass-driven HouseForge root menu.
+          - Added a Buildmatica Plus menu route from the compass.
+          - Added HouseForge credits and information page.
+          - Removed the regular-stick shortcut for opening the Buildmatica menu.
+          - Preserved special-lore Buildmatica placer sticks.
+          - Preserved original House Builder scripts and structure registry.
+          - Updated unified development pack versions to 0.6.0.
+
+          ## Not yet completed
+          - House Builder still uses its original Builder Table and Plot Table anchors.
+          - The virtual player anchor and table-free joystick launch are not implemented.
+          - Builder Table, Plot Table, Plushie and Guidebook have not been removed.
+          - No final .mcaddon or public release is produced by this stage.
+
+          ## How to access the new command center
+          Hold a normal Minecraft compass and use it.
+
+          ## Testing required
+          - Import the Stage 2 packs into Bedrock 26.60.
+          - Activate the behavior and resource packs.
+          - Use a compass and verify the HouseForge menu opens.
+          - Open Buildmatica Plus from the menu.
+          - Verify existing special-lore placer sticks still work.
+          - Verify House Builder still opens from its original tables.
+          """
+
+          Path("work/payload/STAGE-2-REPORT.md").write_text(
+              report.strip() + "\n",
+              encoding="utf-8"
+          )
+
+          print("Compass command center source created.")
+          PY
+
+      - name: Validate Stage 2 source
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+          import json
+
+          root = Path("work/payload")
+          bp = root / "HouseForge Ultimate BP"
+          rp = root / "HouseForge Ultimate RP"
+
+          compass = bp / "scripts/houseforge/compass.js"
+          wrapper = bp / "scripts/houseforge/main.js"
+          menu = bp / "scripts/plus/menu.js"
+
+          assert compass.is_file()
+          assert wrapper.is_file()
+          assert menu.is_file()
+
+          source = compass.read_text()
+          assert 'minecraft:compass' in source
+          assert 'freshMenu(player' in source
+          assert 'House Builder' in source
+          assert 'Buildmatica Plus' in source
+
+          wrapper_source = wrapper.read_text()
+          assert 'import "./compass.js";' in wrapper_source
+
+          menu_source = menu.read_text()
+          assert 'ev.itemStack?.typeId !== "minecraft:stick"' not in menu_source
+
+          bp_manifest = json.loads((bp / "manifest.json").read_text())
+          rp_manifest = json.loads((rp / "manifest.json").read_text())
+
+          assert bp_manifest["header"]["version"] == "0.6.0"
+          assert rp_manifest["header"]["version"] == "0.6.0"
+          assert bp_manifest["dependencies"][0]["uuid"] == rp_manifest["header"]["uuid"]
+
+          registry = bp / "scripts/ots/hotem/structures_registry.js"
+          assert registry.is_file()
+
+          print("Stage 2 static validation passed.")
+          PY
+
+      - name: Package development source
+        run: |
+          set -euo pipefail
+          cd work/payload
+          zip -qr ../../HouseForge-Ultimate-Stage2-Source.zip .
+
+      - name: Upload Stage 2 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Ultimate-Stage2-Source
+          path: |
+            HouseForge-Ultimate-Stage2-Source.zip
+            work/payload/STAGE-2-REPORT.md
+          retention-days: 30
+          
