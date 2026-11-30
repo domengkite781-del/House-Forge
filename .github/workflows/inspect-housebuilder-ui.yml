@@ -1,0 +1,211 @@
+name: Inspect House Builder UI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download original House Builder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/source
+          gh release download V.1.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "House.Builder.Add-On.addon.mcaddon" \
+            --dir work/source
+
+      - name: Extract UI and controller source
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile, json, re
+
+          src = Path("work/source/House.Builder.Add-On.addon.mcaddon")
+          root = Path("work/extracted")
+          root.mkdir(parents=True, exist_ok=True)
+
+          def extract(path, dest):
+              with zipfile.ZipFile(path) as z:
+                  for item in z.infolist():
+                      target = (dest / item.filename).resolve()
+                      if dest.resolve() not in target.parents and target != dest.resolve():
+                          continue
+                      z.extract(item, dest)
+
+          extract(src, root)
+
+          # Extract nested mcpack files if present.
+          for pack in list(root.rglob("*.mcpack")):
+              dest = pack.parent / (pack.stem + "_unpacked")
+              dest.mkdir(exist_ok=True)
+              extract(pack, dest)
+
+          bp = None
+          for manifest in root.rglob("manifest.json"):
+              try:
+                  data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+                  if data.get("header", {}).get("uuid") == \
+                     "c4155428-5127-4889-8dc9-5a176d48212a":
+                      bp = manifest.parent
+                      break
+              except Exception:
+                  pass
+
+          if bp is None:
+              raise SystemExit("House Builder BP manifest not found.")
+
+          targets = [
+              "scripts/ots/hotem/ots_placer.js",
+              "scripts/ots/hotem/ots_core.js",
+              "scripts/ots/hotem/ots_features.js",
+              "scripts/ots/hotem/main.js",
+              "scripts/ots/hotem/structures_registry.js",
+          ]
+
+          pattern = re.compile(
+              r"ActionFormData|ModalFormData|MessageFormData|"
+              r"playerButtonInput|ButtonState|buttonInput|"
+              r"moveVector|joystick|cursor|navigation|controller|"
+              r"preview|placeStructure|structure|menu|"
+              r"\.show\(|\.button\(|\.slider\(|\.dropdown\(",
+              re.I
+          )
+
+          report = [
+              "# House Builder UI Source Inspection",
+              "",
+              "Focused source excerpts from the original release.",
+              "Used to understand the UI, controller input, previews and placement.",
+              "",
+              "## Source files",
+              ""
+          ]
+
+          for rel in targets:
+              path = bp / rel
+              report += [f"## `{rel}`", ""]
+
+              if not path.exists():
+                  report += ["File not found.", ""]
+                  continue
+
+              lines = path.read_text(
+                  encoding="utf-8-sig", errors="replace"
+              ).splitlines()
+
+              hits = [i for i, line in enumerate(lines) if pattern.search(line)]
+              windows = []
+
+              for i in hits:
+                  start, end = max(0, i-7), min(len(lines), i+12)
+                  if windows and start <= windows[-1][1] + 3:
+                      windows[-1] = (
+                          windows[-1][0],
+                          max(windows[-1][1], end)
+                      )
+                  else:
+                      windows.append((start, end))
+
+              budget = 1400
+              used = 0
+
+              if not windows:
+                  report += ["No matching patterns found.", ""]
+                  continue
+
+              for start, end in windows:
+                  if used >= budget:
+                      report += ["[Excerpt limit reached.]", ""]
+                      break
+
+                  chunk = lines[start:min(end, start + budget - used)]
+                  report += [
+                      f"### Lines {start+1}-{start+len(chunk)}",
+                      "",
+                      "```javascript"
+                  ]
+                  report += [
+                      f"{n}: {line}"
+                      for n, line in enumerate(chunk, start+1)
+                  ]
+                  report += ["```", ""]
+
+                  used += len(chunk)
+
+              report += [
+                  f"_Total lines: {len(lines)}; matching lines: {len(hits)}._",
+                  ""
+              ]
+
+          # Search all scripts for controller and UI event references.
+          report += ["## Project-wide UI/API index", ""]
+
+          index_pattern = re.compile(
+              r"playerButtonInput|ActionFormData|ModalFormData|"
+              r"MessageFormData|ButtonState|moveVector|"
+              r"placeStructure|structureManager",
+              re.I
+          )
+
+          for path in sorted((bp / "scripts").rglob("*.js")):
+              try:
+                  lines = path.read_text(
+                      encoding="utf-8-sig", errors="replace"
+                  ).splitlines()
+              except Exception:
+                  continue
+
+              matches = [
+                  (i+1, line.strip())
+                  for i, line in enumerate(lines)
+                  if index_pattern.search(line)
+              ]
+
+              if matches:
+                  report.append(
+                      f"### `{path.relative_to(bp)}`"
+                  )
+                  report.extend([
+                      f"- Line {n}: `{line[:220]}`"
+                      for n, line in matches[:30]
+                  ])
+                  report.append("")
+
+          out = Path("reports/housebuilder-ui-source.md")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text("\n".join(report) + "\n", encoding="utf-8")
+
+          print(f"Report created: {out}")
+          print(f"Size: {out.stat().st_size} bytes")
+          PY
+
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add reports/housebuilder-ui-source.md
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Add House Builder UI source inspection"
+            git push
+          fi
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseBuilder-UI-Source-Inspection
+          path: reports/housebuilder-ui-source.md
+          retention-days: 14
