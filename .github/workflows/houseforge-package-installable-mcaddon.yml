@@ -1,0 +1,173 @@
+name: HouseForge - Build Installable MCAddon
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Stage 2 source artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: HouseForge-Ultimate-Stage2-Source
+          repository: ${{ github.repository }}
+          run-id: 46428428629
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: incoming
+
+      - name: Extract and package real Bedrock packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          import zipfile
+          import hashlib
+
+          incoming = Path("incoming")
+          archives = list(incoming.rglob("HouseForge-Ultimate-Stage2-Source.zip"))
+          if len(archives) != 1:
+              raise SystemExit(f"Expected exactly one Stage 2 source ZIP, found {len(archives)}")
+
+          source_root = Path("source")
+          source_root.mkdir()
+          with zipfile.ZipFile(archives[0]) as z:
+              base = source_root.resolve()
+              for item in z.infolist():
+                  target = (source_root / item.filename).resolve()
+                  if target != base and base not in target.parents:
+                      raise SystemExit(f"Unsafe archive path: {item.filename}")
+              z.extractall(source_root)
+
+          bp_matches = list(source_root.rglob("HouseForge Ultimate BP"))
+          rp_matches = list(source_root.rglob("HouseForge Ultimate RP"))
+          if len(bp_matches) != 1 or len(rp_matches) != 1:
+              raise SystemExit(
+                  f"Pack folder discovery failed: BP={len(bp_matches)}, RP={len(rp_matches)}"
+              )
+          bp, rp = bp_matches[0], rp_matches[0]
+
+          def read_manifest(pack, label):
+              path = pack / "manifest.json"
+              if not path.is_file():
+                  raise SystemExit(f"{label} manifest.json is missing at pack root")
+              data = json.loads(path.read_text(encoding="utf-8-sig"))
+              if data.get("format_version") not in (2, 3):
+                  raise SystemExit(f"{label}: unsupported manifest format_version")
+              header = data.get("header") or {}
+              if not isinstance(header.get("name"), str) or not header["name"].strip():
+                  raise SystemExit(f"{label}: header.name is missing or blank")
+              if not isinstance(header.get("uuid"), str) or not header["uuid"].strip():
+                  raise SystemExit(f"{label}: header.uuid is missing or blank")
+              if not header.get("version"):
+                  raise SystemExit(f"{label}: header.version is missing")
+              modules = data.get("modules")
+              if not isinstance(modules, list) or not modules:
+                  raise SystemExit(f"{label}: modules is missing or empty")
+              for module in modules:
+                  if not module.get("uuid") or not module.get("version"):
+                      raise SystemExit(f"{label}: module UUID/version missing")
+                  entry = module.get("entry")
+                  if entry and not (pack / entry).is_file():
+                      raise SystemExit(f"{label}: script entry does not exist: {entry}")
+              return data
+
+          bm = read_manifest(bp, "Behavior Pack")
+          rm = read_manifest(rp, "Resource Pack")
+
+          all_uuids = [bm["header"]["uuid"], rm["header"]["uuid"]]
+          all_uuids += [m["uuid"] for m in bm["modules"]]
+          all_uuids += [m["uuid"] for m in rm["modules"]]
+          if len(all_uuids) != len(set(all_uuids)):
+              raise SystemExit("Duplicate UUID found across BP/RP headers and modules")
+
+          def has_dependency(manifest, uuid, version):
+              return any(
+                  dep.get("uuid") == uuid and dep.get("version") == version
+                  for dep in manifest.get("dependencies", [])
+              )
+
+          if not has_dependency(bm, rm["header"]["uuid"], rm["header"]["version"]):
+              raise SystemExit("BP does not depend on the exact RP header UUID/version")
+          if not has_dependency(rm, bm["header"]["uuid"], bm["header"]["version"]):
+              raise SystemExit("RP does not depend on the exact BP header UUID/version")
+
+          for pack, label in ((bp, "BP"), (rp, "RP")):
+              icon = pack / "pack_icon.png"
+              if not icon.is_file() or icon.stat().st_size == 0:
+                  raise SystemExit(f"{label}: pack_icon.png is missing or empty")
+
+          def make_mcpack(pack_dir, output):
+              with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as z:
+                  for file in sorted(pack_dir.rglob("*")):
+                      if file.is_file():
+                          z.write(file, file.relative_to(pack_dir).as_posix())
+              with zipfile.ZipFile(output) as z:
+                  names = z.namelist()
+                  if "manifest.json" not in names:
+                      raise SystemExit(f"{output}: manifest.json is not at archive root")
+                  if not any(n.startswith("pack_icon.png") for n in names):
+                      raise SystemExit(f"{output}: pack icon missing")
+
+          out = Path("dist")
+          out.mkdir()
+          bp_pack = out / "HouseForge_Ultimate_BP.mcpack"
+          rp_pack = out / "HouseForge_Ultimate_RP.mcpack"
+          make_mcpack(bp, bp_pack)
+          make_mcpack(rp, rp_pack)
+
+          addon = out / "HouseForge_Ultimate_Compass_Bridge.mcaddon"
+          with zipfile.ZipFile(addon, "w", compression=zipfile.ZIP_DEFLATED) as z:
+              z.write(bp_pack, bp_pack.name)
+              z.write(rp_pack, rp_pack.name)
+
+          with zipfile.ZipFile(addon) as outer:
+              names = outer.namelist()
+              expected = {bp_pack.name, rp_pack.name}
+              if set(names) != expected:
+                  raise SystemExit(f"MCAddon root layout invalid: {names}")
+              for name in names:
+                  payload = outer.read(name)
+                  import io
+                  with zipfile.ZipFile(io.BytesIO(payload)) as inner:
+                      if "manifest.json" not in inner.namelist():
+                          raise SystemExit(f"{name}: nested manifest missing at root")
+                      manifest = json.loads(inner.read("manifest.json"))
+                      if not manifest.get("header", {}).get("name", "").strip():
+                          raise SystemExit(f"{name}: nested pack name missing")
+
+          digest = hashlib.sha256(addon.read_bytes()).hexdigest()
+          report = [
+              "# HouseForge Installable Package Verification",
+              "",
+              "- Result: archive packaging checks passed",
+              f"- Behavior Pack: {bm['header']['name']}",
+              f"- Resource Pack: {rm['header']['name']}",
+              f"- BP UUID: {bm['header']['uuid']}",
+              f"- RP UUID: {rm['header']['uuid']}",
+              f"- BP version: {bm['header']['version']}",
+              f"- RP version: {rm['header']['version']}",
+              f"- MCAddon size: {addon.stat().st_size:,} bytes",
+              f"- SHA-256: {digest}",
+              "",
+              "The .mcaddon contains exactly two root-level .mcpack files.",
+              "Each nested .mcpack has manifest.json and pack_icon.png at its root.",
+              "This validates archive structure and manifest pairing, not in-game import/runtime behavior."
+          ]
+          Path("dist/VERIFICATION.txt").write_text("\n".join(report) + "\n")
+          print("\n".join(report))
+          PY
+
+      - name: Upload installable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Ultimate-Installable-MCAddon
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
