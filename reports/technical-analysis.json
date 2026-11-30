@@ -1,0 +1,7725 @@
+[
+  {
+    "name": "Buildmatica_Plus.mcaddon",
+    "sha256": "e686ee52017267cd10a3e13b8993ca526649cb1fb49cf9d393fb19dac63a3b41",
+    "status": "analyzed",
+    "manifests": [
+      {
+        "path": "work/extracted/Buildmatica_Plus/Buildmatica Plus RP/manifest.json",
+        "header": {
+          "name": "Buildmatica Plus",
+          "description": "Buildmatica with Auto Build, the stick menu and more. Add your builds with a builds pack from the website.",
+          "uuid": "21fc82eb-aa77-4ab8-984e-8fc20148583d",
+          "version": "1.0.1",
+          "min_engine_version": "1.21.110"
+        },
+        "modules": [
+          {
+            "type": "resources",
+            "uuid": "5855a9c5-f187-4553-b8b0-62873140e0fa",
+            "version": "1.0.1"
+          }
+        ],
+        "dependencies": [
+          {
+            "uuid": "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9",
+            "version": "1.0.1"
+          }
+        ]
+      },
+      {
+        "path": "work/extracted/Buildmatica_Plus/Buildmatica Plus BP/manifest.json",
+        "header": {
+          "name": "Buildmatica Plus",
+          "description": "Auto Build, the stick menu and more. Add your builds with a builds pack from the website.",
+          "uuid": "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9",
+          "version": [
+            1,
+            0,
+            1
+          ],
+          "min_engine_version": [
+            1,
+            26,
+            50
+          ]
+        },
+        "modules": [
+          {
+            "type": "script",
+            "language": "javascript",
+            "uuid": "ad47008b-d77f-445f-87f0-70e6e94bb1fd",
+            "entry": "scripts/main.js",
+            "version": [
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "module_name": "@minecraft/server",
+            "version": "2.5.0"
+          },
+          {
+            "module_name": "@minecraft/server-ui",
+            "version": "2.1.0"
+          },
+          {
+            "uuid": "21fc82eb-aa77-4ab8-984e-8fc20148583d",
+            "version": [
+              1,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "scripts": [
+      {
+        "path": "Buildmatica Plus BP/scripts/main.js",
+        "lines": 28,
+        "bytes": 758,
+        "imports": [
+          "./plus/access.js",
+          "./plus/autobuild.js",
+          "./plus/autostand.js",
+          "./plus/buildlist.js",
+          "./plus/camera.js",
+          "./plus/cinematic.js",
+          "./plus/config.js",
+          "./plus/dropclean.js",
+          "./plus/fixfarm.js",
+          "./plus/geometry.js",
+          "./plus/ghost/check.js",
+          "./plus/ghost/ghost.js",
+          "./plus/info.js",
+          "./plus/jobs.js",
+          "./plus/leader.js",
+          "./plus/menu.js",
+          "./plus/modes.js",
+          "./plus/packs.js",
+          "./plus/partbox.js",
+          "./plus/parts.js",
+          "./plus/placer.js",
+          "./plus/placing.js",
+          "./plus/progress.js",
+          "./plus/standcache.js",
+          "./plus/stands.js",
+          "./plus/structures.js",
+          "./plus/undo.js"
+        ],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "undo",
+          "autobuild",
+          "camera",
+          "menu",
+          "job",
+          "stand",
+          "geometry"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/autobuild.js",
+        "lines": 410,
+        "bytes": 12511,
+        "imports": [
+          "./camera.js",
+          "./config.js",
+          "./geometry.js",
+          "./jobs.js",
+          "./menu.js",
+          "./placing.js",
+          "./signs.js",
+          "./standcache.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "animDone",
+          "animSeconds",
+          "dropsOff",
+          "fixGhosts",
+          "layerPerms",
+          "placeWhole",
+          "placeWholeAnim",
+          "runInstant",
+          "runLayers",
+          "topPerms",
+          "wholeBox"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "camera",
+          "menu",
+          "job",
+          "stand",
+          "geometry",
+          "block",
+          "rotation",
+          "dimension",
+          "animation",
+          "sound"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/autostand.js",
+        "lines": 190,
+        "bytes": 5386,
+        "imports": [
+          "./camera.js",
+          "./config.js",
+          "./geometry.js",
+          "./ghost/ghost.js",
+          "./info.js",
+          "./jobs.js",
+          "./leader.js",
+          "./modes.js",
+          "./parts.js",
+          "./placing.js",
+          "./standcache.js",
+          "./stands.js",
+          "./structures.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "ItemStack",
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "breakGroup",
+          "busy",
+          "give",
+          "groupOf",
+          "receiver"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "build",
+          "camera",
+          "job",
+          "stand",
+          "geometry",
+          "block",
+          "dimension",
+          "sound"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/camera.js",
+        "lines": 248,
+        "bytes": 7959,
+        "imports": [
+          "./config.js",
+          "./jobs.js",
+          "./leader.js",
+          "./modes.js",
+          "./placing.js",
+          "./standcache.js",
+          "./stands.js",
+          "./structures.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [
+          "playerSpawn"
+        ],
+        "functions": [
+          "camOff",
+          "camOn",
+          "ease",
+          "fade",
+          "freeAt",
+          "goHome",
+          "hud",
+          "linear",
+          "livePacks",
+          "lockMove",
+          "nearestStand",
+          "park",
+          "safeSpot",
+          "shot",
+          "standByBox",
+          "standable",
+          "warnNoData"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "build",
+          "camera",
+          "job",
+          "stand",
+          "block",
+          "rotation",
+          "dimension",
+          "permission"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/config.js",
+        "lines": 54,
+        "bytes": 2708,
+        "imports": [
+          "@minecraft/server"
+        ],
+        "api_symbols": [],
+        "events": [],
+        "functions": [
+          "key"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "stand",
+          "rotation"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/geometry.js",
+        "lines": 73,
+        "bytes": 2219,
+        "imports": [
+          "./config.js",
+          "./stands.js",
+          "./structures.js"
+        ],
+        "api_symbols": [],
+        "events": [],
+        "functions": [
+          "fromWorld",
+          "hangsFromBuild",
+          "inLayer",
+          "standBuild",
+          "toWorld",
+          "turn",
+          "visible"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "build",
+          "stand",
+          "block"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/menu.js",
+        "lines": 1034,
+        "bytes": 46439,
+        "imports": [
+          "./access.js",
+          "./areas.js",
+          "./autobuild.js",
+          "./buildlist.js",
+          "./camera.js",
+          "./cinematic.js",
+          "./config.js",
+          "./geometry.js",
+          "./info.js",
+          "./jobs.js",
+          "./leader.js",
+          "./modes.js",
+          "./packs.js",
+          "./parts.js",
+          "./perf.js",
+          "./placer.js",
+          "./placing.js",
+          "./progress.js",
+          "./report.js",
+          "./rules.js",
+          "./standcache.js",
+          "./stands.js",
+          "./structures.js",
+          "./ui/icons.js",
+          "./undo.js",
+          "@minecraft/server",
+          "@minecraft/server-ui"
+        ],
+        "api_symbols": [
+          "ActionFormData",
+          "BlockPermutation",
+          "system",
+          "world"
+        ],
+        "events": [
+          "itemUse",
+          "playerBreakBlock",
+          "playerInteractWithEntity",
+          "startup"
+        ],
+        "functions": [
+          "buildName",
+          "centerStand",
+          "chunkClearNow",
+          "clearNear",
+          "denyEdit",
+          "freshMenu",
+          "groupHead",
+          "itemIcon",
+          "itemName",
+          "jobStatus",
+          "layerMode",
+          "lockInfo",
+          "menuError",
+          "oldPlaceBox",
+          "openMenu",
+          "openRules",
+          "pickList",
+          "pickName",
+          "placesFree",
+          "setStandBuild",
+          "showForm",
+          "standAction",
+          "standInfo",
+          "undoScope"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "undo",
+          "autobuild",
+          "camera",
+          "menu",
+          "job",
+          "area",
+          "stand",
+          "blueprint",
+          "geometry",
+          "block",
+          "rotation",
+          "dimension",
+          "inventory",
+          "selection",
+          "sound",
+          "permission"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/placer.js",
+        "lines": 252,
+        "bytes": 8411,
+        "imports": [
+          "./leader.js",
+          "./menu.js",
+          "./perf.js",
+          "./stands.js",
+          "./structures.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "ItemStack",
+          "system",
+          "world"
+        ],
+        "events": [
+          "itemUse"
+        ],
+        "functions": [
+          "dataOf",
+          "dropFrame",
+          "frameBox",
+          "giveStick",
+          "heldBuild",
+          "isPlacer",
+          "itemOfStack",
+          "lookCell",
+          "needsBase",
+          "placeBase",
+          "placeCell",
+          "puffSpots",
+          "showFrame",
+          "summonPuff"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "menu",
+          "job",
+          "stand",
+          "block",
+          "dimension",
+          "inventory",
+          "sound"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/standcache.js",
+        "lines": 297,
+        "bytes": 9541,
+        "imports": [
+          "./geometry.js",
+          "./jobs.js",
+          "./leader.js",
+          "./menu.js",
+          "./modes.js",
+          "./parts.js",
+          "./placing.js",
+          "./progress.js",
+          "./stands.js",
+          "./structures.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [
+          "entityLoad",
+          "entityRemove",
+          "entitySpawn",
+          "playerInteractWithEntity"
+        ],
+        "functions": [
+          "activeBuilds",
+          "boxOf",
+          "cacheBuild",
+          "dropBuild",
+          "farBuild",
+          "farHere",
+          "farLayer",
+          "farLoad",
+          "farSave",
+          "nearBox",
+          "noteIdentity",
+          "noteStand",
+          "scanStands",
+          "standHere",
+          "tightBox"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "build",
+          "menu",
+          "job",
+          "area",
+          "stand",
+          "geometry",
+          "block",
+          "dimension"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/stands.js",
+        "lines": 253,
+        "bytes": 7766,
+        "imports": [
+          "./config.js",
+          "./geometry.js",
+          "./info.js",
+          "./leader.js",
+          "./parts.js",
+          "./structures.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [
+          "entityDie"
+        ],
+        "functions": [
+          "buildCode",
+          "cornerOffset",
+          "farBuildText",
+          "farStand",
+          "hasHelmet",
+          "isModelBuild",
+          "makeAnchor",
+          "modelShown",
+          "sameBlock",
+          "saveStand",
+          "shownAt",
+          "standState",
+          "standsNear",
+          "syncStand",
+          "tagGet",
+          "tagSet"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "build",
+          "stand",
+          "geometry",
+          "block",
+          "dimension"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/structures.js",
+        "lines": 176,
+        "bytes": 5314,
+        "imports": [
+          "./config.js",
+          "./info.js",
+          "./stands.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "addCandidate",
+          "blocksOf",
+          "buildOf",
+          "equipped",
+          "handItem",
+          "handLoading",
+          "startScan",
+          "structureId"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "job",
+          "stand",
+          "block"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/undo.js",
+        "lines": 328,
+        "bytes": 12304,
+        "imports": [
+          "./access.js",
+          "./areas.js",
+          "./autobuild.js",
+          "./camera.js",
+          "./config.js",
+          "./geometry.js",
+          "./info.js",
+          "./jobs.js",
+          "./parts.js",
+          "./placing.js",
+          "./progress.js",
+          "./report.js",
+          "./standcache.js",
+          "./stands.js",
+          "./structures.js",
+          "./ui/hud.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "ItemStack",
+          "system",
+          "world"
+        ],
+        "events": [
+          "entitySpawn"
+        ],
+        "functions": [
+          "runUndo",
+          "startUndo",
+          "undoStand"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "undo",
+          "autobuild",
+          "camera",
+          "job",
+          "area",
+          "stand",
+          "geometry",
+          "block",
+          "dimension",
+          "inventory"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/access.js",
+        "lines": 109,
+        "bytes": 2633,
+        "imports": [
+          "./leader.js",
+          "./progress.js",
+          "./stands.js",
+          "./structures.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [
+          "playerInteractWithEntity",
+          "playerSpawn"
+        ],
+        "functions": [
+          "allSeen",
+          "canEdit",
+          "canEditBuild",
+          "canEditOwner",
+          "lockText",
+          "noteSeen",
+          "ownerName",
+          "readJson",
+          "writeJson"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "build",
+          "stand"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/areas.js",
+        "lines": 73,
+        "bytes": 1650,
+        "imports": [
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "areaAdd",
+          "areaClearAll",
+          "areaRemove",
+          "store",
+          "stored"
+        ],
+        "classes": [],
+        "features": [
+          "area",
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/buildlist.js",
+        "lines": 26,
+        "bytes": 630,
+        "imports": [
+          "./structures.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "buildExists"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "build"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/cinematic.js",
+        "lines": 167,
+        "bytes": 5837,
+        "imports": [
+          "./camera.js",
+          "./config.js",
+          "./jobs.js"
+        ],
+        "api_symbols": [],
+        "events": [],
+        "functions": [
+          "allCenter",
+          "innerShot",
+          "orbitShot",
+          "partShot",
+          "planShot",
+          "playTrack",
+          "runCine",
+          "shotFor",
+          "tourOf"
+        ],
+        "classes": [],
+        "features": [
+          "place",
+          "camera",
+          "job",
+          "stand",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/dropclean.js",
+        "lines": 70,
+        "bytes": 2295,
+        "imports": [
+          "./stands.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [
+          "entitySpawn",
+          "playerBreakBlock"
+        ],
+        "functions": [
+          "cellKey",
+          "isPlayerStack",
+          "noteScriptCell"
+        ],
+        "classes": [],
+        "features": [
+          "build",
+          "stand",
+          "block",
+          "dimension",
+          "inventory"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/fixfarm.js",
+        "lines": 63,
+        "bytes": 2023,
+        "imports": [
+          "./config.js",
+          "./geometry.js",
+          "./leader.js",
+          "./modes.js",
+          "./standcache.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "farmlandOf",
+          "nearAnyPlayer"
+        ],
+        "classes": [],
+        "features": [
+          "build",
+          "stand",
+          "geometry",
+          "block",
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/ghost/check.js",
+        "lines": 18,
+        "bytes": 439,
+        "imports": [
+          "../leader.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/ghost/ghost.js",
+        "lines": 672,
+        "bytes": 20467,
+        "imports": [
+          "../areas.js",
+          "../config.js",
+          "../geometry.js",
+          "../leader.js",
+          "../placing.js",
+          "../standcache.js",
+          "../stands.js",
+          "../structures.js",
+          "./ghost_list.js",
+          "./ghost_models.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "BlockPermutation",
+          "system",
+          "world"
+        ],
+        "events": [
+          "playerBreakBlock"
+        ],
+        "functions": [
+          "candidates",
+          "chestPair",
+          "chunkLoaded",
+          "doorDir",
+          "eraseList",
+          "eraseSave",
+          "finishedBatches",
+          "ghostEraseStand",
+          "ghostOn",
+          "ghostPlacements",
+          "ghostRefresh",
+          "ghostToggled",
+          "holoGone",
+          "liveBoxes",
+          "locations",
+          "merge",
+          "nameOf",
+          "permFor",
+          "placeKey",
+          "queueGhostErase",
+          "run",
+          "saveBox",
+          "savedBox",
+          "setEraseArea",
+          "shellOf",
+          "showsHologram",
+          "solid",
+          "strayGhosts",
+          "worldDir"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "job",
+          "area",
+          "stand",
+          "geometry",
+          "block",
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/ghost/ghost_list.js",
+        "lines": 2,
+        "bytes": 38132,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "stand",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/ghost/ghost_models.js",
+        "lines": 2,
+        "bytes": 117908,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "stand",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/info.js",
+        "lines": 57,
+        "bytes": 1824,
+        "imports": [
+          "./structures.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "loadInfo"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "build",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/jobs.js",
+        "lines": 757,
+        "bytes": 26773,
+        "imports": [
+          "../sounds.js",
+          "./access.js",
+          "./areas.js",
+          "./autobuild.js",
+          "./camera.js",
+          "./config.js",
+          "./geometry.js",
+          "./info.js",
+          "./menu.js",
+          "./parts.js",
+          "./placer.js",
+          "./placing.js",
+          "./progress.js",
+          "./report.js",
+          "./standcache.js",
+          "./stands.js",
+          "./structures.js",
+          "./ui/hud.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "asmr",
+          "blockArt",
+          "blockBuildName",
+          "blockLabel",
+          "centerOf",
+          "finishPass",
+          "finished",
+          "giveBack",
+          "groupParts",
+          "instantToast",
+          "mergeSmall",
+          "missing",
+          "openNeed",
+          "placeSome",
+          "placedHere",
+          "puffBuild",
+          "shortList",
+          "shortText",
+          "snapDrop",
+          "snapMeta",
+          "snapSet",
+          "spotKey",
+          "standFor",
+          "standSnap",
+          "standSnapSet",
+          "startJob",
+          "statusOf",
+          "stopJob",
+          "tell",
+          "worldPos"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "undo",
+          "autobuild",
+          "camera",
+          "menu",
+          "job",
+          "area",
+          "stand",
+          "village",
+          "geometry",
+          "block",
+          "rotation",
+          "dimension",
+          "inventory",
+          "sound"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/leader.js",
+        "lines": 57,
+        "bytes": 1839,
+        "imports": [
+          "./menu.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [
+          "scriptEventReceive"
+        ],
+        "functions": [
+          "asLeader",
+          "leadTick"
+        ],
+        "classes": [],
+        "features": [
+          "build",
+          "menu"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/modes.js",
+        "lines": 214,
+        "bytes": 7414,
+        "imports": [
+          "./access.js",
+          "./config.js",
+          "./geometry.js",
+          "./menu.js",
+          "./placing.js",
+          "./standcache.js",
+          "./stands.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system"
+        ],
+        "events": [],
+        "functions": [
+          "barReach",
+          "bucketsOf",
+          "canPrint",
+          "doneMap",
+          "insidePlayer",
+          "localOf",
+          "lookMode",
+          "printFor",
+          "printerMode",
+          "setSetting",
+          "setting",
+          "walkRange"
+        ],
+        "classes": [],
+        "features": [
+          "place",
+          "build",
+          "menu",
+          "stand",
+          "geometry",
+          "block",
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/packs.js",
+        "lines": 64,
+        "bytes": 1718,
+        "imports": [
+          "./camera.js",
+          "./leader.js",
+          "./ui/hud.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [
+          "playerLeave",
+          "playerSpawn"
+        ],
+        "functions": [
+          "packCount",
+          "packWarning",
+          "topPackName"
+        ],
+        "classes": [],
+        "features": [
+          "build",
+          "camera"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/partbox.js",
+        "lines": 95,
+        "bytes": 3268,
+        "imports": [
+          "./geometry.js",
+          "./info.js",
+          "./leader.js",
+          "./perf.js",
+          "./standcache.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "drawBox",
+          "edgeLine",
+          "gridBoxFor",
+          "groupBoxes",
+          "liveGroup"
+        ],
+        "classes": [],
+        "features": [
+          "build",
+          "stand",
+          "geometry",
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/parts.js",
+        "lines": 264,
+        "bytes": 8098,
+        "imports": [
+          "./areas.js",
+          "./config.js",
+          "./geometry.js",
+          "./info.js",
+          "./leader.js",
+          "./stands.js",
+          "./structures.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "autoCenter",
+          "autoPartsOn",
+          "groundUnder",
+          "partLayer",
+          "partSettings",
+          "partSpot",
+          "pendList",
+          "pendSave",
+          "placePending",
+          "siblingsOf",
+          "spawnParts",
+          "syncParts"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "area",
+          "stand",
+          "geometry",
+          "block",
+          "rotation",
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/perf.js",
+        "lines": 45,
+        "bytes": 1758,
+        "imports": [
+          "./config.js",
+          "./modes.js",
+          "./progress.js"
+        ],
+        "api_symbols": [],
+        "events": [],
+        "functions": [
+          "applyTier",
+          "currentTier",
+          "gridOn",
+          "gridRange"
+        ],
+        "classes": [],
+        "features": [],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/placing.js",
+        "lines": 833,
+        "bytes": 29741,
+        "imports": [
+          "../sounds.js",
+          "./access.js",
+          "./camera.js",
+          "./config.js",
+          "./dropclean.js",
+          "./geometry.js",
+          "./info.js",
+          "./leader.js",
+          "./modes.js",
+          "./progress.js",
+          "./signs.js",
+          "./standcache.js",
+          "./stands.js",
+          "./swing.js",
+          "./ui/hud.js",
+          "./undo.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "BlockPermutation",
+          "ItemStack",
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "airAt",
+          "attachSpots",
+          "buildGivesSupport",
+          "canHold",
+          "canReplace",
+          "clearOurs",
+          "contained",
+          "countIn",
+          "countItem",
+          "cropSoil",
+          "expectedPerm",
+          "flowLiquid",
+          "flowingOf",
+          "fullTip",
+          "handLocked",
+          "hasSupport",
+          "holdCreative",
+          "holdItem",
+          "holdStack",
+          "innerOf",
+          "isDecor",
+          "isLiquid",
+          "isOurs",
+          "isStore",
+          "layerSkip",
+          "liquidDepth",
+          "myBuildsNear",
+          "nearContainers",
+          "orientOf",
+          "outOfStock",
+          "permKey",
+          "placeGroup",
+          "placeSound",
+          "popSlot",
+          "refundOld",
+          "remember",
+          "sameOrient",
+          "saveUndoSpot",
+          "storeCells",
+          "storeOf",
+          "storesOfBuild",
+          "supportUp",
+          "takeIn",
+          "takeItem",
+          "tryPlace",
+          "undoSpot",
+          "wrongFacing"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "undo",
+          "camera",
+          "job",
+          "protect",
+          "stand",
+          "geometry",
+          "block",
+          "rotation",
+          "dimension",
+          "inventory",
+          "sound"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/progress.js",
+        "lines": 593,
+        "bytes": 19852,
+        "imports": [
+          "./access.js",
+          "./areas.js",
+          "./autobuild.js",
+          "./camera.js",
+          "./config.js",
+          "./geometry.js",
+          "./ghost/ghost.js",
+          "./jobs.js",
+          "./leader.js",
+          "./menu.js",
+          "./modes.js",
+          "./partbox.js",
+          "./placing.js",
+          "./standcache.js",
+          "./stands.js",
+          "./structures.js",
+          "./ui/hud.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [
+          "playerInteractWithEntity",
+          "playerPlaceBlock"
+        ],
+        "functions": [
+          "buildGrid",
+          "dropArea",
+          "holdArea",
+          "itemOf",
+          "jobStand",
+          "layerCells",
+          "markCube",
+          "markStyle",
+          "noteHandPlaced",
+          "notePlaced",
+          "progressText",
+          "setMarks",
+          "startClear",
+          "tappedStand"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "autobuild",
+          "camera",
+          "menu",
+          "job",
+          "area",
+          "stand",
+          "geometry",
+          "block",
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/report.js",
+        "lines": 191,
+        "bytes": 5674,
+        "imports": [
+          "./config.js",
+          "./geometry.js",
+          "./jobs.js",
+          "./leader.js",
+          "./menu.js",
+          "./placing.js",
+          "./progress.js",
+          "./stands.js",
+          "./ui/hud.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "addReport",
+          "allShown",
+          "clearReport",
+          "dropPlaced",
+          "getReport",
+          "openReport",
+          "reasonFor",
+          "refreshReasons",
+          "reportMissing",
+          "reportPlaced",
+          "setAllShown",
+          "teleportTo",
+          "toggleShow",
+          "tryAgain"
+        ],
+        "classes": [],
+        "features": [
+          "place",
+          "menu",
+          "job",
+          "stand",
+          "geometry",
+          "block",
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/rules.js",
+        "lines": 48,
+        "bytes": 1288,
+        "imports": [
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "allRules",
+          "isOperator",
+          "ruleLets",
+          "ruleOn",
+          "toggleRule"
+        ],
+        "classes": [],
+        "features": [
+          "place",
+          "build",
+          "block",
+          "permission"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/signs.js",
+        "lines": 42,
+        "bytes": 1247,
+        "imports": [
+          "./info.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system"
+        ],
+        "events": [],
+        "functions": [
+          "applySign",
+          "signRow",
+          "writeSide",
+          "writeSign"
+        ],
+        "classes": [],
+        "features": [
+          "build",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/swing.js",
+        "lines": 67,
+        "bytes": 1783,
+        "imports": [
+          "./camera.js",
+          "./placing.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system"
+        ],
+        "events": [],
+        "functions": [
+          "handReady",
+          "hotbarBump",
+          "itemAt",
+          "swingHand"
+        ],
+        "classes": [],
+        "features": [
+          "camera",
+          "job",
+          "inventory",
+          "animation"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/ui/hud.js",
+        "lines": 400,
+        "bytes": 15070,
+        "imports": [
+          "../camera.js",
+          "../config.js",
+          "../geometry.js",
+          "../leader.js",
+          "../menu.js",
+          "../modes.js",
+          "../placing.js",
+          "../progress.js",
+          "../standcache.js",
+          "./icons.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "animLive",
+          "binOf",
+          "cardLead",
+          "compassBins",
+          "counterRows",
+          "hudText",
+          "jobHot",
+          "placeItems",
+          "showPackCard",
+          "showToast",
+          "slotText",
+          "startToast",
+          "toastFrame",
+          "wrapDeg"
+        ],
+        "classes": [],
+        "features": [
+          "place",
+          "build",
+          "camera",
+          "menu",
+          "job",
+          "stand",
+          "geometry",
+          "block",
+          "rotation",
+          "sound"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/ui/iconmap.js",
+        "lines": 2,
+        "bytes": 33893,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/plus/ui/icons.js",
+        "lines": 10,
+        "bytes": 1463,
+        "imports": [
+          "./iconmap.js"
+        ],
+        "api_symbols": [],
+        "events": [],
+        "functions": [
+          "iconPath"
+        ],
+        "classes": [],
+        "features": [
+          "place",
+          "stand",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "Buildmatica Plus BP/scripts/sounds.js",
+        "lines": 3,
+        "bytes": 30899,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "place",
+          "stand",
+          "block",
+          "sound"
+        ],
+        "priority_score": 1
+      }
+    ],
+    "file_types": {
+      ".png": 1563,
+      ".json": 1482,
+      ".js": 40,
+      ".material": 1,
+      ".fsb": 2,
+      ".ogg": 4
+    },
+    "structures": []
+  },
+  {
+    "name": "House.Builder.Add-On.addon.mcaddon",
+    "sha256": "99b15b943d0c4a088ba1816f7cf179b5a6552264b777146096a9cc339f61a0ed",
+    "status": "analyzed",
+    "manifests": [
+      {
+        "path": "work/extracted/House.Builder.Add-On.addon/House Builder Add-On RP/manifest.json",
+        "header": {
+          "name": "pack.name",
+          "description": "pack.description",
+          "uuid": "a3fb18b9-66ff-45ea-96e6-c0a620f12da7",
+          "pack_scope": "world",
+          "version": "1.0.4",
+          "min_engine_version": "1.26.50"
+        },
+        "modules": [
+          {
+            "type": "resources",
+            "uuid": "3f9d4bd4-51b5-48c4-bc72-403384bfe981",
+            "version": "1.0.4"
+          }
+        ],
+        "dependencies": [
+          {
+            "uuid": "c4155428-5127-4889-8dc9-5a176d48212a",
+            "version": "1.0.4"
+          }
+        ]
+      },
+      {
+        "path": "work/extracted/House.Builder.Add-On.addon/House Builder Add-On BP/manifest.json",
+        "header": {
+          "name": "pack.name",
+          "description": "pack.description",
+          "uuid": "c4155428-5127-4889-8dc9-5a176d48212a",
+          "pack_scope": "world",
+          "version": "1.0.4",
+          "min_engine_version": "1.26.50"
+        },
+        "modules": [
+          {
+            "type": "data",
+            "uuid": "92387989-3da2-4ea3-9469-1d5117ca175e",
+            "version": "1.0.4"
+          },
+          {
+            "description": "Script resources",
+            "language": "javascript",
+            "type": "script",
+            "uuid": "dd070861-f516-40ad-8133-3f204b983b18",
+            "version": "1.0.1",
+            "entry": "scripts/ots/hotem/main.js"
+          }
+        ],
+        "dependencies": [
+          {
+            "uuid": "a3fb18b9-66ff-45ea-96e6-c0a620f12da7",
+            "version": "1.0.4"
+          },
+          {
+            "module_name": "@minecraft/server",
+            "version": "2.10.0"
+          },
+          {
+            "module_name": "@minecraft/server-ui",
+            "version": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "scripts": [
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/structures_registry.js",
+        "lines": 332,
+        "bytes": 41288,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "house"
+        ],
+        "priority_score": 3
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/main.js",
+        "lines": 391,
+        "bytes": 8858,
+        "imports": [
+          "./dev.js",
+          "./golem.js",
+          "./guidebook.js",
+          "./ots_commands.js",
+          "./ots_features.js",
+          "./ots_placer.js",
+          "./structures_registry.js",
+          "./village_tick_block.js"
+        ],
+        "api_symbols": [],
+        "events": [],
+        "functions": [
+          "getStructureFromSlot",
+          "loadStructurePayload"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "menu",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/matching_preset.js",
+        "lines": 30,
+        "bytes": 2971,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "house",
+          "preset"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_features.js",
+        "lines": 393,
+        "bytes": 17455,
+        "imports": [
+          "./main.js",
+          "./vanilla_blocks.js",
+          "./villager_preset.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "BlockPermutation",
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "_placeFloorStructureLoaded",
+          "_placeStructurePreviewLoaded",
+          "createPreviewPalette",
+          "getBlockType",
+          "placeFloorStructure",
+          "placeStructurePreview"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "job",
+          "protect",
+          "village",
+          "preset",
+          "block",
+          "rotation",
+          "dimension",
+          "preview"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_placer.js",
+        "lines": 3314,
+        "bytes": 132902,
+        "imports": [
+          "./main.js",
+          "./matching_preset.js",
+          "./ots_core",
+          "./ots_features",
+          "./ots_mega_house_tag.js",
+          "./ots_protect.js",
+          "./vanilla_blocks",
+          "@minecraft/server",
+          "@minecraft/server-ui"
+        ],
+        "api_symbols": [
+          "ActionFormData",
+          "BlockPermutation",
+          "ItemStack",
+          "MessageFormData",
+          "ModalFormData",
+          "system",
+          "world"
+        ],
+        "events": [
+          "entityDie",
+          "entityHitBlock",
+          "entityLoad",
+          "entitySpawn",
+          "explosion",
+          "itemUse",
+          "playerBreakBlock",
+          "playerButtonInput",
+          "playerInteractWithBlock",
+          "playerSpawn",
+          "scriptEventReceive",
+          "startup"
+        ],
+        "functions": [
+          "Handle_beforeOnPlayerPlace",
+          "Handle_onBreak",
+          "Handle_onEntityFallOn",
+          "Handle_onPlace",
+          "Handle_onPlayerBreak",
+          "Handle_onPlayerInteract",
+          "Handle_onRandomTick",
+          "Handle_onStepOn",
+          "Handle_onTick",
+          "StructureMenu",
+          "acquireBuildSlot",
+          "afterBuildFinish",
+          "applyRememberedMenu",
+          "beforePlaceBuilderTable",
+          "beforePlacePlotTable",
+          "canReplace",
+          "createTickingArea",
+          "debug_confirm_message",
+          "debug_message",
+          "displayGrid",
+          "emeraldParticle",
+          "findChickenVillager",
+          "fireworkTeleport",
+          "getConfigByBlock",
+          "getConfigByEntity",
+          "getSelectedStructure",
+          "hammerDestroyArea",
+          "handleAccept",
+          "handleBack",
+          "handleBuild",
+          "handleCancel",
+          "handleDone",
+          "handleSelect",
+          "isBuildFull",
+          "isHousePlotBuilding",
+          "loop",
+          "onBreakBuilderTable",
+          "onBreakPlotTable",
+          "onInteractBuilderTable",
+          "onInteractPlotTable",
+          "onPlaceBuilderTable",
+          "onPlacePlotTable",
+          "placeNextDecor",
+          "placeNextFloorPart",
+          "playMenuSound",
+          "playerControlsWithDelay",
+          "playerExitInteraction",
+          "playerInventoryCheck",
+          "protectDecorLots",
+          "randomInSphere",
+          "rejectBuildFull",
+          "releaseBuildSlot",
+          "rememberTableMenu",
+          "removePreviewVillagers",
+          "removeTickingArea",
+          "restoreHouseAndCleanup",
+          "restoreNextFloorPart",
+          "restoreTable",
+          "setCameraWhileLoad",
+          "spawnDecorModel",
+          "structureDelete",
+          "structureDirection",
+          "updateMatchingIcons",
+          "updateSlotCost",
+          "warningMessageProtect"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "camera",
+          "menu",
+          "area",
+          "protect",
+          "village",
+          "house",
+          "preset",
+          "block",
+          "rotation",
+          "dimension",
+          "inventory",
+          "preview",
+          "animation",
+          "sound",
+          "permission"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_protect.js",
+        "lines": 138,
+        "bytes": 4760,
+        "imports": [
+          "./main.js",
+          "./ots_core.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "clearProtectedVolumes",
+          "findProtectedVolumeAt",
+          "getStructureBoundingBox",
+          "isInsideVolume",
+          "loadProtectedVolumes",
+          "nextProtectedId",
+          "recordProtectedBuild",
+          "removeProtectedVolumeAtTable",
+          "removeProtectedVolumesByOwner",
+          "removeProtectedVolumesContaining",
+          "saveProtectedVolumes"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "build",
+          "protect",
+          "house",
+          "block",
+          "dimension"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/villager_preset.js",
+        "lines": 317,
+        "bytes": 56686,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "village",
+          "house",
+          "preset"
+        ],
+        "priority_score": 2
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/golem.js",
+        "lines": 128,
+        "bytes": 4196,
+        "imports": [
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "system",
+          "world"
+        ],
+        "events": [
+          "playerPlaceBlock"
+        ],
+        "functions": [
+          "addV",
+          "clearAndSpawn",
+          "handleLine",
+          "handleT",
+          "matchLine",
+          "matchT",
+          "scale"
+        ],
+        "classes": [],
+        "features": [
+          "place",
+          "job",
+          "village",
+          "block",
+          "dimension"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/guidebook.js",
+        "lines": 1166,
+        "bytes": 54566,
+        "imports": [
+          "./ots_protect.js",
+          "@minecraft/server",
+          "@minecraft/server-ui"
+        ],
+        "api_symbols": [
+          "ActionFormData",
+          "BlockPermutation",
+          "ItemStack",
+          "MessageFormData",
+          "ModalFormData",
+          "system",
+          "world"
+        ],
+        "events": [
+          "itemUse",
+          "playerSpawn"
+        ],
+        "functions": [
+          "createItem",
+          "populateItemLists"
+        ],
+        "classes": [
+          "FormBuilder",
+          "FormNavigation"
+        ],
+        "features": [
+          "structure",
+          "build",
+          "menu",
+          "protect",
+          "village",
+          "house",
+          "block",
+          "dimension",
+          "inventory",
+          "selection",
+          "preview",
+          "sound",
+          "permission"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_core.js",
+        "lines": 815,
+        "bytes": 34714,
+        "imports": [
+          "./main.js",
+          "./vanilla_blocks.js",
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "BlockPermutation",
+          "system",
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "_placeStructureLoaded",
+          "divideStructureIntoQuadrants",
+          "filterRunsByLayer",
+          "getPermFor",
+          "nextLayer",
+          "placeStructure",
+          "resolveWaterPerm",
+          "rotateCardinalDirection",
+          "rotateDirection16",
+          "rotatePillarAxis",
+          "rotatePoint",
+          "rotateStates"
+        ],
+        "classes": [],
+        "features": [
+          "structure",
+          "place",
+          "build",
+          "job",
+          "stand",
+          "village",
+          "block",
+          "rotation",
+          "animation"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_mega_house_tag.js",
+        "lines": 48,
+        "bytes": 1231,
+        "imports": [
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "world"
+        ],
+        "events": [],
+        "functions": [
+          "clearMegaHouse",
+          "getMegaHouse",
+          "getMegaHouseLocations",
+          "k",
+          "load",
+          "save",
+          "setMegaHouse"
+        ],
+        "classes": [],
+        "features": [
+          "house"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/consite_mega.js",
+        "lines": 99,
+        "bytes": 32958,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/consite_plot.js",
+        "lines": 37,
+        "bytes": 12556,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/consite_single.js",
+        "lines": 95,
+        "bytes": 28888,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_1.js",
+        "lines": 59,
+        "bytes": 9738,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_10.js",
+        "lines": 53,
+        "bytes": 8202,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_11.js",
+        "lines": 71,
+        "bytes": 13631,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_12.js",
+        "lines": 67,
+        "bytes": 22273,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_13.js",
+        "lines": 55,
+        "bytes": 9107,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_14.js",
+        "lines": 46,
+        "bytes": 6712,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_15.js",
+        "lines": 42,
+        "bytes": 5602,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_16.js",
+        "lines": 92,
+        "bytes": 23643,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_17.js",
+        "lines": 43,
+        "bytes": 6998,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_18.js",
+        "lines": 41,
+        "bytes": 6527,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_19.js",
+        "lines": 33,
+        "bytes": 5950,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_2.js",
+        "lines": 53,
+        "bytes": 8776,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_20.js",
+        "lines": 43,
+        "bytes": 13612,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_3.js",
+        "lines": 49,
+        "bytes": 8211,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_4.js",
+        "lines": 62,
+        "bytes": 16106,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_5.js",
+        "lines": 69,
+        "bytes": 15742,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_6.js",
+        "lines": 67,
+        "bytes": 15198,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_7.js",
+        "lines": 67,
+        "bytes": 13318,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_8.js",
+        "lines": 89,
+        "bytes": 27261,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/env_9.js",
+        "lines": 62,
+        "bytes": 9649,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_1.js",
+        "lines": 46,
+        "bytes": 5768,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_10.js",
+        "lines": 208,
+        "bytes": 39810,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_11.js",
+        "lines": 131,
+        "bytes": 26864,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_12.js",
+        "lines": 164,
+        "bytes": 34315,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_13.js",
+        "lines": 178,
+        "bytes": 33618,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_14.js",
+        "lines": 182,
+        "bytes": 39393,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_15.js",
+        "lines": 65,
+        "bytes": 12218,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_16.js",
+        "lines": 126,
+        "bytes": 19292,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_17.js",
+        "lines": 142,
+        "bytes": 25611,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_18.js",
+        "lines": 243,
+        "bytes": 47975,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_19.js",
+        "lines": 211,
+        "bytes": 35391,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_2.js",
+        "lines": 44,
+        "bytes": 5691,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_20.js",
+        "lines": 131,
+        "bytes": 24831,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_21.js",
+        "lines": 120,
+        "bytes": 25334,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_22.js",
+        "lines": 198,
+        "bytes": 38054,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_23.js",
+        "lines": 183,
+        "bytes": 37068,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_24.js",
+        "lines": 121,
+        "bytes": 27872,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_25.js",
+        "lines": 39,
+        "bytes": 7150,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_26.js",
+        "lines": 27,
+        "bytes": 5088,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_27.js",
+        "lines": 42,
+        "bytes": 8051,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_28.js",
+        "lines": 40,
+        "bytes": 7149,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_29.js",
+        "lines": 158,
+        "bytes": 27104,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_3.js",
+        "lines": 44,
+        "bytes": 5354,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_30.js",
+        "lines": 140,
+        "bytes": 24540,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_31.js",
+        "lines": 128,
+        "bytes": 21230,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_32.js",
+        "lines": 130,
+        "bytes": 21279,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_33.js",
+        "lines": 127,
+        "bytes": 21829,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_34.js",
+        "lines": 133,
+        "bytes": 28691,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_35.js",
+        "lines": 140,
+        "bytes": 26354,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_36.js",
+        "lines": 129,
+        "bytes": 24990,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_37.js",
+        "lines": 147,
+        "bytes": 24648,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_38.js",
+        "lines": 150,
+        "bytes": 26328,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_39.js",
+        "lines": 130,
+        "bytes": 21931,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_4.js",
+        "lines": 74,
+        "bytes": 9316,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_40.js",
+        "lines": 118,
+        "bytes": 21081,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_41.js",
+        "lines": 129,
+        "bytes": 28224,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_42.js",
+        "lines": 138,
+        "bytes": 27039,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_43.js",
+        "lines": 162,
+        "bytes": 30757,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_44.js",
+        "lines": 135,
+        "bytes": 26193,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_45.js",
+        "lines": 151,
+        "bytes": 26544,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_46.js",
+        "lines": 136,
+        "bytes": 24198,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_47.js",
+        "lines": 161,
+        "bytes": 26145,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_48.js",
+        "lines": 137,
+        "bytes": 22951,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_5.js",
+        "lines": 25,
+        "bytes": 2400,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_6.js",
+        "lines": 38,
+        "bytes": 4262,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_7.js",
+        "lines": 72,
+        "bytes": 11664,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_8.js",
+        "lines": 173,
+        "bytes": 32687,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/general_9.js",
+        "lines": 139,
+        "bytes": 27171,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_1.js",
+        "lines": 319,
+        "bytes": 75761,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_10.js",
+        "lines": 328,
+        "bytes": 81581,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_11.js",
+        "lines": 423,
+        "bytes": 107195,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_12.js",
+        "lines": 395,
+        "bytes": 101321,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_13.js",
+        "lines": 405,
+        "bytes": 102880,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_14.js",
+        "lines": 394,
+        "bytes": 101997,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_15.js",
+        "lines": 368,
+        "bytes": 95829,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_16.js",
+        "lines": 293,
+        "bytes": 66215,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_17.js",
+        "lines": 271,
+        "bytes": 66177,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_18.js",
+        "lines": 326,
+        "bytes": 69189,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_19.js",
+        "lines": 292,
+        "bytes": 66289,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_2.js",
+        "lines": 302,
+        "bytes": 69943,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_20.js",
+        "lines": 307,
+        "bytes": 66484,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_21.js",
+        "lines": 273,
+        "bytes": 65093,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_22.js",
+        "lines": 288,
+        "bytes": 64777,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_23.js",
+        "lines": 269,
+        "bytes": 61534,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_24.js",
+        "lines": 352,
+        "bytes": 89309,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_25.js",
+        "lines": 299,
+        "bytes": 73743,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_26.js",
+        "lines": 337,
+        "bytes": 75025,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_27.js",
+        "lines": 340,
+        "bytes": 74037,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_28.js",
+        "lines": 343,
+        "bytes": 82247,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_29.js",
+        "lines": 345,
+        "bytes": 80435,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_3.js",
+        "lines": 382,
+        "bytes": 94304,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_30.js",
+        "lines": 336,
+        "bytes": 82766,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_31.js",
+        "lines": 379,
+        "bytes": 84516,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_32.js",
+        "lines": 297,
+        "bytes": 72374,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_33.js",
+        "lines": 296,
+        "bytes": 67654,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_34.js",
+        "lines": 355,
+        "bytes": 79322,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_35.js",
+        "lines": 335,
+        "bytes": 75064,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_36.js",
+        "lines": 323,
+        "bytes": 64072,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_37.js",
+        "lines": 340,
+        "bytes": 73536,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_38.js",
+        "lines": 345,
+        "bytes": 73688,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_39.js",
+        "lines": 302,
+        "bytes": 62112,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_4.js",
+        "lines": 407,
+        "bytes": 101489,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_40.js",
+        "lines": 272,
+        "bytes": 62680,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_41.js",
+        "lines": 323,
+        "bytes": 72785,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_42.js",
+        "lines": 370,
+        "bytes": 82790,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_43.js",
+        "lines": 344,
+        "bytes": 82581,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_44.js",
+        "lines": 341,
+        "bytes": 75468,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_45.js",
+        "lines": 384,
+        "bytes": 89402,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_5.js",
+        "lines": 342,
+        "bytes": 89275,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_6.js",
+        "lines": 369,
+        "bytes": 94112,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_7.js",
+        "lines": 380,
+        "bytes": 94556,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_8.js",
+        "lines": 359,
+        "bytes": 80729,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/house_9.js",
+        "lines": 370,
+        "bytes": 88275,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_floor1.js",
+        "lines": 49,
+        "bytes": 17484,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_floor2.js",
+        "lines": 47,
+        "bytes": 16796,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_floor3.js",
+        "lines": 47,
+        "bytes": 16630,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_floor4.js",
+        "lines": 49,
+        "bytes": 17504,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_1.js",
+        "lines": 409,
+        "bytes": 108486,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_10.js",
+        "lines": 399,
+        "bytes": 117906,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_11.js",
+        "lines": 423,
+        "bytes": 109911,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_12.js",
+        "lines": 452,
+        "bytes": 123426,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_13.js",
+        "lines": 291,
+        "bytes": 83206,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_14.js",
+        "lines": 403,
+        "bytes": 118676,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_15.js",
+        "lines": 364,
+        "bytes": 94021,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_16.js",
+        "lines": 509,
+        "bytes": 140720,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_17.js",
+        "lines": 457,
+        "bytes": 143394,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_18.js",
+        "lines": 439,
+        "bytes": 123319,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_19.js",
+        "lines": 355,
+        "bytes": 112756,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_2.js",
+        "lines": 374,
+        "bytes": 97329,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_20.js",
+        "lines": 413,
+        "bytes": 111095,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_21.js",
+        "lines": 412,
+        "bytes": 111007,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_22.js",
+        "lines": 403,
+        "bytes": 103994,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_23.js",
+        "lines": 386,
+        "bytes": 93985,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_24.js",
+        "lines": 427,
+        "bytes": 107160,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_25.js",
+        "lines": 518,
+        "bytes": 151296,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_26.js",
+        "lines": 481,
+        "bytes": 148100,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_27.js",
+        "lines": 437,
+        "bytes": 131662,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_3.js",
+        "lines": 416,
+        "bytes": 104572,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_4.js",
+        "lines": 442,
+        "bytes": 131770,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_5.js",
+        "lines": 479,
+        "bytes": 126123,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_6.js",
+        "lines": 452,
+        "bytes": 122843,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_7.js",
+        "lines": 459,
+        "bytes": 134750,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_8.js",
+        "lines": 454,
+        "bytes": 132445,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/mega_house_9.js",
+        "lines": 489,
+        "bytes": 143297,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "house",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_decor_1.js",
+        "lines": 45,
+        "bytes": 7008,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_decor_2.js",
+        "lines": 16,
+        "bytes": 3137,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_decor_3.js",
+        "lines": 61,
+        "bytes": 15896,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_decor_4.js",
+        "lines": 19,
+        "bytes": 3865,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_decor_5.js",
+        "lines": 24,
+        "bytes": 5017,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_decor_6.js",
+        "lines": 62,
+        "bytes": 13509,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_floor.js",
+        "lines": 38,
+        "bytes": 12758,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "block",
+          "preview"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_g_1.js",
+        "lines": 10,
+        "bytes": 506,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_g_2.js",
+        "lines": 169,
+        "bytes": 59789,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_g_3.js",
+        "lines": 117,
+        "bytes": 40340,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_g_4.js",
+        "lines": 139,
+        "bytes": 58568,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_g_5.js",
+        "lines": 117,
+        "bytes": 48730,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_g_6.js",
+        "lines": 171,
+        "bytes": 79953,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_10_1.js",
+        "lines": 183,
+        "bytes": 44333,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_10_2.js",
+        "lines": 178,
+        "bytes": 39128,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_10_3.js",
+        "lines": 261,
+        "bytes": 61868,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_10_4.js",
+        "lines": 230,
+        "bytes": 49699,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_10_5.js",
+        "lines": 107,
+        "bytes": 25450,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_10_6.js",
+        "lines": 228,
+        "bytes": 50195,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_11_1.js",
+        "lines": 205,
+        "bytes": 47218,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_11_2.js",
+        "lines": 184,
+        "bytes": 40873,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_11_3.js",
+        "lines": 257,
+        "bytes": 56382,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_11_4.js",
+        "lines": 233,
+        "bytes": 55390,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_11_5.js",
+        "lines": 121,
+        "bytes": 24654,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_11_6.js",
+        "lines": 212,
+        "bytes": 48052,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_12_1.js",
+        "lines": 167,
+        "bytes": 39503,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_12_2.js",
+        "lines": 249,
+        "bytes": 55977,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_12_3.js",
+        "lines": 180,
+        "bytes": 42958,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_12_4.js",
+        "lines": 228,
+        "bytes": 52499,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_12_5.js",
+        "lines": 107,
+        "bytes": 24668,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_12_6.js",
+        "lines": 237,
+        "bytes": 55899,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_13_1.js",
+        "lines": 208,
+        "bytes": 48276,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_13_2.js",
+        "lines": 259,
+        "bytes": 54832,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_13_3.js",
+        "lines": 184,
+        "bytes": 40899,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_13_4.js",
+        "lines": 226,
+        "bytes": 57724,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_13_5.js",
+        "lines": 189,
+        "bytes": 34844,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_13_6.js",
+        "lines": 170,
+        "bytes": 45933,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_14_1.js",
+        "lines": 231,
+        "bytes": 48134,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_14_2.js",
+        "lines": 302,
+        "bytes": 65688,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_14_3.js",
+        "lines": 184,
+        "bytes": 43741,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_14_4.js",
+        "lines": 197,
+        "bytes": 48987,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_14_5.js",
+        "lines": 230,
+        "bytes": 63177,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_14_6.js",
+        "lines": 192,
+        "bytes": 43062,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_15_1.js",
+        "lines": 288,
+        "bytes": 60282,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_15_2.js",
+        "lines": 186,
+        "bytes": 42037,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_15_3.js",
+        "lines": 209,
+        "bytes": 46458,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_15_4.js",
+        "lines": 288,
+        "bytes": 63206,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_15_5.js",
+        "lines": 162,
+        "bytes": 45236,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_15_6.js",
+        "lines": 305,
+        "bytes": 63601,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_16_1.js",
+        "lines": 252,
+        "bytes": 55352,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_16_2.js",
+        "lines": 190,
+        "bytes": 41994,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_16_3.js",
+        "lines": 154,
+        "bytes": 35320,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_16_4.js",
+        "lines": 249,
+        "bytes": 51819,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_16_5.js",
+        "lines": 135,
+        "bytes": 37999,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_16_6.js",
+        "lines": 234,
+        "bytes": 49151,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_17_1.js",
+        "lines": 196,
+        "bytes": 40480,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_17_2.js",
+        "lines": 262,
+        "bytes": 63437,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_17_3.js",
+        "lines": 185,
+        "bytes": 40431,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_17_4.js",
+        "lines": 183,
+        "bytes": 52255,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_17_5.js",
+        "lines": 93,
+        "bytes": 23463,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_17_6.js",
+        "lines": 248,
+        "bytes": 55700,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_18_1.js",
+        "lines": 175,
+        "bytes": 39085,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_18_2.js",
+        "lines": 261,
+        "bytes": 59236,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_18_3.js",
+        "lines": 169,
+        "bytes": 39279,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_18_4.js",
+        "lines": 178,
+        "bytes": 49779,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_18_5.js",
+        "lines": 124,
+        "bytes": 33025,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_18_6.js",
+        "lines": 247,
+        "bytes": 54195,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_19_1.js",
+        "lines": 169,
+        "bytes": 41923,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_19_2.js",
+        "lines": 213,
+        "bytes": 46754,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_19_3.js",
+        "lines": 200,
+        "bytes": 43495,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_19_4.js",
+        "lines": 220,
+        "bytes": 53366,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_19_5.js",
+        "lines": 91,
+        "bytes": 27261,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_19_6.js",
+        "lines": 260,
+        "bytes": 56558,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_1_1.js",
+        "lines": 263,
+        "bytes": 59634,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_1_2.js",
+        "lines": 168,
+        "bytes": 41992,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_1_3.js",
+        "lines": 224,
+        "bytes": 50747,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_1_4.js",
+        "lines": 187,
+        "bytes": 42895,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_1_5.js",
+        "lines": 164,
+        "bytes": 38654,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_1_6.js",
+        "lines": 214,
+        "bytes": 48405,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_20_1.js",
+        "lines": 182,
+        "bytes": 37919,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_20_2.js",
+        "lines": 277,
+        "bytes": 58722,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_20_3.js",
+        "lines": 178,
+        "bytes": 42143,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_20_4.js",
+        "lines": 167,
+        "bytes": 44847,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_20_5.js",
+        "lines": 75,
+        "bytes": 18815,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_20_6.js",
+        "lines": 241,
+        "bytes": 55886,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_21_1.js",
+        "lines": 152,
+        "bytes": 35187,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_21_2.js",
+        "lines": 277,
+        "bytes": 55827,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_21_3.js",
+        "lines": 192,
+        "bytes": 39608,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_21_4.js",
+        "lines": 217,
+        "bytes": 47368,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_21_5.js",
+        "lines": 62,
+        "bytes": 19829,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_21_6.js",
+        "lines": 181,
+        "bytes": 44363,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_22_1.js",
+        "lines": 196,
+        "bytes": 36571,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_22_2.js",
+        "lines": 186,
+        "bytes": 42306,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_22_3.js",
+        "lines": 258,
+        "bytes": 48560,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_22_4.js",
+        "lines": 225,
+        "bytes": 45302,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_22_5.js",
+        "lines": 102,
+        "bytes": 27958,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_22_6.js",
+        "lines": 145,
+        "bytes": 27367,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_23_1.js",
+        "lines": 142,
+        "bytes": 33470,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_23_2.js",
+        "lines": 202,
+        "bytes": 42394,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_23_3.js",
+        "lines": 207,
+        "bytes": 42324,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_23_4.js",
+        "lines": 229,
+        "bytes": 43495,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_23_5.js",
+        "lines": 112,
+        "bytes": 29887,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_23_6.js",
+        "lines": 192,
+        "bytes": 38255,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_24_1.js",
+        "lines": 211,
+        "bytes": 40935,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_24_2.js",
+        "lines": 214,
+        "bytes": 46664,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_24_3.js",
+        "lines": 212,
+        "bytes": 45480,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_24_4.js",
+        "lines": 179,
+        "bytes": 37413,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_24_5.js",
+        "lines": 49,
+        "bytes": 19039,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_24_6.js",
+        "lines": 204,
+        "bytes": 43450,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_25_1.js",
+        "lines": 179,
+        "bytes": 36052,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_25_2.js",
+        "lines": 299,
+        "bytes": 68053,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_25_3.js",
+        "lines": 181,
+        "bytes": 40236,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_25_4.js",
+        "lines": 262,
+        "bytes": 51899,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_25_5.js",
+        "lines": 103,
+        "bytes": 26955,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_25_6.js",
+        "lines": 204,
+        "bytes": 52376,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_26_1.js",
+        "lines": 198,
+        "bytes": 46466,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_26_2.js",
+        "lines": 276,
+        "bytes": 62797,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_26_3.js",
+        "lines": 228,
+        "bytes": 51295,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_26_4.js",
+        "lines": 265,
+        "bytes": 69640,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_26_5.js",
+        "lines": 122,
+        "bytes": 33811,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_26_6.js",
+        "lines": 315,
+        "bytes": 70531,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_27_1.js",
+        "lines": 215,
+        "bytes": 43216,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_27_2.js",
+        "lines": 283,
+        "bytes": 67040,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_27_3.js",
+        "lines": 164,
+        "bytes": 37713,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_27_4.js",
+        "lines": 206,
+        "bytes": 50571,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_27_5.js",
+        "lines": 103,
+        "bytes": 27540,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_27_6.js",
+        "lines": 261,
+        "bytes": 60640,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_2_1.js",
+        "lines": 220,
+        "bytes": 48206,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_2_2.js",
+        "lines": 214,
+        "bytes": 48404,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_2_3.js",
+        "lines": 247,
+        "bytes": 60295,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_2_4.js",
+        "lines": 144,
+        "bytes": 32369,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_2_5.js",
+        "lines": 137,
+        "bytes": 32965,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_2_6.js",
+        "lines": 259,
+        "bytes": 58033,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_3_1.js",
+        "lines": 268,
+        "bytes": 55996,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_3_2.js",
+        "lines": 214,
+        "bytes": 49393,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_3_3.js",
+        "lines": 258,
+        "bytes": 55957,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_3_4.js",
+        "lines": 203,
+        "bytes": 43430,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_3_5.js",
+        "lines": 99,
+        "bytes": 27171,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_3_6.js",
+        "lines": 273,
+        "bytes": 62196,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_4_1.js",
+        "lines": 177,
+        "bytes": 41266,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_4_2.js",
+        "lines": 170,
+        "bytes": 33596,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_4_3.js",
+        "lines": 292,
+        "bytes": 71313,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_4_4.js",
+        "lines": 240,
+        "bytes": 59752,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_4_5.js",
+        "lines": 135,
+        "bytes": 27603,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_4_6.js",
+        "lines": 211,
+        "bytes": 53333,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_5_1.js",
+        "lines": 191,
+        "bytes": 41000,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_5_2.js",
+        "lines": 211,
+        "bytes": 54894,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_5_3.js",
+        "lines": 326,
+        "bytes": 72679,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_5_4.js",
+        "lines": 248,
+        "bytes": 54360,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_5_5.js",
+        "lines": 140,
+        "bytes": 29219,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_5_6.js",
+        "lines": 185,
+        "bytes": 44651,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_6_1.js",
+        "lines": 136,
+        "bytes": 32024,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_6_2.js",
+        "lines": 271,
+        "bytes": 59672,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_6_3.js",
+        "lines": 201,
+        "bytes": 45038,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_6_4.js",
+        "lines": 169,
+        "bytes": 45412,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_6_5.js",
+        "lines": 218,
+        "bytes": 46864,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_6_6.js",
+        "lines": 253,
+        "bytes": 52845,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_7_1.js",
+        "lines": 210,
+        "bytes": 44691,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_7_2.js",
+        "lines": 149,
+        "bytes": 29389,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_7_3.js",
+        "lines": 277,
+        "bytes": 67784,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_7_4.js",
+        "lines": 299,
+        "bytes": 67166,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_7_5.js",
+        "lines": 182,
+        "bytes": 45383,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_7_6.js",
+        "lines": 247,
+        "bytes": 60692,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_8_1.js",
+        "lines": 205,
+        "bytes": 41773,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_8_2.js",
+        "lines": 255,
+        "bytes": 58361,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_8_3.js",
+        "lines": 295,
+        "bytes": 73446,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_8_4.js",
+        "lines": 295,
+        "bytes": 64109,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_8_5.js",
+        "lines": 127,
+        "bytes": 28527,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_8_6.js",
+        "lines": 203,
+        "bytes": 46741,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_9_1.js",
+        "lines": 207,
+        "bytes": 40934,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_9_2.js",
+        "lines": 219,
+        "bytes": 49132,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_9_3.js",
+        "lines": 186,
+        "bytes": 44357,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_9_4.js",
+        "lines": 239,
+        "bytes": 55605,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_9_5.js",
+        "lines": 177,
+        "bytes": 41232,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/ots_str/plot_h_9_6.js",
+        "lines": 312,
+        "bytes": 70259,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "village",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/vanilla_blocks.js",
+        "lines": 548,
+        "bytes": 28535,
+        "imports": [],
+        "api_symbols": [],
+        "events": [],
+        "functions": [],
+        "classes": [],
+        "features": [
+          "structure",
+          "stand",
+          "block"
+        ],
+        "priority_score": 1
+      },
+      {
+        "path": "House Builder Add-On BP/scripts/ots/hotem/village_tick_block.js",
+        "lines": 147,
+        "bytes": 5912,
+        "imports": [
+          "@minecraft/server"
+        ],
+        "api_symbols": [
+          "BlockPermutation",
+          "system",
+          "world"
+        ],
+        "events": [
+          "startup"
+        ],
+        "functions": [
+          "fillContainerFromLoot",
+          "lootTriggerComponent"
+        ],
+        "classes": [],
+        "features": [
+          "place",
+          "village",
+          "house",
+          "block",
+          "rotation",
+          "dimension",
+          "inventory"
+        ],
+        "priority_score": 1
+      }
+    ],
+    "file_types": {
+      ".png": 510,
+      ".json": 718,
+      ".lang": 18,
+      ".js": 335,
+      ".mcstructure": 85,
+      ".material": 1,
+      ".ogg": 35,
+      ".tga": 4
+    },
+    "structures": [
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_nor_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_azalea_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_l_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_fix_6.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_ran_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_str_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_end_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_fix_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_fix_5.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_end_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_5.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_end_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_ran_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_cor_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_str_s_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_azalea_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_ran_5.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_end_5.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_fix_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_main.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_7.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_l_8.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_str_l_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_nor_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_right_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_ran_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_14.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_ran_6.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_l_7.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_side_str.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_copper_golem.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_6.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_fix_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_end_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_left_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_fix_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_5.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_fix_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_l_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_azalea_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_str_l_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_start_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_str_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_fix_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_6.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_left_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_str_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_6.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_fix_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_iron_golem_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_l_6.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_13.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_str_l_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_fix_6.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_9.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_fix_5.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_base_main_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_l_5.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_ran_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_str_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_12.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_cor_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_azalea_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_10.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_nor_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_m_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_villager_fix_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_3.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_wall_right_2.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_8.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_l_1.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_s_11.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_building_l_4.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_tree_5.mcstructure",
+      "House Builder Add-On BP/structures/ots_hotem/village_road_str_l_1.mcstructure"
+    ]
+  }
+]
