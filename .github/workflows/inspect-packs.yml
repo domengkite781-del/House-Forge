@@ -1,5 +1,5 @@
 
-name: Inspect HouseForge Add-ons
+name: HouseForge Technical Inspection
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Download original add-ons
@@ -29,79 +29,88 @@ jobs:
             --dir incoming \
             --pattern "*.mcaddon"
 
-      - name: Extract and inspect safely
+      - name: Extract and analyze packs
         run: |
           python3 - <<'PY'
-          import pathlib, zipfile, json, hashlib, shutil
+          import pathlib
+          import zipfile
+          import json
+          import hashlib
+          import shutil
+          import re
           from collections import Counter
 
-          source = pathlib.Path("incoming")
-          output = pathlib.Path("work/extracted")
-          reports = pathlib.Path("work/report")
-          output.mkdir(parents=True, exist_ok=True)
-          reports.mkdir(parents=True, exist_ok=True)
+          incoming = pathlib.Path("incoming")
+          root = pathlib.Path("work/extracted")
+          report_dir = pathlib.Path("work/report")
+          root.mkdir(parents=True, exist_ok=True)
+          report_dir.mkdir(parents=True, exist_ok=True)
 
           MAX_ENTRIES = 50000
           MAX_SIZE = 1024 * 1024 * 1024
-          entries = 0
+          entry_count = 0
           total_size = 0
-          results = []
 
-          def extract_safe(zf, destination):
-              global entries, total_size
-              entries += len(zf.infolist())
-              if entries > MAX_ENTRIES:
-                  raise ValueError("Too many archive entries")
+          def safe_extract(archive, destination):
+              global entry_count, total_size
 
-              for info in zf.infolist():
-                  p = pathlib.PurePosixPath(info.filename)
-                  if p.is_absolute() or ".." in p.parts:
+              for info in archive.infolist():
+                  entry_count += 1
+                  if entry_count > MAX_ENTRIES:
+                      raise ValueError("Archive entry limit exceeded")
+
+                  path = pathlib.PurePosixPath(info.filename)
+                  if path.is_absolute() or ".." in path.parts:
                       raise ValueError("Unsafe archive path")
+
                   total_size += info.file_size
                   if total_size > MAX_SIZE:
-                      raise ValueError("Archive size limit exceeded")
+                      raise ValueError("Uncompressed size limit exceeded")
 
-                  target = destination.joinpath(*p.parts)
+                  target = destination.joinpath(*path.parts)
+
                   if info.is_dir():
                       target.mkdir(parents=True, exist_ok=True)
                   else:
                       target.parent.mkdir(parents=True, exist_ok=True)
-                      with zf.open(info) as src, target.open("wb") as dst:
+                      with archive.open(info) as src, target.open("wb") as dst:
                           shutil.copyfileobj(src, dst)
 
-          for addon in sorted(source.glob("*.mcaddon")):
-              folder = output / addon.stem
+          def extract_nested(folder):
+              for pack in list(folder.rglob("*.mcpack")):
+                  destination = pack.parent / (pack.stem + "_extracted")
+                  destination.mkdir(parents=True, exist_ok=True)
+                  with zipfile.ZipFile(pack) as archive:
+                      safe_extract(archive, destination)
+
+          assets = []
+
+          for addon in sorted(incoming.glob("*.mcaddon")):
+              folder = root / addon.stem
               folder.mkdir(parents=True, exist_ok=True)
 
               item = {
-                  "filename": addon.name,
+                  "name": addon.name,
                   "sha256": hashlib.sha256(addon.read_bytes()).hexdigest(),
-                  "status": "pending",
-                  "manifests": []
+                  "status": "failed",
+                  "manifests": [],
+                  "scripts": []
               }
 
               try:
                   with zipfile.ZipFile(addon) as archive:
-                      extract_safe(archive, folder)
+                      safe_extract(archive, folder)
 
-                  for pack in list(folder.rglob("*.mcpack")):
-                      dest = pack.parent / (pack.stem + "_extracted")
-                      dest.mkdir(parents=True, exist_ok=True)
-                      with zipfile.ZipFile(pack) as archive:
-                          extract_safe(archive, dest)
+                  extract_nested(folder)
 
                   for manifest in folder.rglob("manifest.json"):
                       try:
                           data = json.loads(
                               manifest.read_text(encoding="utf-8")
                           )
-                          header = data.get("header", {})
                           item["manifests"].append({
                               "path": str(manifest.relative_to(folder)),
-                              "name": header.get("name"),
-                              "uuid": header.get("uuid"),
-                              "version": header.get("version"),
-                              "min_engine_version": header.get("min_engine_version"),
+                              "header": data.get("header", {}),
                               "modules": data.get("modules", []),
                               "dependencies": data.get("dependencies", [])
                           })
@@ -111,68 +120,203 @@ jobs:
                               "error": str(error)
                           })
 
-                  files = [p for p in folder.rglob("*") if p.is_file()]
-                  item["file_count"] = len(files)
-                  item["file_types"] = dict(Counter(
-                      p.suffix.lower() or "[no extension]" for p in files
-                  ))
-                  item["key_paths"] = [
-                      str(p.relative_to(folder)) for p in files
-                      if p.name.lower() == "manifest.json"
-                      or p.suffix.lower() in {".js", ".ts", ".mcstructure"}
-                  ][:1000]
-                  item["status"] = "extracted"
+                  for script in folder.rglob("*.js"):
+                      try:
+                          source = script.read_text(
+                              encoding="utf-8", errors="replace"
+                          )
+                      except Exception:
+                          continue
+
+                      relative = str(script.relative_to(folder))
+
+                      imports = sorted(set(re.findall(
+                          r"""(?:import\s+(?:.*?\s+from\s+)?|require\s*\()[
+                          '"]([^'"]+)['"]""",
+                          source,
+                          re.VERBOSE
+                      )))
+
+                      api_symbols = sorted(set(re.findall(
+                          r"\b(?:world|system|BlockPermutation|ItemStack|"
+                          r"EntityComponentTypes|BlockComponentTypes|"
+                          r"ActionFormData|ModalFormData|MessageFormData)\b",
+                          source
+                      )))
+
+                      event_names = sorted(set(re.findall(
+                          r"\b(?:beforeEvents|afterEvents)\."
+                          r"([A-Za-z_$][\w$]*)",
+                          source
+                      )))
+
+                      function_names = sorted(set(re.findall(
+                          r"\bfunction\s+([A-Za-z_$][\w$]*)\s*\(",
+                          source
+                      )))
+
+                      class_names = sorted(set(re.findall(
+                          r"\bclass\s+([A-Za-z_$][\w$]*)",
+                          source
+                      )))
+
+                      feature_terms = [
+                          "structure", "place", "build", "undo",
+                          "autobuild", "camera", "menu", "job",
+                          "area", "protect", "stand", "blueprint",
+                          "village", "house", "preset", "geometry",
+                          "block", "rotation", "dimension"
+                      ]
+
+                      lower = source.lower()
+                      features = [
+                          term for term in feature_terms
+                          if term in lower
+                      ]
+
+                      item["scripts"].append({
+                          "path": relative,
+                          "lines": source.count("\n") + 1,
+                          "bytes": len(source.encode("utf-8")),
+                          "imports": imports,
+                          "api_symbols": api_symbols,
+                          "events": event_names,
+                          "functions": function_names[:150],
+                          "classes": class_names,
+                          "feature_keywords": features
+                      })
+
+                  item["scripts"].sort(key=lambda x: x["path"])
+                  item["status"] = "analyzed"
 
               except Exception as error:
-                  item["status"] = "failed"
                   item["error"] = str(error)
 
-              results.append(item)
+              assets.append(item)
 
-          report = {
-              "note": "Only metadata and file paths are retained. Original pack contents stay in temporary runner storage.",
-              "assets": results
-          }
+          # Build a technical report without including original source.
+          lines = [
+              "# CART3R HOUSEFORGE — Technical Inspection",
+              "",
+              "This report contains extracted metadata and code-analysis "
+              "summaries only. Original JavaScript source is not uploaded.",
+              "",
+              "## Overview",
+              ""
+          ]
 
-          (reports / "pack-inventory.json").write_text(
-              json.dumps(report, indent=2), encoding="utf-8"
-          )
+          for asset in assets:
+              scripts = asset.get("scripts", [])
+              all_imports = sorted({
+                  value for script in scripts
+                  for value in script["imports"]
+              })
+              all_events = sorted({
+                  value for script in scripts
+                  for value in script["events"]
+              })
+              all_apis = sorted({
+                  value for script in scripts
+                  for value in script["api_symbols"]
+              })
 
-          lines = ["# HouseForge Pack Inventory", ""]
-          for item in results:
               lines += [
-                  "## " + item["filename"],
+                  "### " + asset["name"],
                   "",
-                  "- Status: " + item["status"],
-                  "- SHA-256: " + item["sha256"],
-                  "- File count: " + str(item.get("file_count", 0)),
-                  "- File types: " + json.dumps(item.get("file_types", {})),
+                  "- Status: " + asset["status"],
+                  "- SHA-256: `" + asset["sha256"] + "`",
+                  "- JavaScript files analyzed: " + str(len(scripts)),
+                  "- Total JavaScript lines: " + str(sum(
+                      script["lines"] for script in scripts
+                  )),
+                  "- Imports: " + (
+                      ", ".join("`" + x + "`" for x in all_imports)
+                      or "None detected"
+                  ),
+                  "- Minecraft API symbols: " + (
+                      ", ".join("`" + x + "`" for x in all_apis)
+                      or "None detected"
+                  ),
+                  "- Event subscriptions: " + (
+                      ", ".join("`" + x + "`" for x in all_events)
+                      or "None detected"
+                  ),
+                  "",
+                  "#### Manifests",
                   ""
               ]
-              for manifest in item["manifests"]:
+
+              for manifest in asset.get("manifests", []):
                   lines += [
-                      "### Manifest: " + manifest["path"],
-                      "- Name: " + str(manifest.get("name")),
-                      "- UUID: " + str(manifest.get("uuid")),
-                      "- Version: " + str(manifest.get("version")),
-                      "- Minimum engine: " + str(manifest.get("min_engine_version")),
-                      "- Modules: " + json.dumps(manifest.get("modules", [])),
-                      "- Dependencies: " + json.dumps(manifest.get("dependencies", [])),
+                      "- Path: `" + manifest["path"] + "`",
+                      "- Header: `" + json.dumps(
+                          manifest.get("header", {}),
+                          ensure_ascii=False
+                      ) + "`",
+                      "- Modules: `" + json.dumps(
+                          manifest.get("modules", []),
+                          ensure_ascii=False
+                      ) + "`",
+                      "- Dependencies: `" + json.dumps(
+                          manifest.get("dependencies", []),
+                          ensure_ascii=False
+                      ) + "`",
                       ""
                   ]
-              lines += ["### Key paths"]
-              lines += ["- `" + p + "`" for p in item.get("key_paths", [])]
-              lines += [""]
 
-          (reports / "pack-inventory.md").write_text(
+              lines += ["#### Script inventory", ""]
+
+              for script in scripts:
+                  lines += [
+                      "**" + script["path"] + "**",
+                      "- Lines: " + str(script["lines"]),
+                      "- Imports: " + (
+                          ", ".join("`" + x + "`"
+                                    for x in script["imports"])
+                          or "None detected"
+                      ),
+                      "- Events: " + (
+                          ", ".join("`" + x + "`"
+                                    for x in script["events"])
+                          or "None detected"
+                      ),
+                      "- API symbols: " + (
+                          ", ".join("`" + x + "`"
+                                    for x in script["api_symbols"])
+                          or "None detected"
+                      ),
+                      "- Classes: " + (
+                          ", ".join("`" + x + "`"
+                                    for x in script["classes"])
+                          or "None detected"
+                      ),
+                      "- Functions: " + (
+                          ", ".join("`" + x + "`"
+                                    for x in script["functions"])
+                          or "None detected"
+                      ),
+                      "- Feature keywords: " + ", ".join(
+                          script["feature_keywords"]
+                      ),
+                      ""
+                  ]
+
+          (report_dir / "technical-analysis.md").write_text(
               "\n".join(lines), encoding="utf-8"
           )
+
+          (report_dir / "technical-analysis.json").write_text(
+              json.dumps(assets, indent=2, ensure_ascii=False),
+              encoding="utf-8"
+          )
+
           print("\n".join(lines))
           PY
 
-      - name: Upload inventory report
+      - name: Upload technical report
         uses: actions/upload-artifact@v4
         with:
-          name: houseforge-pack-inventory
+          name: houseforge-technical-analysis
           path: work/report/
           retention-days: 3
+          
