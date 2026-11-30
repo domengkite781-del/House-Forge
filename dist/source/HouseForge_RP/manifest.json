@@ -1,0 +1,47 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "CART3R HouseForge Fusion Resources",
+    "description": "HouseForge resource pack",
+    "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120002",
+    "version": [
+      0,
+      2,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120004",
+      "version": [
+        0,
+        2,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a3fb18b9-66ff-45ea-96e6-c0a620f12da7",
+      "version": [
+        1,
+        0,
+        4
+      ]
+    },
+    {
+      "uuid": "21fc82eb-aa77-4ab8-984e-8fc20148583d",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

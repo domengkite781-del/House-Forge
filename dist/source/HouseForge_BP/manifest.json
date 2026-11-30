@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "CART3R HouseForge Fusion",
+    "description": "HouseForge launcher for House Builder and Buildmatica Plus",
+    "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120001",
+    "version": [
+      0,
+      2,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120003",
+      "version": [
+        0,
+        2,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.1.0"
+    },
+    {
+      "uuid": "c4155428-5127-4889-8dc9-5a176d48212a",
+      "version": [
+        1,
+        0,
+        4
+      ]
+    },
+    {
+      "uuid": "c1693ea4-6e34-4ef8-9c22-1b0fb1b751d9",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "uuid": "b8c9d210-1f31-4d66-9b42-3b9a0a120002",
+      "version": [
+        0,
+        2,
+        0
+      ]
+    }
+  ]
+}
