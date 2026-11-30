@@ -1,0 +1,531 @@
+
+name: HouseForge Ultimate - Integration Stage 1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install json5 pillow
+
+      - name: Download original authorized packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+
+          gh release download V.1.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "House.Builder.Add-On.addon.mcaddon" \
+            --dir incoming
+
+          gh release download V.1.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "Buildmatica_Plus.mcaddon" \
+            --dir incoming
+
+          test -s incoming/House.Builder.Add-On.addon.mcaddon
+          test -s incoming/Buildmatica_Plus.mcaddon
+
+      - name: Extract original packs
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+          import io
+          import zipfile
+
+          output = Path("source-review")
+          output.mkdir(exist_ok=True)
+
+          def safe_extract(zf, dest):
+              dest.mkdir(parents=True, exist_ok=True)
+              base = dest.resolve()
+
+              for info in zf.infolist():
+                  target = (dest / info.filename).resolve()
+                  if target != base and base not in target.parents:
+                      raise RuntimeError("Unsafe archive path: " + info.filename)
+
+              zf.extractall(dest)
+
+          def extract_addon(archive, prefix):
+              roots = []
+
+              with zipfile.ZipFile(archive) as outer:
+                  for info in outer.infolist():
+                      if info.is_dir():
+                          continue
+
+                      if info.filename.lower().endswith((".mcpack", ".zip")):
+                          try:
+                              nested = zipfile.ZipFile(
+                                  io.BytesIO(outer.read(info.filename))
+                              )
+                          except zipfile.BadZipFile:
+                              continue
+
+                          target = output / prefix / Path(info.filename).stem
+                          safe_extract(nested, target)
+                          roots.append(target)
+
+                  if not roots and any(
+                      x.filename.endswith("manifest.json")
+                      for x in outer.infolist()
+                  ):
+                      target = output / prefix / "direct"
+                      safe_extract(outer, target)
+                      roots.append(target)
+
+              if not roots:
+                  raise RuntimeError("No packs extracted: " + str(archive))
+
+              return roots
+
+          extract_addon(
+              Path("incoming/House.Builder.Add-On.addon.mcaddon"),
+              "HouseBuilder"
+          )
+          extract_addon(
+              Path("incoming/Buildmatica_Plus.mcaddon"),
+              "BuildmaticaPlus"
+          )
+          PY
+
+      - name: Merge source packs and generate HouseForge icon
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          import json5
+          import shutil
+          import uuid
+          from PIL import Image, ImageDraw
+
+          root = Path("source-review")
+
+          hb_bp = root / "HouseBuilder/direct/House Builder Add-On BP"
+          hb_rp = root / "HouseBuilder/direct/House Builder Add-On RP"
+          bm_bp = root / "BuildmaticaPlus/direct/Buildmatica Plus BP"
+          bm_rp = root / "BuildmaticaPlus/direct/Buildmatica Plus RP"
+
+          for path in (hb_bp, hb_rp, bm_bp, bm_rp):
+              if not (path / "manifest.json").is_file():
+                  raise RuntimeError("Missing source pack: " + str(path))
+
+          out = Path("HouseForge-Integration")
+          bp = out / "HouseForge Ultimate BP"
+          rp = out / "HouseForge Ultimate RP"
+
+          if out.exists():
+              shutil.rmtree(out)
+
+          bp.mkdir(parents=True)
+          rp.mkdir(parents=True)
+
+          def merge_object(target, incoming, label):
+              for key, value in incoming.items():
+                  if key not in target:
+                      target[key] = value
+                  elif target[key] != value:
+                      raise RuntimeError(
+                          f"Conflicting {label} key: {key}"
+                      )
+
+          def merge_special(path, first, second):
+              if path == "materials/entity.material":
+                  a = json5.loads(first.read_text(encoding="utf-8-sig"))
+                  b = json5.loads(second.read_text(encoding="utf-8-sig"))
+                  merge_object(a.setdefault("materials", {}),
+                               b.get("materials", {}), "material")
+                  return json.dumps(a, indent=2) + "\n"
+
+              if path == "sounds/sound_definitions.json":
+                  a = json5.loads(first.read_text(encoding="utf-8-sig"))
+                  b = json5.loads(second.read_text(encoding="utf-8-sig"))
+                  merge_object(
+                      a.setdefault("sound_definitions", {}),
+                      b.get("sound_definitions", {}),
+                      "sound definition"
+                  )
+                  return json.dumps(a, indent=2) + "\n"
+
+              if path == "textures/terrain_texture.json":
+                  a = json.loads(first.read_text(encoding="utf-8-sig"))
+                  b = json.loads(second.read_text(encoding="utf-8-sig"))
+                  merge_object(
+                      a.setdefault("texture_data", {}),
+                      b.get("texture_data", {}),
+                      "terrain texture"
+                  )
+                  a["resource_pack_name"] = "HouseForge Ultimate"
+                  return json.dumps(a, indent=2) + "\n"
+
+              raise RuntimeError("Unapproved file collision: " + path)
+
+          def merge_tree(first, second, destination, pack_type):
+              collisions = []
+
+              for source in (first, second):
+                  for file in source.rglob("*"):
+                      if not file.is_file():
+                          continue
+
+                      rel = file.relative_to(source).as_posix()
+
+                      if rel in ("manifest.json", "pack_icon.png"):
+                          continue
+
+                      target = destination / rel
+                      target.parent.mkdir(parents=True, exist_ok=True)
+
+                      if not target.exists():
+                          shutil.copy2(file, target)
+                          continue
+
+                      collisions.append(rel)
+
+                      if pack_type == "BP":
+                          raise RuntimeError(
+                              "Unexpected BP collision: " + rel
+                          )
+
+                      merged = merge_special(
+                          rel,
+                          target,
+                          file
+                      )
+                      target.write_text(merged, encoding="utf-8")
+
+              return sorted(set(collisions))
+
+          bp_collisions = merge_tree(hb_bp, bm_bp, bp, "BP")
+          rp_collisions = merge_tree(hb_rp, bm_rp, rp, "RP")
+
+          # Keep both original script trees intact.
+          # The wrapper is the single manifest entry point.
+          wrapper = bp / "scripts/houseforge/main.js"
+          wrapper.parent.mkdir(parents=True, exist_ok=True)
+          wrapper.write_text(
+              'import "../ots/hotem/main.js";\n'
+              'import "../main.js";\n',
+              encoding="utf-8"
+          )
+
+          # Stable UUIDs for the unified development packs.
+          def stable_uuid(label):
+              return str(uuid.uuid5(
+                  uuid.NAMESPACE_URL,
+                  "https://github.com/domengkite781-del/House-Forge/" + label
+              ))
+
+          bp_uuid = stable_uuid("houseforge-ultimate-bp")
+          bp_data_uuid = stable_uuid("houseforge-ultimate-bp-data")
+          bp_script_uuid = stable_uuid("houseforge-ultimate-bp-script")
+          rp_uuid = stable_uuid("houseforge-ultimate-rp")
+          rp_module_uuid = stable_uuid("houseforge-ultimate-rp-module")
+
+          version = "0.5.0"
+          authors = ["Shirou3078", "Overtales Studio", "VoxenMC2"]
+
+          bp_manifest = {
+              "format_version": 3,
+              "header": {
+                  "name": "HouseForge Ultimate BP - Integration Workbench",
+                  "description": "Unified development source. Not the final release.",
+                  "uuid": bp_uuid,
+                  "version": version,
+                  "min_engine_version": "1.26.50"
+              },
+              "modules": [
+                  {
+                      "type": "data",
+                      "uuid": bp_data_uuid,
+                      "version": version
+                  },
+                  {
+                      "type": "script",
+                      "language": "javascript",
+                      "uuid": bp_script_uuid,
+                      "version": version,
+                      "entry": "scripts/houseforge/main.js"
+                  }
+              ],
+              "dependencies": [
+                  {
+                      "uuid": rp_uuid,
+                      "version": version
+                  },
+                  {
+                      "module_name": "@minecraft/server",
+                      "version": "2.10.0"
+                  },
+                  {
+                      "module_name": "@minecraft/server-ui",
+                      "version": "2.1.0"
+                  }
+              ],
+              "metadata": {
+                  "authors": authors,
+                  "product_type": "addon"
+              }
+          }
+
+          original_rp_manifest = json.loads(
+              (bm_rp / "manifest.json").read_text(encoding="utf-8-sig")
+          )
+
+          rp_manifest = {
+              "format_version": 3,
+              "header": {
+                  "name": "HouseForge Ultimate RP - Integration Workbench",
+                  "description": "Unified development resources. Not the final release.",
+                  "uuid": rp_uuid,
+                  "version": version,
+                  "min_engine_version": "1.26.50"
+              },
+              "modules": [
+                  {
+                      "type": "resources",
+                      "uuid": rp_module_uuid,
+                      "version": version
+                  }
+              ],
+              "dependencies": [
+                  {
+                      "uuid": bp_uuid,
+                      "version": version
+                  }
+              ],
+              "capabilities": ["pbr"],
+              "metadata": {
+                  "authors": authors,
+                  "product_type": "addon"
+              }
+          }
+
+          for key in ("settings", "subpacks"):
+              if key in original_rp_manifest:
+                  rp_manifest[key] = original_rp_manifest[key]
+
+          (bp / "manifest.json").write_text(
+              json.dumps(bp_manifest, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          (rp / "manifest.json").write_text(
+              json.dumps(rp_manifest, indent=2) + "\n",
+              encoding="utf-8"
+          )
+
+          # Create a deliberately simple, hand-built pixel-art icon.
+          # It avoids AI-style scene detail and remains legible when small.
+          im = Image.new("RGBA", (64, 64), (9, 12, 25, 255))
+          d = ImageDraw.Draw(im)
+
+          purple = (115, 45, 190, 255)
+          purple_light = (160, 75, 225, 255)
+          stone = (100, 101, 116, 255)
+          stone_light = (165, 166, 178, 255)
+          stone_dark = (48, 49, 62, 255)
+          gold = (255, 190, 35, 255)
+          gold_dark = (180, 104, 20, 255)
+          green = (30, 190, 95, 255)
+          green_light = (105, 245, 155, 255)
+
+          # Pixel-corner frame.
+          d.rectangle((2, 2, 61, 61), outline=purple, width=3)
+          d.rectangle((5, 5, 58, 58), outline=(45, 27, 75, 255), width=1)
+          d.rectangle((2, 2, 13, 5), fill=purple_light)
+          d.rectangle((50, 2, 61, 5), fill=purple_light)
+          d.rectangle((2, 58, 13, 61), fill=purple_light)
+          d.rectangle((50, 58, 61, 61), fill=purple_light)
+
+          # Octagonal stone compass housing.
+          d.polygon(
+              [(32, 8), (49, 17), (56, 32), (49, 47),
+               (32, 56), (15, 47), (8, 32), (15, 17)],
+              fill=stone_dark
+          )
+          d.polygon(
+              [(32, 10), (47, 19), (53, 32), (47, 45),
+               (32, 53), (17, 45), (11, 32), (17, 19)],
+              fill=stone
+          )
+          d.polygon(
+              [(32, 10), (47, 19), (32, 25), (17, 19)],
+              fill=stone_light
+          )
+          d.polygon(
+              [(11, 32), (17, 19), (24, 32), (17, 45)],
+              fill=(125, 126, 140, 255)
+          )
+          d.polygon(
+              [(47, 19), (53, 32), (47, 45), (40, 32)],
+              fill=(70, 71, 87, 255)
+          )
+          d.polygon(
+              [(17, 45), (32, 39), (47, 45), (32, 53)],
+              fill=stone_dark
+          )
+
+          # Purple inset band.
+          d.line([(13, 43), (21, 49), (32, 55), (43, 49), (51, 43)],
+                 fill=purple, width=3)
+
+          # Compass face.
+          d.ellipse((18, 18, 46, 46), fill=(18, 20, 33, 255),
+                    outline=(195, 196, 207, 255), width=2)
+          d.rectangle((31, 20, 32, 25), fill=stone_light)
+          d.rectangle((31, 39, 32, 44), fill=stone_light)
+          d.rectangle((20, 31, 25, 32), fill=stone_light)
+          d.rectangle((39, 31, 44, 32), fill=stone_light)
+
+          # Gold needle and emerald pivot.
+          d.polygon([(34, 29), (43, 20), (39, 34), (34, 35)],
+                    fill=gold)
+          d.polygon([(30, 35), (21, 44), (25, 30), (30, 29)],
+                    fill=gold_dark)
+          d.rectangle((29, 29, 35, 35), fill=green)
+          d.rectangle((30, 30, 32, 32), fill=green_light)
+          d.point((33, 33), fill=(10, 105, 55, 255))
+
+          icon = im.resize((256, 256), Image.Resampling.NEAREST)
+          icon.save(bp / "pack_icon.png", optimize=True)
+          icon.save(rp / "pack_icon.png", optimize=True)
+
+          # Update displayed pack names without rewriting other translations.
+          for pack in (bp, rp):
+              for lang in (pack / "texts").glob("*.lang"):
+                  content = lang.read_text(encoding="utf-8-sig")
+                  lines = []
+                  for line in content.splitlines():
+                      if line.startswith("pack.name="):
+                          line = "pack.name=HouseForge Ultimate"
+                      elif line.startswith("pack.description="):
+                          line = "pack.description=Unified HouseForge development pack"
+                      lines.append(line)
+                  lang.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+          # Verify manifests and UUID uniqueness.
+          manifests = [
+              json.loads((bp / "manifest.json").read_text()),
+              json.loads((rp / "manifest.json").read_text())
+          ]
+
+          uuids = []
+          for manifest in manifests:
+              uuids.append(manifest["header"]["uuid"])
+              uuids.extend(m["uuid"] for m in manifest["modules"])
+
+          if len(uuids) != len(set(uuids)):
+              raise RuntimeError("Duplicate UUID found in merged manifests")
+
+          if manifests[0]["modules"][-1]["entry"] != "scripts/houseforge/main.js":
+              raise RuntimeError("Unified script entry point is incorrect")
+
+          hb_js = list((bp / "scripts/ots/hotem").rglob("*.js"))
+          bm_js = list((bp / "scripts/plus").rglob("*.js"))
+
+          if len(hb_js) < 300:
+              raise RuntimeError("House Builder source modules are missing")
+          if len(bm_js) < 25:
+              raise RuntimeError("Buildmatica Plus modules are missing")
+
+          report = [
+              "# HouseForge Ultimate - Integration Stage 1",
+              "",
+              "This is a merged development source tree, not a final addon.",
+              "No final release was created.",
+              "",
+              "## Consolidation",
+              f"- House Builder JavaScript files: {len(hb_js)}",
+              f"- Buildmatica Plus JavaScript files: {len(bm_js)}",
+              f"- Behavior Pack collisions merged: {len(bp_collisions)}",
+              f"- Resource Pack collisions merged: {len(rp_collisions)}",
+              "",
+              "## Resource Pack collision handling",
+              *[f"- `{x}`" for x in rp_collisions],
+              "",
+              "## Still required before Ultimate 1.0.0",
+              "- Refactor the House Builder menu to use a compass-driven virtual anchor.",
+              "- Preserve joystick navigation, preview, confirmation and placement.",
+              "- Route the compass root menu to both original building systems.",
+              "- Remove table, plushie and guidebook player-facing items only after dependencies are migrated.",
+              "- Validate all merged asset references and runtime imports.",
+              "- Test in Minecraft Bedrock 26.60.",
+              "",
+              "The old table system remains in this development source intentionally.",
+              "It has not been declared removed or replaced."
+          ]
+
+          (out / "INTEGRATION-STAGE-1.md").write_text(
+              "\n".join(report) + "\n",
+              encoding="utf-8"
+          )
+
+          print("\n".join(report))
+          print("BP UUID:", bp_uuid)
+          print("RP UUID:", rp_uuid)
+          PY
+
+      - name: Validate source consolidation
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json
+
+          root = Path("HouseForge-Integration")
+          bp = root / "HouseForge Ultimate BP"
+          rp = root / "HouseForge Ultimate RP"
+
+          for pack in (bp, rp):
+              manifest = json.loads(
+                  (pack / "manifest.json").read_text()
+              )
+              assert manifest["format_version"] == 3
+              assert manifest["header"]["version"] == "0.5.0"
+              assert manifest["metadata"]["authors"]
+              assert (pack / "pack_icon.png").is_file()
+
+          assert (bp / "scripts/houseforge/main.js").is_file()
+          assert (bp / "scripts/ots/hotem/structures_registry.js").is_file()
+          assert (bp / "scripts/plus/menu.js").is_file()
+          assert (rp / "textures/terrain_texture.json").is_file()
+          assert (rp / "sounds/sound_definitions.json").is_file()
+          assert (rp / "materials/entity.material").is_file()
+
+          print("Stage 1 source validation passed.")
+          PY
+
+      - name: Create source artifact
+        run: |
+          set -euo pipefail
+          cd HouseForge-Integration
+          zip -qr ../HouseForge-Ultimate-Integration-Stage1.zip .
+
+      - name: Upload integration source
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Ultimate-Integration-Stage1
+          path: |
+            HouseForge-Ultimate-Integration-Stage1.zip
+            HouseForge-Integration/INTEGRATION-STAGE-1.md
+          retention-days: 30
+          
