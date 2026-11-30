@@ -1,0 +1,167 @@
+
+name: HouseForge Stage 3A - Virtual Anchor Audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  virtual-anchor-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Stage 2 source artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: HouseForge-Ultimate-Stage2-Source
+          repository: ${{ github.repository }}
+          run-id: 46428428629
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: stage2-artifact
+
+      - name: Extract nested source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          INNER="$(find stage2-artifact -name 'HouseForge-Ultimate-Stage2-Source.zip' -print -quit)"
+          test -n "$INNER"
+
+          mkdir -p source
+          unzip -q "$INNER" -d source
+
+          BP="$(find source -type d -name 'HouseForge Ultimate BP' -print -quit)"
+          test -n "$BP"
+
+          echo "BP=$BP" >> "$GITHUB_ENV"
+          echo "Source extracted: $BP"
+
+      - name: Audit virtual-anchor dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          import os, re, json
+          from pathlib import Path
+
+          bp = Path(os.environ["BP"])
+          placer = bp / "scripts/ots/hotem/ots_placer.js"
+          assert placer.exists(), "Original House Builder placer is missing"
+
+          source = placer.read_text(encoding="utf-8")
+
+          checks = {
+              "StructureMenu": r"function StructureMenu\s*\(",
+              "Joystick navigation": r"function playerControlsWithDelay\s*\(",
+              "Accept handler": r"function handleAccept\s*\(",
+              "Back handler": r"function handleBack\s*\(",
+              "Build handler": r"function handleBuild\s*\(",
+              "Selection handler": r"function handleSelect\s*\(",
+              "Builder table config": r"ots_hotem:builder_table",
+              "Plot table config": r"ots_hotem:plot_table",
+              "View-direction table raycast": r"getBlockFromViewDirection",
+              "Table permutation state": r"block\.permutation\.getState",
+              "Block center placement": r"block\.center\(\)",
+              "Block location placement": r"block\.location",
+              "Display entity lookup": r"getEntitiesAtBlockLocation",
+              "Player-relative camera": r"camera\.setCamera",
+              "Movement vector input": r"getMovementVector",
+          }
+
+          results = {}
+          for name, pattern in checks.items():
+              results[name] = bool(re.search(pattern, source))
+
+          registry = bp / "scripts/ots/hotem/structures_registry.js"
+          registry_text = registry.read_text(encoding="utf-8")
+          registry_count = len(re.findall(
+              r"^\s*[\"'][^\"']+[\"']\s*:",
+              registry_text,
+              re.MULTILINE
+          ))
+
+          js_files = list((bp / "scripts").rglob("*.js"))
+          mcstructures = list(bp.rglob("*.mcstructure"))
+
+          report = [
+              "# HouseForge Stage 3A - Virtual Anchor Audit",
+              "",
+              "## Source integrity",
+              f"- JavaScript files: {len(js_files)}",
+              f"- MCStructure assets: {len(mcstructures)}",
+              f"- Registry declaration estimate: {registry_count}",
+              "",
+              "## Original UI dependency checks",
+          ]
+
+          for name, passed in results.items():
+              report.append(f"- [{'x' if passed else ' '}] {name}")
+
+          report += [
+              "",
+              "## Migration findings",
+              "",
+              "The original House Builder menu is coupled to physical table blocks.",
+              "The virtual-anchor migration must preserve the original menu display,",
+              "joystick input, menu state, selection, preview, placement and cleanup.",
+              "",
+              "The accept/back handlers currently raycast for table blocks.",
+              "The build and selection handlers use block location, center,",
+              "permutation and direction information.",
+              "",
+              "A virtual session therefore needs its own persistent anchor context",
+              "and must route accept/back actions through that session.",
+              "",
+              "## Safety rule",
+              "",
+              "No table blocks, recipes, entities, structures or original UI files",
+              "were deleted or modified by this audit.",
+              "",
+              "This checkpoint is an audit, not an in-game functionality claim.",
+          ]
+
+          Path("STAGE-3A-REPORT.md").write_text(
+              "\n".join(report) + "\n",
+              encoding="utf-8"
+          )
+
+          Path("stage3a-results.json").write_text(
+              json.dumps({
+                  "checks": results,
+                  "javascript_files": len(js_files),
+                  "mcstructure_files": len(mcstructures),
+                  "registry_declaration_estimate": registry_count
+              }, indent=2),
+              encoding="utf-8"
+          )
+
+          missing = [name for name, ok in results.items() if not ok]
+          if missing:
+              raise SystemExit(
+                  "Required source checks failed: " + ", ".join(missing)
+              )
+          PY
+
+      - name: Package Stage 3A audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          cp STAGE-3A-REPORT.md stage3a-results.json output/
+          cd source
+          zip -qr ../output/HouseForge-Stage3A-Source.zip .
+          cd ..
+          cp STAGE-3A-REPORT.md output/
+
+      - name: Upload Stage 3A artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Stage3A-Virtual-Anchor-Audit
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
+          
