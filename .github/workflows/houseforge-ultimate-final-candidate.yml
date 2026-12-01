@@ -155,7 +155,7 @@ jobs:
               "- Entry point: HouseForge Compass", "- Compass activation: registered Bedrock item custom component",
               "- Selectable structures: 308", "- Original mcstructure assets: 85",
               f"- Block JSON definitions: {len(block_json)}",
-              f"- BP: {bm['header']['name']} 1.0.2", f"- RP: {rm['header']['name']} 1.0.2",
+              f"- BP: {bm['header']['name']} 1.0.3", f"- RP: {rm['header']['name']} 1.0.3",
               f"- MCAddon size: {addon.stat().st_size:,} bytes", f"- SHA-256: {digest}", "",
               "Contains exactly one nested BP .mcpack and one nested RP .mcpack.",
               "Legacy table recipes, Guidebook, Plushie and physical table interactions removed or hidden.",
