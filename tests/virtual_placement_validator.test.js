@@ -8,7 +8,7 @@ class FakeBlockVolume {
 
 const geometry = {
   fromLocation: { x: 0, y: 64, z: 0 },
-  toLocation: { x: 2, y: 65, z: 2 },
+  toLocation: { x: 2, y: 66, z: 2 },
 };
 const tableBlockIds = ["ots_hotem:builder_table", "ots_hotem:plot_table"];
 const highValueBlockTypes = ["minecraft:diamond_block"];
@@ -44,7 +44,7 @@ test("accepts a clear placement area and returns real validation bounds", () => 
   assert.equal(result.ok, true);
   assert.equal(result.allBlockCount, 27);
   assert.deepEqual(result.blockVolume.from, geometry.fromLocation);
-  assert.deepEqual(result.entityVolume, { x: 2, y: 1, z: 2 });
+  assert.deepEqual(result.entityVolume, { x: 2, y: 2, z: 2 });
 });
 
 test("rejects high-value blocks unless the original ignore setting is enabled", () => {
