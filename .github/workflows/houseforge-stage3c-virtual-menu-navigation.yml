@@ -9,12 +9,14 @@ on:
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_context.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_runtime.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_compass_entry.js"
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_display_bridge.js"
       - "tests/virtual_menu_navigation.test.js"
       - "tests/virtual_menu_session_controller.test.js"
       - "tests/virtual_menu_context.test.js"
       - "tests/virtual_menu_runtime.test.js"
       - "tests/virtual_compass_entry.test.js"
       - "tests/original_menu_config_export.test.js"
+      - "tests/virtual_menu_display_bridge.test.js"
       - "houseforge/v0.4.0/HouseForge_BP/scripts/ots/hotem/ots_placer.js"
       - "engineering/stage3c_patch_ots_placer.py"
       - ".github/workflows/houseforge-stage3c-virtual-menu-navigation.yml"
@@ -31,7 +33,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Run virtual navigation regression tests
-        run: node --experimental-default-type=module --test tests/virtual_menu_navigation.test.js tests/virtual_menu_session_controller.test.js tests/virtual_menu_context.test.js tests/virtual_menu_runtime.test.js tests/virtual_compass_entry.test.js tests/original_menu_config_export.test.js
+        run: node --experimental-default-type=module --test tests/virtual_menu_navigation.test.js tests/virtual_menu_session_controller.test.js tests/virtual_menu_context.test.js tests/virtual_menu_runtime.test.js tests/virtual_compass_entry.test.js tests/original_menu_config_export.test.js tests/virtual_menu_display_bridge.test.js
 
       - name: Download Stage 2 source artifact
         env:
@@ -71,7 +73,7 @@ jobs:
           source = Path("HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem")
           target = bp / "scripts/ots/hotem"
           target.mkdir(parents=True, exist_ok=True)
-          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js", "virtual_menu_context.js", "virtual_menu_runtime.js", "virtual_compass_entry.js"):
+          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js", "virtual_menu_context.js", "virtual_menu_runtime.js", "virtual_compass_entry.js", "virtual_menu_display_bridge.js"):
               candidate = source / name
               if not candidate.is_file():
                   raise RuntimeError("Missing engineering module: " + str(candidate))
@@ -107,6 +109,7 @@ jobs:
               bp / "scripts/ots/hotem/virtual_menu_context.js",
               bp / "scripts/ots/hotem/virtual_menu_runtime.js",
               bp / "scripts/ots/hotem/virtual_compass_entry.js",
+              bp / "scripts/ots/hotem/virtual_menu_display_bridge.js",
           ]
           for path in [placer, *modules]:
               if not path.is_file():
@@ -118,12 +121,16 @@ jobs:
           context = modules[4].read_text(encoding="utf-8")
           runtime = modules[5].read_text(encoding="utf-8")
           compass = modules[6].read_text(encoding="utf-8")
+          display_bridge = modules[7].read_text(encoding="utf-8")
           if "openVirtualMenuRuntime" not in runtime or "endVirtualMenuInteraction" not in runtime or "finalizeVirtualMenuRuntime" not in runtime:
               raise RuntimeError("Virtual menu runtime entry/lifecycle API missing.")
           if "createVirtualMenuContext" not in context or "setType" in context or "setPermutation" in context:
               raise RuntimeError("Virtual menu context must be explicit and must not emulate Block mutations.")
           if "openHouseForgeFromCompass" not in compass or "HOUSEFORGE_COMPASS_ID" not in compass:
               raise RuntimeError("Unified compass entry adapter missing.")
+          for api in ("initializeVirtualDisplay", "readVirtualDisplayState", "moveVirtualDisplayMenu", "moveVirtualDisplaySelection", "setVirtualDisplayCategory"):
+              if api not in display_bridge:
+                  raise RuntimeError("Virtual display bridge API missing: " + api)
           nav = modules[2].read_text(encoding="utf-8")
           for api in ("resolveGridMovement", "resolveMenuMovement", "toSessionSelectionIndex", "toLegacyStructureSlot"):
               if f"function {api}" not in nav and f" {api}(" not in nav:
