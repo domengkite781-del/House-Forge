@@ -87,7 +87,8 @@ jobs:
               archive.extractall(payload)
 
           bp = payload / "HouseForge Ultimate BP"
-          if not (bp / "manifest.json").is_file():
+          rp = payload / "HouseForge Ultimate RP"
+          if not (bp / "manifest.json").is_file() or not (rp / "manifest.json").is_file():
               raise RuntimeError("Behavior Pack root missing")
           source = Path("HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem")
           target = bp / "scripts/ots/hotem"
