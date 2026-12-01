@@ -136,12 +136,20 @@ export function applyVirtualJoystickMovement({
   }
 
   const menu = entity.getProperty(config.displayId + ".menu");
+  if (menu === "build") return Object.freeze({ action: "build_structure" });
+  if (menu === "cancel") return Object.freeze({ action: "cancel_structure" });
+  if (menu === "done") return Object.freeze({ action: "complete_structure" });
+  if (menu === "remove") return Object.freeze({ action: "remove_structure" });
+
   if (config.menuOrder.includes(menu)) {
     moveVirtualDisplayMenu({ player, entity, config, x, y, tick });
   } else if (typeof menu === "string" && menu.startsWith("in_") &&
       menu !== "in_confirm" && menu !== "in_cancel") {
     const category = menu.slice(3);
     moveVirtualDisplaySelection({ player, entity, config, category, x, y, tick });
+  } else if ((menu === "build" || menu === "cancel" || menu === "done" || menu === "remove") && x !== 0 && y === 0) {
+    const pairs = { build: "cancel", cancel: "build", done: "remove", remove: "done" };
+    entity.setProperty(config.displayId + ".menu", pairs[menu]);
   } else if (config.blockId === "ots_hotem:builder_table" &&
       (menu === "in_confirm" || menu === "in_cancel") && x !== 0 && y === 0) {
     const next = menu === "in_confirm" ? "in_cancel" : "in_confirm";
