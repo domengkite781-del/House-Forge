@@ -64,6 +64,10 @@ registerHouseForgeCompass({
                     player.sendMessage("§8[§5HouseForge§8]§r That structure slot is unavailable.");
                     return;
                 }
+                if (action === "build_in_progress") {
+                    player.sendMessage("§8[§5HouseForge§8]§r Your structure is still being built.");
+                    return;
+                }
                 if (["confirm_structure", "select_structure", "build_structure", "complete_structure", "cancel_structure", "remove_structure"].includes(action)) {
                     controls.stop("virtual_action");
                     try {
