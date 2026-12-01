@@ -110,13 +110,13 @@ test("ending UI interaction preserves display and session for later build lifecy
   assert.equal(f.displayEntity.removed, true);
 });
 
-test("does not release another player's display entity", () => {
+test("does not affect a player without this active session", () => {
   const f = fixture();
   openVirtualMenuRuntime({
     player: f.player, dimension: f.dimension,
     anchor: { x: 0, y: 64, z: 0 }, config, tick: 7,
   });
-  assert.throws(() => endVirtualMenuInteraction(
+  assert.equal(endVirtualMenuInteraction(
     { id: "different-player" }, f.displayEntity
-  ), /active session/);
+  ), false);
 });
