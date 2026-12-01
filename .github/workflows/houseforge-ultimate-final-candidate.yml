@@ -17,6 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Node.js 22 for Bedrock ES module syntax checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Resolve latest successful Stage 3C source build
         id: source
         env:
