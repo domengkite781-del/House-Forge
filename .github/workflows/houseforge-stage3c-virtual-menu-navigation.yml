@@ -30,6 +30,7 @@ on:
       - "houseforge/v0.4.0/HouseForge_BP/scripts/ots/hotem/ots_placer.js"
       - "engineering/stage3c_patch_ots_placer.py"
       - "engineering/stage3c_patch_virtual_display_entities.py"
+      - "houseforge/v0.4.0/HouseForge_BP/scripts/houseforge_launcher.js"
       - "houseforge/v0.4.0/HouseForge_BP/items/houseforge/houseforge_compass.json"
       - "houseforge/v0.4.0/HouseForge_RP/textures/item_texture.json"
       - "houseforge/v0.4.0/HouseForge_RP/textures/ots/hotem/items/houseforge_compass.png"
@@ -102,6 +103,12 @@ jobs:
               (target / name).write_bytes(candidate.read_bytes())
 
           source_bp = Path("houseforge/v0.4.0/HouseForge_BP")
+          launcher_source = source_bp / "scripts/houseforge_launcher.js"
+          launcher_target = bp / "scripts/houseforge_launcher.js"
+          if not launcher_source.is_file():
+              raise RuntimeError("Unified Compass launcher source is missing.")
+          launcher_target.parent.mkdir(parents=True, exist_ok=True)
+          launcher_target.write_bytes(launcher_source.read_bytes())
           source_rp = Path("houseforge/v0.4.0/HouseForge_RP")
           compass_item = source_bp / "items/houseforge/houseforge_compass.json"
           compass_texture = source_rp / "textures/ots/hotem/items/houseforge_compass.png"
@@ -118,7 +125,7 @@ jobs:
                   raise RuntimeError("Resource-pack source file missing: " + str(source_file))
               target_file.parent.mkdir(parents=True, exist_ok=True)
               shutil.copy2(source_file, target_file)
-          print("Stage 3C modules and unified Compass item resources overlaid.")
+          print("Stage 3C modules, unified Compass launcher, and Compass item resources overlaid.")
           patcher = Path("engineering/stage3c_patch_ots_placer.py")
           if not patcher.is_file():
               raise RuntimeError("Stage 3C patcher missing")
@@ -210,6 +217,11 @@ jobs:
           compass_texture = rp / "textures/ots/hotem/items/houseforge_compass.png"
           item_data = json.loads(compass_item.read_text(encoding="utf-8-sig"))
           texture_index = json.loads((rp / "textures/item_texture.json").read_text(encoding="utf-8-sig"))
+          launcher_text = (bp / "scripts/houseforge_launcher.js").read_text(encoding="utf-8")
+          if "registerHouseForgeCompass" not in launcher_text or "startVirtualMenuInteraction" not in launcher_text:
+              raise RuntimeError("Unified Compass launcher is not connected to the virtual menu runtime.")
+          if "Get Builder Tables" in launcher_text or "giveTables" in launcher_text:
+              raise RuntimeError("Legacy table-granting launcher entry point remains.")
           if item_data["minecraft:item"]["description"]["identifier"] != "houseforge:houseforge_compass":
               raise RuntimeError("Unified Compass item identifier is incorrect.")
           if "houseforge:houseforge_compass" not in texture_index["texture_data"]:
