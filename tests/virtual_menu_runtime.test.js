@@ -31,7 +31,7 @@ function fixture(playerId = "player-1", menuConfig = config) {
   let removed = false;
   const displayEntity = {
     id: "display-1",
-    typeId: config.displayId,
+    typeId: menuConfig.displayId,
     isValid: true,
     tags: new Set(),
     addTag(tag) { this.tags.add(tag); },
