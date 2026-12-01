@@ -1,0 +1,117 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  clearAllBuildSessions,
+  getBuildSession,
+} from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_session_store.js";
+import {
+  openVirtualMenuRuntime,
+  releaseVirtualMenuDisplay,
+} from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_runtime.js";
+
+const config = {
+  blockId: "ots_hotem:builder_table",
+  displayId: "ots_hotem:builder_table_display",
+  menuOrder: ["single", "mega", "environment", "build_misc"],
+  propertyLimit: { single: 45, mega: 27, environment: 20, build_misc: 48 },
+  strProps: {
+    single: "ots_hotem:builder_table_display.str.1",
+    mega: "ots_hotem:builder_table_display.str.2",
+    environment: "ots_hotem:builder_table_display.str.3",
+    build_misc: "ots_hotem:builder_table_display.str.4",
+  },
+  menuCols: 4,
+};
+
+function fixture(playerId = "player-1") {
+  clearAllBuildSessions();
+  const player = { id: playerId };
+  const properties = new Map();
+  let removed = false;
+  const displayEntity = {
+    id: "display-1",
+    typeId: config.displayId,
+    isValid: true,
+    setProperty(key, value) { properties.set(key, value); },
+    getProperty(key) { return properties.get(key); },
+    remove() { removed = true; this.isValid = false; },
+    get removed() { return removed; },
+  };
+  const dimension = {
+    id: "minecraft:overworld",
+    spawnEntity(typeId, location) {
+      assert.equal(typeId, config.displayId);
+      this.spawnLocation = location;
+      return displayEntity;
+    },
+  };
+  return { player, dimension, displayEntity, properties };
+}
+
+test("opens the original display UI at a virtual anchor with isolated session", () => {
+  const f = fixture();
+  const opened = openVirtualMenuRuntime({
+    player: f.player,
+    dimension: f.dimension,
+    anchor: { x: 10.8, y: 64.9, z: -4.2 },
+    config,
+    mode: "builder",
+    cardinalDirection: "east",
+    tick: 20,
+  });
+  assert.deepEqual(f.dimension.spawnLocation, { x: 10.5, y: 64, z: -3.5 });
+  assert.equal(opened.session.phase, "browsing");
+  assert.equal(opened.session.category, "single");
+  assert.equal(opened.session.displayEntityId, "display-1");
+  assert.equal(opened.context.playerId, f.player.id);
+  assert.equal(opened.context.direction, "east");
+  assert.equal(f.properties.get(config.displayId + ".interact"), true);
+  assert.equal(f.properties.get(config.displayId + ".menu"), "single");
+  assert.equal(getBuildSession(f.player).displayEntityId, "display-1");
+});
+
+test("prevents a second active session for the same player", () => {
+  const f = fixture();
+  const args = {
+    player: f.player, dimension: f.dimension,
+    anchor: { x: 0, y: 64, z: 0 }, config, tick: 1,
+  };
+  openVirtualMenuRuntime(args);
+  assert.throws(() => openVirtualMenuRuntime(args), /active HouseForge session/);
+});
+
+test("rolls back spawned display if initialization fails", () => {
+  const f = fixture();
+  assert.throws(() => openVirtualMenuRuntime({
+    player: f.player,
+    dimension: f.dimension,
+    anchor: { x: 0, y: 64, z: 0 },
+    config,
+    onDisplaySpawned() { throw new Error("initializer failure"); },
+  }), /initializer failure/);
+  assert.equal(f.displayEntity.removed, true);
+  assert.equal(getBuildSession(f.player), undefined);
+});
+
+test("releasing the display preserves the session for later build lifecycle", () => {
+  const f = fixture();
+  openVirtualMenuRuntime({
+    player: f.player, dimension: f.dimension,
+    anchor: { x: 0, y: 64, z: 0 }, config, tick: 7,
+  });
+  assert.equal(releaseVirtualMenuDisplay(f.player, f.displayEntity), true);
+  assert.equal(f.displayEntity.removed, true);
+  assert.equal(getBuildSession(f.player).phase, "browsing");
+  assert.equal(getBuildSession(f.player).displayEntityId, undefined);
+});
+
+test("does not release another player's display entity", () => {
+  const f = fixture();
+  openVirtualMenuRuntime({
+    player: f.player, dimension: f.dimension,
+    anchor: { x: 0, y: 64, z: 0 }, config, tick: 7,
+  });
+  assert.throws(() => releaseVirtualMenuDisplay(
+    { id: "different-player" }, f.displayEntity
+  ), /active session/);
+});
