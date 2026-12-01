@@ -14,7 +14,7 @@ const cameraY = 64 //for avoid mob dithering
 const DECOR_STRUCTURES = ['plot_decor_1', 'plot_decor_2', 'plot_decor_3', 'plot_decor_4', 'plot_decor_5', 'plot_decor_6'];
 
 // ==================== Table Configuration ====================
-const TABLE_CONFIG = {
+export const TABLE_CONFIG = {
   "ots_hotem:builder_table": {
     blockId: "ots_hotem:builder_table",
     displayId: "ots_hotem:builder_table_display",
