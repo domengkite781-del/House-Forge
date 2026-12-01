@@ -181,6 +181,10 @@ export function applyVirtualAccept({ player, entity, config, structureSlots, tic
 
   if (menu === "in_confirm") {
     const selection = resolveVirtualSelectedStructure({ player, entity, config, structureSlots });
+    if (selection.ok) updateBuildSession(player, {
+      phase: "previewing", category: selection.category,
+      selectionIndex: selection.selectionIndex, selectedStructure: selection.structureId,
+    }, tick);
     return Object.freeze({ action: selection.ok ? "confirm_structure" : "invalid_selection", selection });
   }
 
@@ -194,6 +198,10 @@ export function applyVirtualAccept({ player, entity, config, structureSlots, tic
       return Object.freeze({ action: "confirm_mega" });
     }
     const selection = resolveVirtualSelectedStructure({ player, entity, config, structureSlots });
+    if (selection.ok) updateBuildSession(player, {
+      phase: "previewing", category: selection.category,
+      selectionIndex: selection.selectionIndex, selectedStructure: selection.structureId,
+    }, tick);
     return Object.freeze({ action: selection.ok ? "select_structure" : "invalid_selection", selection });
   }
   return Object.freeze({ action: "no_action" });
