@@ -343,7 +343,7 @@ scoped_replace(
 scoped_replace(
     "handleBuild", "playerInventoryCheck",
     "  const config = getConfigByBlock(block.typeId);\n  if (!config) return;",
-    "  const config = virtualContext?.config ?? getConfigByBlock(block.typeId);\n  if (!config) return;\n  const virtualDirectionData = virtualContext\n    ? { rotation: virtualContext.rotation, blockDirection: virtualContext.direction }\n    : undefined;\n  if (virtualContext) updateBuildSession(player, { phase: "building", selectedStructure }, system.currentTick);",
+'  const config = virtualContext?.config ?? getConfigByBlock(block.typeId);\n  if (!config) return;\n  const virtualDirectionData = virtualContext\n    ? { rotation: virtualContext.rotation, blockDirection: virtualContext.direction }\n    : undefined;\n  if (virtualContext) updateBuildSession(player, { phase: "building", selectedStructure }, system.currentTick);',
     "virtual build config and phase",
 )
 scoped_replace(
@@ -354,7 +354,7 @@ scoped_replace(
 )
 scoped_replace(
     "handleBuild", "playerInventoryCheck",
-    "  function afterBuildFinish() {\n    if (getEntity && getEntity.isValid) getEntity.removeTag("ots_hotem:building");",
+'  function afterBuildFinish() {\n    if (getEntity && getEntity.isValid) getEntity.removeTag("ots_hotem:building");',
     '  function afterBuildFinish() {\n    if (virtualContext) updateBuildSession(player, { phase: "completed" }, system.currentTick);\n    if (getEntity && getEntity.isValid) getEntity.removeTag("ots_hotem:building");',
     "virtual build completion phase",
 )
