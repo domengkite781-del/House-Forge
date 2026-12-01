@@ -18,7 +18,8 @@ old_template = """                                {
                                     "value": "BLOCK_ID"
                                 }
 """
-new_template = old_template + """,                                {
+new_template = old_template + """,
+                                {
                                     "test": "has_tag",
                                     "subject": "self",
                                     "operator": "!=",
