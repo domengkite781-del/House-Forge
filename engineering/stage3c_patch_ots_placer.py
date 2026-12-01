@@ -14,6 +14,7 @@ BT = chr(96)
 import_line = "import { setMegaHouse, getMegaHouse, clearMegaHouse, getMegaHouseLocations } from './ots_mega_house_tag.js';"
 new_import = import_line + "\nimport { resolveGridMovement, resolveMenuMovement } from './virtual_menu_navigation.js';"
 new_import += "\nimport { resolveVirtualPlacementGeometry } from './virtual_placement_geometry.js';"
+new_import += "\nimport { validatePlacementArea } from './virtual_placement_validator.js';"
 config_export = "export const TABLE_CONFIG = {"
 if config_export not in source:
     replace_anchor = "const TABLE_CONFIG = {"
@@ -112,6 +113,54 @@ replace_region(
 
 """,
     "placement buffer and mega-lot geometry",
+    "function handleSelect(",
+)
+replace_region(
+    "  const blockVolume = new BlockVolume(",
+    "  // ===== Particle effect =====",
+    """  const ownPositions = [
+    { x: block.location.x, y: block.location.y, z: block.location.z },
+  ];
+  if (config.hasConnect) {
+    const directionMap = {
+      north: { right: { x: 1, z: 0 }, left: { x: -1, z: 0 } },
+      south: { right: { x: -1, z: 0 }, left: { x: 1, z: 0 } },
+      east: { right: { x: 0, z: 1 }, left: { x: 0, z: -1 } },
+      west: { right: { x: 0, z: -1 }, left: { x: 0, z: 1 } },
+    };
+    const ownDir = directionMap[directionData.blockDirection];
+    ownPositions.push(
+      { x: block.location.x + ownDir.right.x, y: block.location.y, z: block.location.z + ownDir.right.z },
+      { x: block.location.x + ownDir.left.x, y: block.location.y, z: block.location.z + ownDir.left.z },
+    );
+  }
+
+  const validation = validatePlacementArea({
+    dimension: player.dimension,
+    geometry: { fromLocation, toLocation },
+    structureData,
+    displayEntity: getEntity,
+    BlockVolumeType: BlockVolume,
+    tableBlockIds: ALL_TABLE_BLOCK_IDS,
+    highValueBlockTypes: hightValueBlockTypes,
+    ignoreHighValueBlocks: world.getDynamicProperty("ots_hotem:setting_ignore_block") ?? false,
+    ownPositions,
+  });
+  const canBuild = validation.ok;
+  const failTranslation = {
+    high_value_block: "ots_hotem:text.build_fail.hight_value",
+    table_in_build_area: "ots_hotem:text.build_fail.table",
+    blocked_location: "ots_hotem:text.build_fail.location",
+    too_much_water: "ots_hotem:text.build_fail.water",
+    too_many_custom_entities: "ots_hotem:text.build_fail.entity",
+  }[validation.reason];
+  if (!canBuild) {
+    player.sendMessage({ rawtext: [{ translate: failTranslation, with: ["\\n"] }] });
+    getEntity.setProperty(config.displayId + ".interact", false);
+  }
+
+""",
+    "original placement validation",
     "function handleSelect(",
 )
 
@@ -234,6 +283,8 @@ replace_once(menu_before, menu_after, "selected/completed menu movement", count=
 
 if source == original:
     raise RuntimeError("No Stage 3C changes were applied.")
+if "validatePlacementArea" not in source:
+    raise RuntimeError("Original placement validation was not migrated to shared validator.")
 if "resolveVirtualPlacementGeometry" not in source:
     raise RuntimeError("Marker-aware placement geometry helper missing after patch.")
 if "export const TABLE_CONFIG" not in source:
