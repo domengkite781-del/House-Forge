@@ -136,6 +136,7 @@ jobs:
           set -euo pipefail
           python engineering/stage3c_patch_ots_placer.py "work/payload/HouseForge Ultimate BP/scripts/ots/hotem/ots_placer.js"
           node --check "work/payload/HouseForge Ultimate BP/scripts/ots/hotem/ots_placer.js"
+          node --check "work/payload/HouseForge Ultimate BP/scripts/houseforge_launcher.js"
           python engineering/stage3c_patch_virtual_display_entities.py "work/payload/HouseForge Ultimate BP"
 
       - name: Validate pack and migration prerequisites
