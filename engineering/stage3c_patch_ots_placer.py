@@ -13,6 +13,12 @@ BT = chr(96)
 
 import_line = "import { setMegaHouse, getMegaHouse, clearMegaHouse, getMegaHouseLocations } from './ots_mega_house_tag.js';"
 new_import = import_line + "\nimport { resolveGridMovement, resolveMenuMovement } from './virtual_menu_navigation.js';"
+config_export = "export const TABLE_CONFIG = {"
+if config_export not in source:
+    replace_anchor = "const TABLE_CONFIG = {"
+    if replace_anchor not in source:
+        raise RuntimeError("Original TABLE_CONFIG declaration not found.")
+    source = source.replace(replace_anchor, config_export, 1)
 if new_import not in source:
     if import_line not in source:
         raise RuntimeError("Expected House Builder import anchor not found.")
@@ -181,6 +187,8 @@ replace_once(menu_before, menu_after, "selected/completed menu movement", count=
 
 if source == original:
     raise RuntimeError("No Stage 3C changes were applied.")
+if "export const TABLE_CONFIG" not in source:
+    raise RuntimeError("Original TABLE_CONFIG export missing after patch.")
 if "resolveGridMovement, resolveMenuMovement" not in source:
     raise RuntimeError("Navigation import missing after patch.")
 if "hasValidMovement = false" in source:
