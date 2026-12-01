@@ -43,7 +43,7 @@ jobs:
           node-version: 22
 
       - name: Run virtual navigation regression tests
-        run: node --experimental-default-type=module --test tests/virtual_menu_navigation.test.js tests/virtual_menu_session_controller.test.js tests/virtual_menu_context.test.js tests/virtual_menu_runtime.test.js tests/virtual_compass_entry.test.js tests/original_menu_config_export.test.js tests/virtual_menu_display_bridge.test.js tests/virtual_selection_resolver.test.js
+        run: node --experimental-default-type=module --test tests/virtual_menu_navigation.test.js tests/virtual_menu_session_controller.test.js tests/virtual_menu_context.test.js tests/virtual_menu_runtime.test.js tests/virtual_compass_entry.test.js tests/original_menu_config_export.test.js tests/virtual_menu_display_bridge.test.js tests/virtual_selection_resolver.test.js tests/virtual_placement_geometry.test.js
 
       - name: Download Stage 2 source artifact
         env:
