@@ -371,6 +371,68 @@ scoped_replace(
     "skip virtual connected completed permutations",
 )
 
+
+scoped_replace(
+    "handleCancel", "handleSelect",
+    "function handleCancel(player, block, getEntity, selectedStructure) {\n  const config = getConfigByBlock(block.typeId);\n  if (!config) return;\n\n  removeProtectedVolumeAtTable(block.location, player.dimension.id);\n\n  const directionData = structureDirection(block);",
+    "function handleCancel(player, block, getEntity, selectedStructure, virtualContext = undefined) {\n  const config = virtualContext?.config ?? getConfigByBlock(block.typeId);\n  if (!config) return;\n\n  removeProtectedVolumeAtTable(block.location, player.dimension.id);\n\n  const directionData = virtualContext\n    ? { rotation: virtualContext.rotation, blockDirection: virtualContext.direction }\n    : structureDirection(block);",
+    "virtual cancel signature and context",
+)
+scoped_replace(
+    "handleCancel", "handleSelect",
+    '  if (config.blockId === "ots_hotem:builder_table") rememberTableMenu(block, config, getEntity);',
+    '  if (!virtualContext && config.blockId === "ots_hotem:builder_table") rememberTableMenu(block, config, getEntity);',
+    "skip virtual menu persistence to table",
+)
+scoped_replace(
+    "handleCancel", "handleSelect",
+    '  const getState = block.permutation.getState(config.stateKey);',
+    '  const virtualSession = virtualContext ? getBuildSession(player) : undefined;\n  const getState = virtualContext\n    ? (virtualSession?.phase === "completed" ? "completed" : "selected")\n    : block.permutation.getState(config.stateKey);',
+    "virtual cancel build state",
+)
+scoped_replace(
+    "handleCancel", "handleSelect",
+    '      const dir = block.permutation.getState("minecraft:cardinal_direction");',
+    '      const dir = virtualContext ? virtualContext.direction : block.permutation.getState("minecraft:cardinal_direction");',
+    "virtual refund direction",
+)
+scoped_replace(
+    "handleCancel", "handleSelect",
+    "restoreTable(block, config, directionData.blockDirection)",
+    "if (!virtualContext) restoreTable(block, config, directionData.blockDirection)",
+    "skip virtual builder table restoration",
+)
+scoped_replace(
+    "handleCancel", "handleSelect",
+    "restoreTable(block, config, savedDirection, true)",
+    "if (!virtualContext) restoreTable(block, config, savedDirection, true)",
+    "skip virtual plot table restoration",
+)
+scoped_replace(
+    "handleCancel", "handleSelect",
+    'block.setType("minecraft:air");',
+    'if (!virtualContext) block.setType("minecraft:air");',
+    "skip virtual anchor deletion during cancel",
+)
+scoped_replace(
+    "handleCancel", "handleSelect",
+    '          targetBlock.setPermutation(BlockPermutation.resolve("ots_hotem:plot_table", {',
+    '          if (!virtualContext) targetBlock.setPermutation(BlockPermutation.resolve("ots_hotem:plot_table", {',
+    "skip virtual plot table respawn",
+)
+scoped_replace(
+    "handleCancel", "handleSelect",
+    '            }));\n          }\n        });',
+    '            }));\n          }\n        });',
+    "plot table respawn guard close",
+)
+scoped_replace(
+    "handleCancel", "handleSelect",
+    '  } else {\n    restoreHouseAndCleanup();\n  }\n}',
+    '  } else {\n    restoreHouseAndCleanup();\n  }\n  if (virtualContext) closeBuildSession(player, "cancelled");\n}',
+    "close virtual session after cancel restore is scheduled",
+)
+
 scoped_replace(
     "handleDone", "structureDelete",
     "function handleDone(player, block, getEntity, selectedStructure) {",
