@@ -20,7 +20,7 @@ jobs:
       - name: Resolve latest successful Stage 3C source build
         id: source
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: houseforge/stage3c-virtual-menu-navigation
         run: |
           set -euo pipefail
@@ -30,11 +30,11 @@ jobs:
 
       - name: Download Stage 3C source artifact
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           mkdir -p incoming
-          gh run download "\${{ steps.source.outputs.run_id }}" --repo "$GITHUB_REPOSITORY" --name HouseForge-Stage3C-Virtual-Menu-Navigation --dir incoming
+          gh run download "${{ steps.source.outputs.run_id }}" --repo "$GITHUB_REPOSITORY" --name HouseForge-Stage3C-Virtual-Menu-Navigation --dir incoming
           test -s incoming/HouseForge-Stage3C-Virtual-Menu-Navigation.zip
 
       - name: Migrate and package the final addon
