@@ -83,3 +83,16 @@ test("rejects invalid anchor distances and missing menu configuration", () => {
     player: player(), itemStack: { typeId: HOUSEFORGE_COMPASS_ID }, configs: {},
   }), /Missing original menu configuration/);
 });
+
+test("explicit player Compass mode overrides item-stack metadata", () => {
+  let captured;
+  openHouseForgeFromCompass({
+    player: player(),
+    itemStack: { typeId: HOUSEFORGE_COMPASS_ID },
+    configs: { "ots_hotem:plot_table": plot },
+    mode: "plot",
+    openRuntime(args) { captured = args; return true; },
+  });
+  assert.equal(captured.mode, "plot");
+  assert.equal(captured.config, plot);
+});
