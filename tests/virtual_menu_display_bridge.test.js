@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createBuildSession, updateBuildSession, clearBuildSession } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_session_store.js";
+import { createBuildSession, updateBuildSession, getBuildSession, clearBuildSession } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_session_store.js";
 import {
   initializeVirtualDisplay,
   readVirtualDisplayState,
@@ -160,6 +160,8 @@ test("Builder mega selection preserves the original confirmation step", () => {
   const confirmed = applyVirtualAccept({ player, entity, config, structureSlots: testSlots });
   assert.equal(confirmed.action, "confirm_structure");
   assert.equal(confirmed.selection.structureId, "mega_house_1");
+  assert.equal(getBuildSession(player).phase, "previewing");
+  assert.equal(getBuildSession(player).selectedStructure, "mega_house_1");
   clearBuildSession(player);
 });
 
@@ -178,6 +180,8 @@ test("non-mega Builder categories return a selection action directly", () => {
   const result = applyVirtualAccept({ player, entity, config, structureSlots: testSlots });
   assert.equal(result.action, "select_structure");
   assert.equal(result.selection.structureId, "house_1");
+  assert.equal(getBuildSession(player).phase, "previewing");
+  assert.equal(getBuildSession(player).selectedStructure, "house_1");
   clearBuildSession(player);
 });
 
