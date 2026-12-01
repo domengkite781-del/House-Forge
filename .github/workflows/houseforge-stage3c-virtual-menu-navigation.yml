@@ -6,6 +6,7 @@ on:
     paths:
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_navigation.js"
       - "tests/virtual_menu_navigation.test.js"
+      - "engineering/stage3c_patch_ots_placer.py"
       - ".github/workflows/houseforge-stage3c-virtual-menu-navigation.yml"
 
 permissions:
@@ -66,7 +67,16 @@ jobs:
                   raise RuntimeError("Missing engineering module: " + str(candidate))
               (target / name).write_bytes(candidate.read_bytes())
           print("Stage 3C modules overlaid.")
+          patcher = Path("engineering/stage3c_patch_ots_placer.py")
+          if not patcher.is_file():
+              raise RuntimeError("Stage 3C patcher missing")
           PY
+
+      - name: Migrate joystick navigation in the original House Builder handler
+        run: |
+          set -euo pipefail
+          python engineering/stage3c_patch_ots_placer.py "work/payload/HouseForge Ultimate BP/scripts/ots/hotem/ots_placer.js"
+          node --check "work/payload/HouseForge Ultimate BP/scripts/ots/hotem/ots_placer.js"
 
       - name: Validate pack and migration prerequisites
         run: |
@@ -108,12 +118,14 @@ jobs:
               "- Six navigation regression tests passed in CI\n"
               "- Original House Builder source, structure registry, and Buildmatica source preserved\n\n"
               "## Important status\n"
-              "- Navigation functions are isolated and tested, but are not yet wired into ots_placer.js.\n"
+              "- Original joystick category, confirm, selected/completed, and structure-grid navigation now call the tested pure navigation module.\n"
               "- Physical Builder/Plot Table lifecycle remains active and unchanged.\n"
               "- No items, recipes, blocks, or UI entry points have been removed.\n"
               "- This is a source engineering milestone, not an installable final release.\n",
               encoding="utf-8"
           )
+          if "resolveGridMovement" not in placer_text or "resolveMenuMovement" not in placer_text:
+              raise RuntimeError("Original joystick handler was not migrated to tested navigation")
           print("Stage 3C validation passed.")
           PY
 
