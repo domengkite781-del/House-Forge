@@ -24,4 +24,4 @@ jobs:
           node-version: "22"
 
       - name: Run virtual session regression tests
-        run: node --experimental-default-type=module --test tests/virtual_session_store.test.js
+        run: node --experimental-default-type=module --test tests/virtual_session_store.test.js tests/virtual_anchor_context.test.js
