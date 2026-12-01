@@ -42,17 +42,28 @@ function fixture(playerId = "player-1", menuConfig = config) {
     remove() { removed = true; this.isValid = false; },
     get removed() { return removed; },
   };
+  const mascotEntity = {
+    id: "mascot-1", typeId: menuConfig.blockId === "ots_hotem:plot_table" ? "ots_hotem:allay" : "ots_hotem:chicken",
+    isValid: true, tags: new Set(), addTag(tag) { this.tags.add(tag); },
+    hasTag(tag) { return this.tags.has(tag); }, remove() { this.isValid = false; },
+  };
+  const entityProperties = new Map();
+  displayEntity.setDynamicProperty = (key, value) => entityProperties.set(key, value);
+  displayEntity.getDynamicProperty = key => entityProperties.get(key);
   const dimension = {
     id: "minecraft:overworld",
-    getEntities() { return [displayEntity]; },
+    getEntities() { return [displayEntity, mascotEntity]; },
     spawnEntity(typeId, location) {
-      assert.equal(typeId, menuConfig.displayId);
-      this.spawnLocation = location;
-      return displayEntity;
+      if (typeId === menuConfig.displayId) {
+        this.spawnLocation = location;
+        return displayEntity;
+      }
+      assert.equal(typeId, mascotEntity.typeId);
+      return mascotEntity;
     },
   };
   player.dimension = dimension;
-  return { player, dimension, displayEntity, properties };
+  return { player, dimension, displayEntity, mascotEntity, properties };
 }
 
 test("opens the original display UI at a virtual anchor with isolated session", () => {
