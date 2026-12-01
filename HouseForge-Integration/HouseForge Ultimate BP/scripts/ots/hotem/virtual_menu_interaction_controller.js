@@ -2,17 +2,11 @@
  * Owns the real player camera/input loop for a virtual HouseForge menu.
  * It never creates a fake Block or mutates the world as a table surrogate.
  */
-import { HudElement, HudVisibility } from "@minecraft/server";
 import {
   applyVirtualJoystickMovement,
   applyVirtualAccept,
   applyVirtualBack,
 } from "./virtual_menu_display_bridge.js";
-
-const HUD_ELEMENTS = [
-  HudElement.Hotbar, HudElement.Health, HudElement.Armor,
-  HudElement.AirBubbles, HudElement.Hunger, HudElement.ProgressBar,
-];
 
 function requireMethod(target, name, label) {
   if (typeof target?.[name] !== "function") {
@@ -24,12 +18,14 @@ export function startVirtualMenuInteraction({
   world, system, player, context, config, structureSlots,
   onAction = () => {},
   onStop = () => {},
+  hudElements,
   inputDelay = 1,
 }) {
   if (!world?.afterEvents?.playerButtonInput?.subscribe ||
       !system?.afterEvents?.scriptEventReceive?.subscribe ||
       typeof system.runInterval !== "function" ||
       typeof system.clearRun !== "function" ||
+      !Array.isArray(hudElements) || !hudElements.length ||
       !Number.isInteger(inputDelay) || inputDelay < 0) {
     throw new TypeError("Bedrock world/system event and interval APIs are required.");
   }
@@ -94,7 +90,7 @@ export function startVirtualMenuInteraction({
       player.inputPermissions.setPermissionCategory(6, true);
       player.camera.clear();
       player.camera.setFov({ fov: 70 });
-      player.onScreenDisplay.setHudVisibility(HudVisibility.Reset, HUD_ELEMENTS);
+      player.onScreenDisplay.resetHudElementsVisibility();
       player.setDynamicProperty?.("ots_hotem:on_interact", false);
       player.setDynamicProperty?.("ots_hotem:loop", undefined);
       if (entity.isValid) entity.setProperty(config.displayId + ".interact", false);
@@ -112,7 +108,7 @@ export function startVirtualMenuInteraction({
     rotation: { x: 0, y: 180 },
   });
   player.camera.setFov({ fov: player.getDynamicProperty?.("ots_hotem:setting_ui_scale") ?? 95 });
-  player.onScreenDisplay.setHudVisibility(HudVisibility.Hide, HUD_ELEMENTS);
+  player.onScreenDisplay.setHudVisibility("hide", hudElements);
   player.setDynamicProperty?.("ots_hotem:on_interact", true);
 
   intervalId = system.runInterval(() => {
