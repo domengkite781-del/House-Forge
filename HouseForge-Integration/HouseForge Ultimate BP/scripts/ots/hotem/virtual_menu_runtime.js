@@ -101,10 +101,14 @@ export function openVirtualMenuRuntime({
     if (!displayEntity || typeof displayEntity.id !== "string" ||
         displayEntity.typeId !== config.displayId ||
         typeof displayEntity.setProperty !== "function" ||
+        typeof displayEntity.addTag !== "function" ||
         typeof displayEntity.remove !== "function") {
       throw new Error("The display entity could not be spawned with the expected runtime API.");
     }
 
+    // Original display entities despawn outside their matching table unless
+    // explicitly marked as a HouseForge virtual-session display.
+    displayEntity.addTag("houseforge:virtual");
     const initialMenu = initializeVirtualDisplay(displayEntity, config);
 
     if (onDisplaySpawned) onDisplaySpawned(displayEntity, config);
