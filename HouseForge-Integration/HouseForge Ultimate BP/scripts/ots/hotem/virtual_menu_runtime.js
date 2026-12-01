@@ -192,3 +192,42 @@ export function finalizeVirtualMenuRuntime(player, displayEntity, outcome = "can
   if (displayEntity.isValid) displayEntity.remove();
   return closed;
 }
+
+/**
+ * Re-open an existing virtual session after a preview/selection step.
+ * This deliberately reuses the original display entity and never spawns a
+ * second UI entity or resets the selected/build lifecycle.
+ */
+export function resumeVirtualMenuRuntime({ player, config }) {
+  validateConfig(config);
+  if (!player || typeof player.id !== "string" || !player.dimension?.id) {
+    throw new TypeError("A valid Bedrock player is required.");
+  }
+  const session = getBuildSession(player);
+  if (!session) return undefined;
+  if (session.mode !== (config.blockId === "ots_hotem:plot_table" ? "plot" : "builder")) {
+    throw new Error("The active HouseForge session belongs to the other Compass mode.");
+  }
+  if (typeof player.dimension.getEntities !== "function") {
+    throw new TypeError("The active dimension must support entity lookup.");
+  }
+  const matches = player.dimension.getEntities({
+    location: session.anchor,
+    maxDistance: 2,
+    type: config.displayId,
+  });
+  const displayEntity = matches.find(entity =>
+    entity?.isValid && entity.id === session.displayEntityId &&
+    entity.typeId === config.displayId
+  );
+  if (!displayEntity) {
+    throw new Error("The active HouseForge display entity could not be found.");
+  }
+  const context = createVirtualMenuContext({
+    player,
+    session,
+    config,
+    displayEntity,
+  });
+  return Object.freeze({ session, context, displayEntity, resumed: true });
+}
