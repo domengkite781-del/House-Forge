@@ -10,6 +10,7 @@ on:
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_runtime.js"
       - "tests/virtual_menu_navigation.test.js"
       - "tests/virtual_menu_session_controller.test.js"
+      - "tests/virtual_menu_context.test.js"
       - "tests/virtual_menu_runtime.test.js"
       - "engineering/stage3c_patch_ots_placer.py"
       - ".github/workflows/houseforge-stage3c-virtual-menu-navigation.yml"
