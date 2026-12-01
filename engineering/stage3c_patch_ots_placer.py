@@ -33,15 +33,21 @@ def replace_once(before, after, label, count=1):
         raise RuntimeError("Stage 3C source anchor missing: " + label)
     source = source.replace(before, after, count)
 
-def replace_region(start_anchor, end_anchor, replacement, label):
+def replace_region(start_anchor, end_anchor, replacement, label, scope_anchor):
     global source
-    if source.count(start_anchor) != 1 or source.count(end_anchor) != 1:
+    scope_start = source.index(scope_anchor)
+    scope_end = source.find("\nfunction ", scope_start + len(scope_anchor))
+    if scope_end < 0:
+        scope_end = len(source)
+    scoped = source[scope_start:scope_end]
+    if scoped.count(start_anchor) != 1 or scoped.count(end_anchor) != 1:
         raise RuntimeError("Stage 3C source region anchors missing or ambiguous: " + label)
-    start = source.index(start_anchor)
-    end = source.index(end_anchor, start + len(start_anchor))
+    start = scoped.index(start_anchor)
+    end = scoped.index(end_anchor, start + len(start_anchor))
     if end < start:
         raise RuntimeError("Invalid Stage 3C source region: " + label)
-    source = source[:start] + replacement + source[end:]
+    scoped = scoped[:start] + replacement + scoped[end:]
+    source = source[:scope_start] + scoped + source[scope_end:]
 
 category_before = """        const menuCols = config.menuCols || menuOrder.length;
         const totalRows = Math.ceil(menuOrder.length / menuCols);
@@ -94,6 +100,7 @@ replace_region(
 
 """,
     "marker-aware placement geometry",
+    "function handleSelect(",
 )
 replace_region(
     "  // ===== center house =====",
@@ -105,6 +112,7 @@ replace_region(
 
 """,
     "placement buffer and mega-lot geometry",
+    "function handleSelect(",
 )
 
 confirm_before = """        if (MOVEX === -1 && MOVEY === 0) {
