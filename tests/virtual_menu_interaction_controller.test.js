@@ -86,7 +86,7 @@ test("starts the original-style camera/HUD loop and routes joystick movement", (
   assert.ok(f.calls.some(call => call[0] === "camera"));
   assert.ok(f.calls.some(call => call[0] === "hud-hide" && call[1] === "hide-enum"));
   f.getLoop()();
-  assert.equal(f.display.getProperty(config.strProps.single), 2);
+  assert.equal(f.display.getProperty(config.displayId + ".menu"), "mega");
   assert.ok(f.calls.some(call => call[0] === "teleport"));
 });
 
