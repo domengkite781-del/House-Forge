@@ -16,6 +16,7 @@ import {
   closeBuildSession,
 } from "./virtual_session_store.js";
 import { createVirtualMenuContext } from "./virtual_menu_context.js";
+import { initializeVirtualDisplay } from "./virtual_menu_display_bridge.js";
 
 function requireFunction(value, label) {
   if (typeof value !== "function") throw new TypeError(label + " must be a function.");
@@ -104,12 +105,7 @@ export function openVirtualMenuRuntime({
       throw new Error("The display entity could not be spawned with the expected runtime API.");
     }
 
-    const initialMenu = config.menuOrder[0];
-    displayEntity.setProperty(config.displayId + ".interact", true);
-    displayEntity.setProperty(config.displayId + ".menu", initialMenu);
-    for (const category of config.menuOrder) {
-      displayEntity.setProperty(config.strProps[category], 0);
-    }
+    const initialMenu = initializeVirtualDisplay(displayEntity, config);
 
     if (onDisplaySpawned) onDisplaySpawned(displayEntity, config);
 
