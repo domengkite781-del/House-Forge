@@ -42,20 +42,11 @@ jobs:
           incoming = Path("incoming")
           archives = list(incoming.rglob("HouseForge-Ultimate-Stage2-Source.zip"))
           if len(archives) != 1:
-              raise RuntimeError(f"Expected one Stage 2 ZIP, found {len(archives)}")
-
-          outer = Path("work/outer")
-          outer.mkdir(parents=True, exist_ok=True)
-          with zipfile.ZipFile(archives[0]) as z:
-              z.extractall(outer)
-
-          nested = list(outer.rglob("HouseForge-Ultimate-Stage2-Source.zip"))
-          if len(nested) != 1:
-              raise RuntimeError(f"Expected nested source ZIP, found {len(nested)}")
+              raise RuntimeError(f"Expected one Stage 2 source ZIP, found {len(archives)}")
 
           payload = Path("work/payload")
           payload.mkdir(parents=True, exist_ok=True)
-          with zipfile.ZipFile(nested[0]) as z:
+          with zipfile.ZipFile(archives[0]) as z:
               base = payload.resolve()
               for item in z.infolist():
                   target = (payload / item.filename).resolve()
