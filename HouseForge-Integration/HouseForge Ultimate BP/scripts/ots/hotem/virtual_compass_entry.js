@@ -51,6 +51,7 @@ function forwardAnchor(player, distance = 3) {
  * @param {object} args.itemStack Real used ItemStack.
  * @param {object} args.configs Original TABLE_CONFIG map keyed by block id.
  * @param {number} [args.anchorDistance=3]
+ * @param {"builder"|"plot"} [args.mode] Explicit mode override from the player's Compass setting.
  * @param {number} [args.tick]
  * @param {function} [args.openRuntime=openVirtualMenuRuntime]
  * @returns {object|undefined} Runtime result, or undefined for unrelated items.
@@ -61,6 +62,7 @@ export function openHouseForgeFromCompass({
   configs,
   anchorDistance = 3,
   tick,
+  mode: requestedMode,
   openRuntime = openVirtualMenuRuntime,
 }) {
   if (itemStack?.typeId !== HOUSEFORGE_COMPASS_ID) return undefined;
@@ -72,7 +74,8 @@ export function openHouseForgeFromCompass({
     throw new TypeError("openRuntime must be a function.");
   }
 
-  const mode = itemStack.getDynamicProperty?.("houseforge:mode") === "plot"
+  const storedMode = itemStack.getDynamicProperty?.("houseforge:mode");
+  const mode = requestedMode === "plot" || (requestedMode !== "builder" && storedMode === "plot")
     ? "plot"
     : "builder";
   const configKey = mode === "plot"
