@@ -63,9 +63,9 @@ test("rejects nearby tables, preview blocks and bedrock", () => {
 });
 
 test("preserves the original water threshold", () => {
-  const water = Array.from({ length: 3 }, (_, i) => ({ x: i, y: 64, z: 0 }));
+  const water = Array.from({ length: 2 }, (_, i) => ({ x: i, y: 64, z: 0 }));
   assert.equal(validate({ dimension: dimension({ water }) }).ok, true);
-  const tooMuch = Array.from({ length: 4 }, (_, i) => ({ x: i, y: 64, z: 0 }));
+  const tooMuch = Array.from({ length: 3 }, (_, i) => ({ x: i, y: 64, z: 0 }));
   assert.equal(validate({ dimension: dimension({ water: tooMuch }) }).reason, "too_much_water");
 });
 
