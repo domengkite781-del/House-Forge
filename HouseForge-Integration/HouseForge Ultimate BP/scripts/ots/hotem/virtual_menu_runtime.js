@@ -153,11 +153,11 @@ export function openVirtualMenuRuntime({
 }
 
 /**
- * Ends only the display/UI layer. It intentionally does not close the build
- * session because preview, selected, building, and completion handlers may
- * still require that session after the camera/menu closes.
+ * Ends the camera/input interaction while retaining the display entity and
+ * build session. The original selection/build/cancel/done handlers still
+ * depend on this entity after the menu closes, so it must not be removed here.
  */
-export function releaseVirtualMenuDisplay(player, displayEntity) {
+export function endVirtualMenuInteraction(player, displayEntity) {
   if (!player || typeof player.id !== "string" || !player.id) {
     throw new TypeError("A valid player is required.");
   }
@@ -166,10 +166,28 @@ export function releaseVirtualMenuDisplay(player, displayEntity) {
   if (!displayEntity || displayEntity.id !== session.displayEntityId) {
     throw new Error("Display entity does not belong to this player's active session.");
   }
-  if (displayEntity.isValid) {
-    displayEntity.setProperty(session.displayEntityId ? displayEntity.typeId + ".interact" : "", false);
-    displayEntity.remove();
-  }
-  updateBuildSession(player, { displayEntityId: undefined }, session.updatedAtTick);
+  displayEntity.setProperty(displayEntity.typeId + ".interact", false);
   return true;
+}
+
+/**
+ * Final teardown for a caller that has already completed all world cleanup.
+ * Keep this separate from endVirtualMenuInteraction so preview/build handlers
+ * can continue using the original display entity until their work is done.
+ */
+export function finalizeVirtualMenuRuntime(player, displayEntity, outcome = "cancelled") {
+  if (!player || typeof player.id !== "string" || !player.id) {
+    throw new TypeError("A valid player is required.");
+  }
+  const session = getBuildSession(player);
+  if (!session) return undefined;
+  if (!displayEntity || displayEntity.id !== session.displayEntityId) {
+    throw new Error("Display entity does not belong to this player's active session.");
+  }
+  if (outcome !== "cancelled" && outcome !== "completed") {
+    throw new TypeError('outcome must be "cancelled" or "completed".');
+  }
+  const closed = closeBuildSession(player, outcome);
+  if (displayEntity.isValid) displayEntity.remove();
+  return closed;
 }
