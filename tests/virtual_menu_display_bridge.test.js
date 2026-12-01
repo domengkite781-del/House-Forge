@@ -8,6 +8,8 @@ import {
   moveVirtualDisplaySelection,
   setVirtualDisplayCategory,
   applyVirtualJoystickMovement,
+  applyVirtualAccept,
+  applyVirtualBack,
 } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_display_bridge.js";
 
 const config = {
@@ -131,5 +133,50 @@ test("joystick controller preserves confirm/cancel left-right toggle", () => {
   });
   assert.equal(result.shouldUpdate, true);
   assert.equal(entity.getProperty(config.displayId + ".menu"), "in_cancel");
+  clearBuildSession(player);
+});
+
+const testSlots = {
+  single: { 1: "house_1" },
+  mega: { 1: "mega_house_1" },
+  environment: {},
+  build_misc: {},
+};
+
+test("Accept enters a category and initializes its first legacy slot", () => {
+  const { player, entity } = fixture();
+  const result = applyVirtualAccept({ player, entity, config, structureSlots: testSlots, tick: 20 });
+  assert.deepEqual(result, { action: "enter_category", category: "single" });
+  assert.equal(entity.getProperty(config.displayId + ".menu"), "in_single");
+  assert.equal(entity.getProperty(config.strProps.single), 1);
+  clearBuildSession(player);
+});
+
+test("Builder mega selection preserves the original confirmation step", () => {
+  const { player, entity } = fixture();
+  entity.setProperty(config.displayId + ".menu", "mega");
+  assert.equal(applyVirtualAccept({ player, entity, config, structureSlots: testSlots }).action, "enter_category");
+  assert.equal(applyVirtualAccept({ player, entity, config, structureSlots: testSlots }).action, "confirm_mega");
+  const confirmed = applyVirtualAccept({ player, entity, config, structureSlots: testSlots });
+  assert.equal(confirmed.action, "confirm_structure");
+  assert.equal(confirmed.selection.structureId, "mega_house_1");
+  clearBuildSession(player);
+});
+
+test("Back returns from category and confirmation screens without a table raycast", () => {
+  const { player, entity } = fixture();
+  setVirtualDisplayCategory({ player, entity, config, category: "single" });
+  assert.deepEqual(applyVirtualBack({ player, entity, config }), { changed: true, menu: "single" });
+  entity.setProperty(config.displayId + ".menu", "in_confirm");
+  assert.deepEqual(applyVirtualBack({ player, entity, config }), { changed: true, menu: "in_mega" });
+  clearBuildSession(player);
+});
+
+test("non-mega Builder categories return a selection action directly", () => {
+  const { player, entity } = fixture();
+  setVirtualDisplayCategory({ player, entity, config, category: "single" });
+  const result = applyVirtualAccept({ player, entity, config, structureSlots: testSlots });
+  assert.equal(result.action, "select_structure");
+  assert.equal(result.selection.structureId, "house_1");
   clearBuildSession(player);
 });
