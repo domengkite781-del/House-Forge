@@ -157,9 +157,12 @@ export function applyVirtualJoystickMovement({
 /** Reproduce the original category-enter / mega-confirm / select decision. */
 export function applyVirtualAccept({ player, entity, config, structureSlots, tick }) {
   assertEntity(entity, config);
-  assertSession(player, entity);
+  const session = assertSession(player, entity);
   const menu = entity.getProperty(config.displayId + ".menu");
 
+  if (menu === "done" && session.phase === "building") {
+    return Object.freeze({ action: "build_in_progress" });
+  }
   if (menu === "build") return Object.freeze({ action: "build_structure" });
   if (menu === "cancel") return Object.freeze({ action: "cancel_structure" });
   if (menu === "done") return Object.freeze({ action: "complete_structure" });
