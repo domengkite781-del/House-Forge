@@ -7,11 +7,13 @@ on:
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_navigation.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_session_controller.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_context.js"
-      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_runtime.js"\n      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_compass_entry.js"
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_runtime.js"
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_compass_entry.js"
       - "tests/virtual_menu_navigation.test.js"
       - "tests/virtual_menu_session_controller.test.js"
       - "tests/virtual_menu_context.test.js"
-      - "tests/virtual_menu_runtime.test.js"\n      - "tests/virtual_compass_entry.test.js"
+      - "tests/virtual_menu_runtime.test.js"
+      - "tests/virtual_compass_entry.test.js"
       - "engineering/stage3c_patch_ots_placer.py"
       - ".github/workflows/houseforge-stage3c-virtual-menu-navigation.yml"
 
@@ -101,7 +103,8 @@ jobs:
               bp / "scripts/ots/hotem/virtual_menu_navigation.js",
               bp / "scripts/ots/hotem/virtual_menu_session_controller.js",
               bp / "scripts/ots/hotem/virtual_menu_context.js",
-              bp / "scripts/ots/hotem/virtual_menu_runtime.js",\n              bp / "scripts/ots/hotem/virtual_compass_entry.js",
+              bp / "scripts/ots/hotem/virtual_menu_runtime.js",
+              bp / "scripts/ots/hotem/virtual_compass_entry.js",
           ]
           for path in [placer, *modules]:
               if not path.is_file():
@@ -111,12 +114,15 @@ jobs:
               if handler not in placer_text:
                   raise RuntimeError("Original handler missing: " + handler)
           context = modules[4].read_text(encoding="utf-8")
-          runtime = modules[5].read_text(encoding="utf-8")\n          compass = modules[6].read_text(encoding="utf-8")
+          runtime = modules[5].read_text(encoding="utf-8")
+          compass = modules[6].read_text(encoding="utf-8")
           if "openVirtualMenuRuntime" not in runtime or "endVirtualMenuInteraction" not in runtime or "finalizeVirtualMenuRuntime" not in runtime:
               raise RuntimeError("Virtual menu runtime entry/lifecycle API missing.")
           if "createVirtualMenuContext" not in context or "setType" in context or "setPermutation" in context:
               raise RuntimeError("Virtual menu context must be explicit and must not emulate Block mutations.")
-          if "openHouseForgeFromCompass" not in compass or "HOUSEFORGE_COMPASS_ID" not in compass:\n              raise RuntimeError("Unified compass entry adapter missing.")\n          nav = modules[2].read_text(encoding="utf-8")
+          if "openHouseForgeFromCompass" not in compass or "HOUSEFORGE_COMPASS_ID" not in compass:
+              raise RuntimeError("Unified compass entry adapter missing.")
+          nav = modules[2].read_text(encoding="utf-8")
           for api in ("resolveGridMovement", "resolveMenuMovement", "toSessionSelectionIndex", "toLegacyStructureSlot"):
               if f"function {api}" not in nav and f" {api}(" not in nav:
                   raise RuntimeError("Navigation API missing: " + api)
