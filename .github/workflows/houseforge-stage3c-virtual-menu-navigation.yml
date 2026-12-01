@@ -115,6 +115,8 @@ jobs:
               if not path.is_file():
                   raise RuntimeError("Required source missing: " + str(path))
           placer_text = placer.read_text(encoding="utf-8")
+          if "export const TABLE_CONFIG" not in placer_text:
+              raise RuntimeError("Original Builder/Plot TABLE_CONFIG export missing from patched source.")
           for handler in ("function StructureMenu(", "function playerControlsWithDelay(", "function handleAccept(", "function handleBuild(", "function handleSelect(", "function handleCancel(", "function handleDone("):
               if handler not in placer_text:
                   raise RuntimeError("Original handler missing: " + handler)
