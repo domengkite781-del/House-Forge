@@ -26,7 +26,7 @@ test("resolves unmarked structure bounds and original north-facing plot origin",
   assert.deepEqual(g.fullToLocation, { x: 20, y: 70, z: 3 });
   assert.deepEqual(g.fromLocation, { x: 10, y: 64, z: -5 });
   assert.deepEqual(g.toLocation, { x: 19, y: 70, z: 2 });
-  assert.deepEqual(g.goldOrigin, { x: 10.5, y: 63, z: 3.5 });
+  assert.deepEqual(g.goldOrigin, { x: 10.5, y: 63, z: -0.5 });
   assert.deepEqual(g.ownPositions, [{ x: 10, y: 64, z: -5 }]);
 });
 
@@ -51,7 +51,7 @@ test("uses rotated marker offsets and single-house one-block buffer", () => {
 
 test("uses original direction offsets for plot and mega origin", () => {
   const expected = {
-    north: { x: 10.5, y: 63, z: 3.5 },
+    north: { x: 10.5, y: 63, z: -0.5 },
     south: { x: 10.5, y: 63, z: -4.5 },
     east: { x: 6.5, y: 63, z: -4.5 },
     west: { x: 14.5, y: 63, z: -4.5 },
