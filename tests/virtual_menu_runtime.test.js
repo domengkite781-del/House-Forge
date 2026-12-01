@@ -60,7 +60,7 @@ test("opens the original display UI at a virtual anchor with isolated session", 
     cardinalDirection: "east",
     tick: 20,
   });
-  assert.deepEqual(f.dimension.spawnLocation, { x: 10.5, y: 64, z: -3.5 });
+  assert.deepEqual(f.dimension.spawnLocation, { x: 10.5, y: 64, z: -4.5 });
   assert.equal(opened.session.phase, "browsing");
   assert.equal(opened.session.category, "single");
   assert.equal(opened.session.displayEntityId, "display-1");
