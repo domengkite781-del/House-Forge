@@ -86,7 +86,7 @@ export function moveVirtualDisplaySelection({ player, entity, config, category, 
   const nextIndex = resolveGridMovement({
     index: currentIndex,
     itemCount: config.propertyLimit[category],
-    columns: 4,
+    columns: config.menuCols || 4,
     x, y,
   });
   const nextSlot = toLegacyStructureSlot(nextIndex, config.propertyLimit[category]);
@@ -107,4 +107,45 @@ export function setVirtualDisplayCategory({ player, entity, config, category, ti
   entity.setProperty(config.strProps[category], 1);
   updateBuildSession(player, { category, selectionIndex: 0 }, tick);
   return category;
+}
+
+/**
+ * Apply one edge-triggered joystick update using the original input thresholds,
+ * axis convention, and per-category grid dimensions. The caller owns the
+ * interval/tick clock; this function owns only menu/entity/session state.
+ */
+export function applyVirtualJoystickMovement({
+  player, entity, config, movement, lastMovementState = { x: 0, y: 0 },
+  currentTick, lastInputTime = 0, delay = 1, tick = currentTick,
+}) {
+  assertEntity(entity, config);
+  assertSession(player, entity);
+  if (!movement || !Number.isFinite(movement.x) || !Number.isFinite(movement.y)) {
+    throw new TypeError("A finite Bedrock movement vector is required.");
+  }
+  if (![currentTick, lastInputTime, delay].every(Number.isFinite) || delay < 0) {
+    throw new TypeError("Joystick timing values must be finite and delay non-negative.");
+  }
+  const threshold = 0.5;
+  const x = Math.abs(movement.x) >= threshold ? (movement.x > 0 ? -1 : 1) : 0;
+  const y = Math.abs(movement.y) >= threshold ? (movement.y > 0 ? 1 : -1) : 0;
+  const changed = x !== lastMovementState.x || y !== lastMovementState.y;
+  if (!changed || currentTick - lastInputTime < delay) {
+    return Object.freeze({ shouldUpdate: false, movement: { x, y } });
+  }
+
+  const menu = entity.getProperty(config.displayId + ".menu");
+  if (config.menuOrder.includes(menu)) {
+    moveVirtualDisplayMenu({ player, entity, config, x, y, tick });
+  } else if (typeof menu === "string" && menu.startsWith("in_") &&
+      menu !== "in_confirm" && menu !== "in_cancel") {
+    const category = menu.slice(3);
+    moveVirtualDisplaySelection({ player, entity, config, category, x, y, tick });
+  } else if (config.blockId === "ots_hotem:builder_table" &&
+      (menu === "in_confirm" || menu === "in_cancel") && x !== 0 && y === 0) {
+    const next = menu === "in_confirm" ? "in_cancel" : "in_confirm";
+    entity.setProperty(config.displayId + ".menu", next);
+  }
+
+  return Object.freeze({ shouldUpdate: true, movement: { x, y } });
 }
