@@ -56,6 +56,7 @@ test("creates immutable context from real player/session/display references", ()
 test("rejects cross-player, stale display, and cross-dimension sessions", () => {
   assert.throws(() => createVirtualMenuContext(fixture({
     player: { id: "player-2" },
+    session: { playerId: "player-1" },
   })), /different player/);
   assert.throws(() => createVirtualMenuContext(fixture({
     session: { displayEntityId: "other-display" },
