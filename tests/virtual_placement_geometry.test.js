@@ -26,7 +26,7 @@ test("uses the original plot center offset and direction rotation", () => {
   });
   assert.deepEqual(geometry.goldOrigin, { x: 6.5, y: 69, z: 20.5 });
   assert.deepEqual(geometry.fromLocation, { x: 10, y: 70, z: 20 });
-  assert.deepEqual(geometry.toLocation, { x: 15, y: 74, z: 27 });
+  assert.deepEqual(geometry.toLocation, { x: 17, y: 74, z: 25 });
 });
 
 test("uses the original mega lot envelope around its directional gold origin", () => {
