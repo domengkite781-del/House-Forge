@@ -106,6 +106,9 @@ jobs:
           for handler in ("function StructureMenu(", "function playerControlsWithDelay(", "function handleAccept(", "function handleBuild(", "function handleSelect(", "function handleCancel(", "function handleDone("):
               if handler not in placer_text:
                   raise RuntimeError("Original handler missing: " + handler)
+          context = modules[4].read_text(encoding="utf-8")
+          if "createVirtualMenuContext" not in context or "setType" in context or "setPermutation" in context:
+              raise RuntimeError("Virtual menu context must be explicit and must not emulate Block mutations.")
           nav = modules[2].read_text(encoding="utf-8")
           for api in ("resolveGridMovement", "resolveMenuMovement", "toSessionSelectionIndex", "toLegacyStructureSlot"):
               if f"function {api}" not in nav and f" {api}(" not in nav:
