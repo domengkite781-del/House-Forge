@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { createVirtualMenuContext } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_context.js";
 
 const config = {
+  blockId: "ots_hotem:builder_table",
+  hasConnect: true,
   displayId: "ots_hotem:builder_table_display",
   menuOrder: ["single", "mega", "environment", "build_misc"],
   propertyLimit: { single: 45, mega: 27, environment: 20, build_misc: 48 },
@@ -44,7 +46,9 @@ test("creates immutable context from real player/session/display references", ()
   assert.equal(context.phase, "browsing");
   assert.equal(context.rotation, 180);
   assert.equal(context.isVirtual, true);
-  assert.deepEqual(context.ownPositions, []);
+  assert.equal(context.blockId, config.blockId);
+  assert.equal(context.hasConnect, true);
+  assert.deepEqual(context.ownPositions, [{ x: 10, y: 64, z: -5 }]);
   assert.deepEqual(context.location, { x: 10, y: 64, z: -5 });
   assert.deepEqual(context.center, { x: 10.5, y: 64.5, z: -4.5 });
   assert.deepEqual(context.offset(2, 1, -3), { x: 12, y: 65, z: -8 });
