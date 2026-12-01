@@ -42,7 +42,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
-          import hashlib, io, json, re, subprocess, zipfile
+          import hashlib, io, json, re, shutil, subprocess, zipfile
 
           source_zip = Path("incoming/HouseForge-Stage3C-Virtual-Menu-Navigation.zip")
           root = Path("work/payload"); root.mkdir(parents=True, exist_ok=True)
@@ -118,7 +118,7 @@ jobs:
 
           js = list(bp.rglob("*.js"))
           Path("js-files.txt").write_text("\n".join(str(p) for p in js))
-          out = Path("dist"); out.mkdir()
+          out = Path("dist"); shutil.rmtree(out, ignore_errors=True); out.mkdir()
           def pack(folder, output):
               with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as z:
                   for f in sorted(folder.rglob("*")):
