@@ -1,0 +1,24 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "houseforge:houseforge_compass",
+      "menu_category": {
+        "category": "items",
+        "is_hidden_in_commands": false
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "item.houseforge:houseforge_compass.name"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "houseforge:houseforge_compass"
+        }
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:max_stack_size": 1
+    }
+  }
+}
