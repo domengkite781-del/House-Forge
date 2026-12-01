@@ -7,6 +7,8 @@
  * all world mutations remain calls against the real Dimension/Entity APIs.
  */
 
+const DIRECTION_ROTATION = Object.freeze({ north: 180, east: 90, south: 0, west: 270 });
+
 const ACTIVE_PHASES = new Set([
   "opening", "browsing", "previewing", "selected", "building",
 ]);
@@ -107,6 +109,9 @@ export function createVirtualMenuContext({ player, session, config, displayEntit
     location,
     center,
     direction: session.cardinalDirection ?? "north",
+    rotation: DIRECTION_ROTATION[session.cardinalDirection ?? "north"],
+    isVirtual: true,
+    ownPositions: Object.freeze([]),
     menuOrder,
     propertyLimit,
     strProps,
