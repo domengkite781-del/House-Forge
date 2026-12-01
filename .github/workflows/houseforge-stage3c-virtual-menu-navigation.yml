@@ -170,10 +170,10 @@ jobs:
           runtime = modules[5].read_text(encoding="utf-8")
           compass = modules[6].read_text(encoding="utf-8")
           compass_hook = modules[7].read_text(encoding="utf-8")
-          display_bridge = modules[7].read_text(encoding="utf-8")
-          selection_resolver = modules[8].read_text(encoding="utf-8")
-          placement_geometry = modules[9].read_text(encoding="utf-8")
-          placement_validator = modules[10].read_text(encoding="utf-8")
+          display_bridge = modules[8].read_text(encoding="utf-8")
+          selection_resolver = modules[9].read_text(encoding="utf-8")
+          placement_geometry = modules[10].read_text(encoding="utf-8")
+          placement_validator = modules[11].read_text(encoding="utf-8")
           if "openVirtualMenuRuntime" not in runtime or "endVirtualMenuInteraction" not in runtime or "finalizeVirtualMenuRuntime" not in runtime:
               raise RuntimeError("Virtual menu runtime entry/lifecycle API missing.")
           if "createVirtualMenuContext" not in context or "setType" in context or "setPermutation" in context:
