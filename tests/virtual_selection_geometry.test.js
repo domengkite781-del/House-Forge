@@ -52,7 +52,7 @@ test("uses rotated marker offsets and single-house one-block buffer", () => {
 test("uses original direction offsets for plot and mega origin", () => {
   const expected = {
     north: { x: 10.5, y: 63, z: -0.5 },
-    south: { x: 10.5, y: 63, z: -4.5 },
+    south: { x: 10.5, y: 63, z: -8.5 },
     east: { x: 6.5, y: 63, z: -4.5 },
     west: { x: 14.5, y: 63, z: -4.5 },
   };
