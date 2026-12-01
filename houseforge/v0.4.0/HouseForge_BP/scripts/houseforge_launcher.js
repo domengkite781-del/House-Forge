@@ -1,10 +1,25 @@
-import { world, ItemStack } from "@minecraft/server";
+import {
+    world,
+    system,
+    ItemStack,
+    HudElement,
+    HudVisibility,
+} from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import { TABLE_CONFIG } from "./ots/hotem/ots_placer.js";
+import { STRUCT_SLOTS } from "./ots/hotem/main.js";
+import { registerHouseForgeCompass } from "./ots/hotem/virtual_compass_item_hook.js";
+import { startVirtualMenuInteraction } from "./ots/hotem/virtual_menu_interaction_controller.js";
 
 const PREFIX = "§8[§5HouseForge§8]§r ";
-const TABLES = [
-    "ots_hotem:builder_table",
-    "ots_hotem:plot_table"
+const COMPASS_ID = "houseforge:houseforge_compass";
+const HUD_ELEMENTS = [
+    HudElement.Hotbar,
+    HudElement.Health,
+    HudElement.Armor,
+    HudElement.AirBubbles,
+    HudElement.Hunger,
+    HudElement.ProgressBar,
 ];
 
 function msg(player, text) {
@@ -12,50 +27,26 @@ function msg(player, text) {
 }
 
 function show(player, form, callback) {
-    form.show(player).then(r => {
-        if (!r.canceled && r.selection !== undefined) {
-            callback(r.selection);
-        }
+    form.show(player).then(result => {
+        if (!result.canceled && result.selection !== undefined) callback(result.selection);
     }).catch(() => msg(player, "Could not open HouseForge."));
 }
 
-function giveTables(player) {
+function giveCompass(player) {
     try {
-        const inventory =
-            player.getComponent("minecraft:inventory")?.container;
-
-        if (!inventory) {
-            return msg(player, "Inventory unavailable.");
-        }
-
-        const missing = TABLES.filter(id => {
-            for (let i = 0; i < inventory.size; i++) {
-                if (inventory.getItem(i)?.typeId === id) {
-                    return false;
-                }
+        const inventory = player.getComponent("minecraft:inventory")?.container;
+        if (!inventory) return msg(player, "Inventory unavailable.");
+        for (let i = 0; i < inventory.size; i++) {
+            if (inventory.getItem(i)?.typeId === COMPASS_ID) {
+                return msg(player, "You already have the HouseForge Compass.");
             }
-            return true;
-        });
-
-        if (!missing.length) {
-            return msg(player, "You already have both tables.");
         }
-
-        let failed = false;
-
-        for (const id of missing) {
-            const leftover = inventory.addItem(new ItemStack(id, 1));
-            if (leftover) failed = true;
-        }
-
-        msg(
-            player,
-            failed
-                ? "Inventory full. Make room and try again."
-                : "Builder and Plot tables added. Place and interact to use the original joystick interface."
-        );
+        const leftover = inventory.addItem(new ItemStack(COMPASS_ID, 1));
+        msg(player, leftover
+            ? "Inventory full. Make room and try again."
+            : "HouseForge Compass added. Hold it and use it to open the builder.");
     } catch {
-        msg(player, "Could not add tables. Check active packs.");
+        msg(player, "Could not add the Compass. Check that both HouseForge packs are active.");
     }
 }
 
@@ -66,34 +57,32 @@ function home(player) {
             .title("§l§5HOUSEFORGE §8/ §fBUILDER HUB")
             .body(
                 "§7YOUR BUILDING WORKSPACE\n\n" +
-                "§fOriginal House Builder content integrated.\n" +
-                "§fBuildmatica Plus included in this addon.\n\n" +
+                "§fOne Compass opens House Builder or Plot mode.\n" +
+                "§7Sneak-use the Compass to switch modes.\n\n" +
                 "§8Made by §dShirou3078"
             )
-            .button("§bGet Builder Tables")
-            .button("§dHow to Build")
+            .button("§dGet HouseForge Compass")
+            .button("§bHow to Use")
             .button("§6Credits")
             .button("§7About"),
         choice => {
-            if (choice === 0) giveTables(player);
-
+            if (choice === 0) giveCompass(player);
             if (choice === 1) {
                 show(
                     player,
                     new ActionFormData()
-                        .title("§l§dHOW TO BUILD")
+                        .title("§l§dHOW TO USE")
                         .body(
-                            "§f1. Get a Builder or Plot Table.\n" +
-                            "2. Place the table.\n" +
-                            "3. Interact with it.\n" +
-                            "4. Use your joystick/controller stick to navigate the original structure-selection interface.\n" +
-                            "5. Follow the on-screen prompts."
+                            "§f1. Get the HouseForge Compass.\n" +
+                            "2. Hold it and use it to open the menu.\n" +
+                            "3. Sneak-use it to switch Builder / Plot mode.\n" +
+                            "4. Move your joystick to navigate.\n" +
+                            "5. Sneak again to close the menu."
                         )
                         .button("Back"),
                     () => home(player)
                 );
             }
-
             if (choice === 2) {
                 show(
                     player,
@@ -108,15 +97,14 @@ function home(player) {
                     () => home(player)
                 );
             }
-
             if (choice === 3) {
                 show(
                     player,
                     new ActionFormData()
                         .title("§l§5ABOUT HOUSEFORGE")
                         .body(
-                            "§fHOUSEFORGE v0.4.0\n\n" +
-                            "§7House Builder BP/RP integrated with original structures, scripts and UI.\n\n" +
+                            "§fHOUSEFORGE ULTIMATE\n\n" +
+                            "§7Unified Compass entry and virtual House Builder menu.\n\n" +
                             "§8Made by Shirou3078."
                         )
                         .button("Back"),
@@ -127,11 +115,34 @@ function home(player) {
     );
 }
 
+registerHouseForgeCompass({
+    world,
+    system,
+    configs: TABLE_CONFIG,
+    startInteraction(player, context) {
+        const config = Object.values(TABLE_CONFIG).find(entry => entry.displayId === context.displayId);
+        if (!config) throw new Error("Original House Builder configuration is missing.");
+        startVirtualMenuInteraction({
+            world,
+            system,
+            player,
+            context,
+            config,
+            structureSlots: STRUCT_SLOTS,
+            hudElements: HUD_ELEMENTS,
+            hudVisibilityHide: HudVisibility.Hide,
+            onAction(result) {
+                if (result.action === "invalid_selection") {
+                    msg(player, "That structure slot is unavailable.");
+                }
+            },
+        });
+    },
+});
+
 world.afterEvents.itemUse.subscribe(event => {
-    if (
-        event.itemStack?.typeId === "minecraft:compass" &&
-        event.source?.typeId === "minecraft:player"
-    ) {
+    if (event.itemStack?.typeId === "minecraft:book" &&
+        event.source?.typeId === "minecraft:player") {
         home(event.source);
     }
 });
