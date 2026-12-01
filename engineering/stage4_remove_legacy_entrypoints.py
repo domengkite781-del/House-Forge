@@ -134,7 +134,7 @@ for required in (
 ):
     if required not in launcher_text:
         raise RuntimeError("HouseForge launcher is incomplete: missing " + required)
-entrypoint.write_text('import "../houseforge_launcher.js";\\n', encoding="utf-8")
+entrypoint.write_text('import "../houseforge_launcher.js";\n', encoding="utf-8")
 
 # Remove the obsolete selector that exposed Buildmatica Plus and told players
 # the House Builder compass migration was still in development.
