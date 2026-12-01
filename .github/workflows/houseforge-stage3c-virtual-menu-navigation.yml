@@ -131,6 +131,8 @@ jobs:
               if not path.is_file():
                   raise RuntimeError("Required source missing: " + str(path))
           placer_text = placer.read_text(encoding="utf-8")
+          if "validatePlacementArea({" not in placer_text:
+              raise RuntimeError("Original handleSelect was not migrated to shared placement validation.")
           if "resolveVirtualPlacementGeometry({" not in placer_text:
               raise RuntimeError("Original handleSelect was not migrated to marker-aware geometry.")
           if "export const TABLE_CONFIG" not in placer_text:
@@ -186,7 +188,7 @@ jobs:
               "- Table-free selection resolver maps original entity category/slot properties back to the exact STRUCT_SLOTS structure id\n"
               "- Virtual placement planner joins the selected registry entry, saved anchor, cardinal rotation, marker offsets, and structure bounds without mutating the world\n"
               "- Original handleSelect now consumes the pure marker-aware geometry helper for rotated dimensions, marker offsets, buffer, and mega-lot bounds\n"
-              "- World-read-only placement validator preserves original table, high-value block, bedrock, water, plot-tag, and custom-entity safeguards\n"
+              "- Original handleSelect now uses the world-read-only validator for table, high-value block, bedrock, water, plot-tag, and custom-entity safeguards\n"
               "- UI exit preserves the display entity and build session for later preview/build handlers\n"
               "- Explicit zero-based session index and legacy slot conversion\n"
               "- Exhaustive navigation compatibility checks plus virtual lifecycle regression tests\n"
