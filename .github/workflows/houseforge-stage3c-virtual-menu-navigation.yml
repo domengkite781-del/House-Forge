@@ -98,6 +98,7 @@ jobs:
               bp / "scripts/ots/hotem/virtual_anchor_context.js",
               bp / "scripts/ots/hotem/virtual_menu_navigation.js",
               bp / "scripts/ots/hotem/virtual_menu_session_controller.js",
+              bp / "scripts/ots/hotem/virtual_menu_context.js",
           ]
           for path in [placer, *modules]:
               if not path.is_file():
@@ -123,6 +124,7 @@ jobs:
               "- Stage 3B per-player session store and data-only anchor context\n"
               "- Pure joystick grid/category navigation functions\n"
               "- Per-player virtual menu lifecycle controller for category, preview, confirm, build, completion, and cancel\n"
+              "- Typed table-free menu context binds player, session, display entity, category counts, and anchor geometry\n"
               "- Explicit zero-based session index and legacy slot conversion\n"
               "- Exhaustive navigation compatibility checks plus virtual lifecycle regression tests\n"
               "- Original House Builder source, structure registry, and Buildmatica source preserved\n\n"
