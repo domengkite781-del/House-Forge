@@ -3,6 +3,7 @@
         "ots_hotem:guidebook": {"textures": ["textures/ots/hotem/items/guidebook"]},
         "ots_hotem:reroll_token": {"textures": ["textures/ots/hotem/items/reroll_token"]},
         "ots_hotem:hammer": {"textures": ["textures/ots/hotem/items/hammer"]},
+        "houseforge:houseforge_compass": {"textures": ["textures/ots/hotem/items/houseforge_compass"]},
 
         "ots_hotem:villager_trader_spawn_egg": {"textures": ["textures/ots/hotem/items/spawn_egg/villager_trader"]},
         "ots_hotem:iron_golem_spawn_egg": {"textures": ["textures/ots/hotem/items/spawn_egg/iron_golem"]},
