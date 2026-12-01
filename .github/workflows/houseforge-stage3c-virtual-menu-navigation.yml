@@ -174,8 +174,8 @@ jobs:
           placer_text = placer.read_text(encoding="utf-8")
           if "validatePlacementArea({" not in placer_text:
               raise RuntimeError("Original handleSelect was not migrated to shared placement validation.")
-          if "resolveVirtualPlacementGeometry({" not in placer_text:
-              raise RuntimeError("Original handleSelect was not migrated to marker-aware geometry.")
+          if "resolveVirtualSelectionGeometry({" not in placer_text:
+              raise RuntimeError("Original handleSelect was not migrated to table-free selection geometry.")
           if "export const TABLE_CONFIG" not in placer_text:
               raise RuntimeError("Original Builder/Plot TABLE_CONFIG export missing from patched source.")
           for handler in ("function StructureMenu(", "function playerControlsWithDelay(", "function handleAccept(", "function handleBuild(", "function handleSelect(", "function handleCancel(", "function handleDone("):
@@ -255,7 +255,7 @@ jobs:
               "- Table-free joystick controller preserves the original input threshold, edge delay, confirm/cancel toggle, and four-column structure grid\n"
               "- Table-free selection resolver maps original entity category/slot properties back to the exact STRUCT_SLOTS structure id\n"
               "- Virtual placement planner joins the selected registry entry, saved anchor, cardinal rotation, marker offsets, and structure bounds without mutating the world\n"
-              "- Original handleSelect now consumes the pure marker-aware geometry helper for rotated dimensions, marker offsets, buffer, and mega-lot bounds\n"
+              "- Original handleSelect now consumes the pure table-free selection geometry helper for rotated dimensions, marker offsets, buffer, connected-anchor exclusions, and mega-lot bounds\n"
               "- Original handleSelect now uses the world-read-only validator for table, high-value block, bedrock, water, plot-tag, and custom-entity safeguards\n"
               "- UI exit preserves the display entity and build session for later preview/build handlers\n"
               "- Explicit zero-based session index and legacy slot conversion\n"
