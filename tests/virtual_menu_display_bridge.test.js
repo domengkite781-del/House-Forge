@@ -82,7 +82,7 @@ test("rejects a display entity owned by another player session", () => {
   clearBuildSession(player);
 });
 
-test("plot structure grid retains its original three-column navigation", () => {
+test("plot structure grid retains the original four-column navigation", () => {
   const plotConfig = {
     ...config,
     blockId: "ots_hotem:plot_table",
@@ -103,8 +103,8 @@ test("plot structure grid retains its original three-column navigation", () => {
   initializeVirtualDisplay(entity, plotConfig);
   setVirtualDisplayCategory({ player, entity, config: plotConfig, category: "secondhouse" });
   const next = moveVirtualDisplaySelection({ player, entity, config: plotConfig, category: "secondhouse", x: 0, y: -1 });
-  assert.equal(next, 3);
-  assert.equal(entity.getProperty(plotConfig.strProps.secondhouse), 4);
+  assert.equal(next, 4);
+  assert.equal(entity.getProperty(plotConfig.strProps.secondhouse), 5);
   clearBuildSession(player);
 });
 
