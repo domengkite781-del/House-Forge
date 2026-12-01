@@ -11,6 +11,7 @@ on:
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_compass_entry.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_display_bridge.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_selection_resolver.js"
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_placement_geometry.js"
       - "tests/virtual_menu_navigation.test.js"
       - "tests/virtual_menu_session_controller.test.js"
       - "tests/virtual_menu_context.test.js"
@@ -19,6 +20,7 @@ on:
       - "tests/original_menu_config_export.test.js"
       - "tests/virtual_menu_display_bridge.test.js"
       - "tests/virtual_selection_resolver.test.js"
+      - "tests/virtual_placement_geometry.test.js"
       - "houseforge/v0.4.0/HouseForge_BP/scripts/ots/hotem/ots_placer.js"
       - "engineering/stage3c_patch_ots_placer.py"
       - "engineering/stage3c_patch_virtual_display_entities.py"
@@ -81,7 +83,7 @@ jobs:
           source = Path("HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem")
           target = bp / "scripts/ots/hotem"
           target.mkdir(parents=True, exist_ok=True)
-          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js", "virtual_menu_context.js", "virtual_menu_runtime.js", "virtual_compass_entry.js", "virtual_menu_display_bridge.js", "virtual_selection_resolver.js"):
+          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js", "virtual_menu_context.js", "virtual_menu_runtime.js", "virtual_compass_entry.js", "virtual_menu_display_bridge.js", "virtual_selection_resolver.js", "virtual_placement_geometry.js"):
               candidate = source / name
               if not candidate.is_file():
                   raise RuntimeError("Missing engineering module: " + str(candidate))
@@ -120,6 +122,7 @@ jobs:
               bp / "scripts/ots/hotem/virtual_compass_entry.js",
               bp / "scripts/ots/hotem/virtual_menu_display_bridge.js",
               bp / "scripts/ots/hotem/virtual_selection_resolver.js",
+              bp / "scripts/ots/hotem/virtual_placement_geometry.js",
           ]
           for path in [placer, *modules]:
               if not path.is_file():
@@ -135,6 +138,7 @@ jobs:
           compass = modules[6].read_text(encoding="utf-8")
           display_bridge = modules[7].read_text(encoding="utf-8")
           selection_resolver = modules[8].read_text(encoding="utf-8")
+          placement_geometry = modules[9].read_text(encoding="utf-8")
           if "openVirtualMenuRuntime" not in runtime or "endVirtualMenuInteraction" not in runtime or "finalizeVirtualMenuRuntime" not in runtime:
               raise RuntimeError("Virtual menu runtime entry/lifecycle API missing.")
           if "createVirtualMenuContext" not in context or "setType" in context or "setPermutation" in context:
@@ -146,6 +150,8 @@ jobs:
                   raise RuntimeError("Virtual display bridge API missing: " + api)
           if "resolveVirtualSelectedStructure" not in selection_resolver:
               raise RuntimeError("Virtual structure selection resolver API missing.")
+          if "resolveVirtualPlacementGeometry" not in placement_geometry or "setPermutation" in placement_geometry:
+              raise RuntimeError("Virtual placement geometry API missing or world-mutating.")
           nav = modules[2].read_text(encoding="utf-8")
           for api in ("resolveGridMovement", "resolveMenuMovement", "toSessionSelectionIndex", "toLegacyStructureSlot"):
               if f"function {api}" not in nav and f" {api}(" not in nav:
@@ -170,6 +176,7 @@ jobs:
               "- Virtual display bridge synchronizes original entity menu properties with per-player session state\n"
               "- Table-free joystick controller preserves the original input threshold, edge delay, confirm/cancel toggle, and four-column structure grid\n"
               "- Table-free selection resolver maps original entity category/slot properties back to the exact STRUCT_SLOTS structure id\n"
+              "- Pure marker-aware placement geometry preserves original rotated dimensions, marker offsets, buffer, and mega-lot bounds\n"
               "- UI exit preserves the display entity and build session for later preview/build handlers\n"
               "- Explicit zero-based session index and legacy slot conversion\n"
               "- Exhaustive navigation compatibility checks plus virtual lifecycle regression tests\n"
