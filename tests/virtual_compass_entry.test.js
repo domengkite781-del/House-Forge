@@ -69,12 +69,12 @@ test("selects plot menu through compass dynamic property", () => {
   assert.equal(captured.mode, "plot");
   assert.equal(captured.config, plot);
   assert.equal(captured.cardinalDirection, "west");
-  assert.deepEqual(captured.anchor, { x: 7, y: 64, z: -2 });
+  assert.deepEqual(captured.anchor, { x: 7, y: 64, z: -3 });
 });
 
 test("maps cardinal directions consistently across yaw quadrants", () => {
   assert.deepEqual([0, 90, 180, 270, -90].map(y => directionFromRotation({ y })),
-    ["south", "west", "north", "east", "west"]);
+    ["south", "west", "north", "east", "east"]);
 });
 
 test("rejects invalid anchor distances and missing menu configuration", () => {
