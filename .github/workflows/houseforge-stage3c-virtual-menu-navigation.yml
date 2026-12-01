@@ -130,7 +130,7 @@ jobs:
               raise RuntimeError("Virtual menu context must be explicit and must not emulate Block mutations.")
           if "openHouseForgeFromCompass" not in compass or "HOUSEFORGE_COMPASS_ID" not in compass:
               raise RuntimeError("Unified compass entry adapter missing.")
-          for api in ("initializeVirtualDisplay", "readVirtualDisplayState", "moveVirtualDisplayMenu", "moveVirtualDisplaySelection", "setVirtualDisplayCategory"):
+          for api in ("initializeVirtualDisplay", "readVirtualDisplayState", "moveVirtualDisplayMenu", "moveVirtualDisplaySelection", "setVirtualDisplayCategory", "applyVirtualJoystickMovement"):
               if api not in display_bridge:
                   raise RuntimeError("Virtual display bridge API missing: " + api)
           nav = modules[2].read_text(encoding="utf-8")
