@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { registerHouseForgeCompass } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_compass_item_hook.js";
+import {
+  registerHouseForgeCompass,
+  HOUSEFORGE_COMPASS_COMPONENT,
+} from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_compass_item_hook.js";
 
 const configs = {
   "ots_hotem:builder_table": { displayId: "builder-display", menuOrder: ["single"], propertyLimit: { single: 45 }, strProps: { single: "slot" } },
@@ -8,9 +11,9 @@ const configs = {
 };
 
 function fixture() {
-  let listener;
-  const world = { afterEvents: { itemUse: { subscribe(callback) { listener = callback; return "subscription"; } } } };
-  const system = { currentTick: 120 };
+  let startupListener;
+  let component;
+  let registeredName;
   const properties = new Map();
   const messages = [];
   const player = {
@@ -23,37 +26,67 @@ function fixture() {
     setDynamicProperty(key, value) { properties.set(key, value); },
     sendMessage(message) { messages.push(message); },
   };
-  return { world, system, player, properties, messages, getListener: () => listener };
+  const system = {
+    currentTick: 120,
+    beforeEvents: {
+      startup: {
+        subscribe(callback) {
+          startupListener = callback;
+          return "startup-subscription";
+        },
+      },
+    },
+  };
+  function initialize() {
+    startupListener({
+      itemComponentRegistry: {
+        registerCustomComponent(name, value) {
+          registeredName = name;
+          component = value;
+        },
+      },
+    });
+  }
+  return {
+    system, player, properties, messages,
+    initialize,
+    get component() { return component; },
+    get registeredName() { return registeredName; },
+  };
 }
 
-test("registers one item-use listener and opens Builder mode by default", () => {
+test("registers the Compass custom component during startup and opens Builder", () => {
   const f = fixture();
   const opened = [];
   const started = [];
   assert.equal(registerHouseForgeCompass({
-    world: f.world, system: f.system, configs,
+    system: f.system, configs,
     openRuntime(args) { opened.push(args); return { context: { id: "virtual-context" } }; },
     startInteraction(player, context) { started.push([player.id, context.id]); },
-  }), "subscription");
-  f.getListener()({ source: f.player, itemStack: { typeId: "houseforge:houseforge_compass" } });
+  }), "startup-subscription");
+  f.initialize();
+  assert.equal(f.registeredName, HOUSEFORGE_COMPASS_COMPONENT);
+  f.component.onUse({ source: f.player, itemStack: { typeId: "houseforge:houseforge_compass" } });
   assert.equal(opened[0].mode, "builder");
   assert.deepEqual(started, [["compass-player", "virtual-context"]]);
+  assert.match(f.messages[0], /Opening Builder/);
 });
 
-test("sneak-use toggles the saved mode and next use opens Plot", () => {
+test("sneak-use toggles saved mode and next use opens Plot", () => {
   const f = fixture();
   const opened = [];
   registerHouseForgeCompass({
-    world: f.world, system: f.system, configs,
+    system: f.system, configs,
     openRuntime(args) { opened.push(args); return { context: {} }; },
     startInteraction() {},
   });
+  f.initialize();
   f.player.isSneaking = true;
-  f.getListener()({ source: f.player, itemStack: { typeId: "houseforge:houseforge_compass" } });
+  f.component.onUse({ source: f.player, itemStack: { typeId: "houseforge:houseforge_compass" } });
   assert.equal(f.properties.get("houseforge:compass_mode"), "plot");
   assert.match(f.messages[0], /Plot/);
   f.player.isSneaking = false;
-  f.getListener()({ source: f.player, itemStack: { typeId: "houseforge:houseforge_compass" } });
+  f.component.onUse({ source: f.player, itemStack: { typeId: "houseforge:houseforge_compass" } });
   assert.equal(opened[0].mode, "plot");
 });
 
@@ -61,10 +94,11 @@ test("ignores unrelated items", () => {
   const f = fixture();
   let opened = false;
   registerHouseForgeCompass({
-    world: f.world, system: f.system, configs,
+    system: f.system, configs,
     openRuntime() { opened = true; return { context: {} }; },
     startInteraction() {},
   });
-  f.getListener()({ source: f.player, itemStack: { typeId: "minecraft:stick" } });
+  f.initialize();
+  f.component.onUse({ source: f.player, itemStack: { typeId: "minecraft:stick" } });
   assert.equal(opened, false);
 });
