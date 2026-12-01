@@ -115,4 +115,37 @@ for filename in ("builder_table.json", "plot_table.json"):
     if "ots_hotem:" + filename.removesuffix(".json") in block.get("components", {}):
         raise RuntimeError("Legacy table still registers an interaction component: " + filename)
 
+
+# Replace the old menu aggregator with the real HouseForge Compass launcher.
+# The previous entrypoint loaded Buildmatica Plus and the obsolete vanilla
+# compass selector, while never importing houseforge_launcher.js. That meant
+# the registered custom Compass component was never registered at runtime.
+entrypoint = bp / "scripts/houseforge/main.js"
+launcher = bp / "scripts/houseforge_launcher.js"
+if not entrypoint.is_file():
+    raise RuntimeError("Manifest script entrypoint is missing: " + str(entrypoint))
+if not launcher.is_file():
+    raise RuntimeError("HouseForge Compass launcher is missing: " + str(launcher))
+launcher_text = launcher.read_text(encoding="utf-8-sig")
+for required in (
+    "registerHouseForgeCompass",
+    "startVirtualMenuInteraction",
+    "world.afterEvents.playerSpawn",
+):
+    if required not in launcher_text:
+        raise RuntimeError("HouseForge launcher is incomplete: missing " + required)
+entrypoint.write_text('import "../houseforge_launcher.js";\\n', encoding="utf-8")
+
+# Remove the obsolete selector that exposed Buildmatica Plus and told players
+# the House Builder compass migration was still in development.
+obsolete_compass_menu = bp / "scripts/houseforge/compass.js"
+if obsolete_compass_menu.exists():
+    obsolete_compass_menu.unlink()
+
+entrypoint_text = entrypoint.read_text(encoding="utf-8")
+if entrypoint_text.strip() != 'import "../houseforge_launcher.js";':
+    raise RuntimeError("Manifest entrypoint does not activate the HouseForge launcher.")
+if "compass.js" in entrypoint_text or "../main.js" in entrypoint_text:
+    raise RuntimeError("Legacy Buildmatica/compass menu is still imported.")
+
 print("Stage 4 legacy player-facing entry points removed; internal compatibility IDs retained.")
