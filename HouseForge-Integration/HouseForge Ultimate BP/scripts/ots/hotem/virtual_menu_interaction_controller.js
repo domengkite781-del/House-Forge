@@ -19,6 +19,7 @@ export function startVirtualMenuInteraction({
   onAction = () => {},
   onStop = () => {},
   hudElements,
+  hudVisibilityHide = "hide",
   inputDelay = 1,
 }) {
   if (!world?.afterEvents?.playerButtonInput?.subscribe ||
@@ -108,7 +109,7 @@ export function startVirtualMenuInteraction({
     rotation: { x: 0, y: 180 },
   });
   player.camera.setFov({ fov: player.getDynamicProperty?.("ots_hotem:setting_ui_scale") ?? 95 });
-  player.onScreenDisplay.setHudVisibility("hide", hudElements);
+  player.onScreenDisplay.setHudVisibility(hudVisibilityHide, hudElements);
   player.setDynamicProperty?.("ots_hotem:on_interact", true);
 
   intervalId = system.runInterval(() => {
