@@ -1,0 +1,170 @@
+name: HouseForge - Stage 3B Virtual Anchor Context Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  stage3b:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout HouseForge engineering files
+        uses: actions/checkout@v5
+
+      - name: Download Stage 2 source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          gh run download 46428428629 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name HouseForge-Ultimate-Stage2-Source \
+            --dir incoming
+          test -s incoming/HouseForge-Ultimate-Stage2-Source.zip
+
+      - name: Extract Stage 2 source and overlay virtual anchor modules
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+
+          incoming = Path("incoming")
+          archives = list(incoming.rglob("HouseForge-Ultimate-Stage2-Source.zip"))
+          if len(archives) != 1:
+              raise RuntimeError(f"Expected one Stage 2 ZIP, found {len(archives)}")
+
+          outer = Path("work/outer")
+          outer.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archives[0]) as z:
+              z.extractall(outer)
+
+          nested = list(outer.rglob("HouseForge-Ultimate-Stage2-Source.zip"))
+          if len(nested) != 1:
+              raise RuntimeError(f"Expected nested source ZIP, found {len(nested)}")
+
+          payload = Path("work/payload")
+          payload.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(nested[0]) as z:
+              base = payload.resolve()
+              for item in z.infolist():
+                  target = (payload / item.filename).resolve()
+                  if target != base and base not in target.parents:
+                      raise RuntimeError("Unsafe ZIP path: " + item.filename)
+              z.extractall(payload)
+
+          bp = payload / "HouseForge Ultimate BP"
+          if not (bp / "manifest.json").is_file():
+              raise RuntimeError("Behavior Pack root is missing")
+
+          source = Path("HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem")
+          destination = bp / "scripts/ots/hotem"
+          destination.mkdir(parents=True, exist_ok=True)
+
+          for name in ("virtual_session_store.js", "virtual_anchor_context.js"):
+              src = source / name
+              if not src.is_file():
+                  raise RuntimeError("Engineering module missing: " + str(src))
+              (destination / name).write_bytes(src.read_bytes())
+
+          print("Virtual session and data-only anchor modules overlaid.")
+          PY
+
+      - name: Validate source preservation and virtual anchor contract
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json
+
+          root = Path("work/payload")
+          bp = root / "HouseForge Ultimate BP"
+          rp = root / "HouseForge Ultimate RP"
+          store = bp / "scripts/ots/hotem/virtual_session_store.js"
+          anchor = bp / "scripts/ots/hotem/virtual_anchor_context.js"
+          registry = bp / "scripts/ots/hotem/structures_registry.js"
+          placer = bp / "scripts/ots/hotem/ots_placer.js"
+
+          for path in (store, anchor, registry, placer):
+              if not path.is_file():
+                  raise RuntimeError("Required source missing: " + str(path))
+
+          store_text = store.read_text(encoding="utf-8")
+          anchor_text = anchor.read_text(encoding="utf-8")
+          placer_text = placer.read_text(encoding="utf-8")
+
+          required_store = (
+              "createBuildSession", "getBuildSession",
+              "updateBuildSession", "closeBuildSession"
+          )
+          for token in required_store:
+              if token not in store_text:
+                  raise RuntimeError("Session API missing: " + token)
+
+          required_anchor = (
+              "createVirtualAnchorContext", "getLocation",
+              "getCenter", "offset", "bounds"
+          )
+          for token in required_anchor:
+              if token not in anchor_text:
+                  raise RuntimeError("Anchor API missing: " + token)
+
+          if "setType(" in anchor_text or "setPermutation(" in anchor_text:
+              raise RuntimeError("Virtual anchor must not expose world-mutating Block methods")
+
+          # Guard against accidental loss of the original House Builder engine.
+          for token in (
+              "function StructureMenu(", "function handleAccept(",
+              "function handleBack(", "function handleBuild(",
+              "function handleSelect(", "function handleCancel(",
+              "function handleDone("
+          ):
+              if token not in placer_text:
+                  raise RuntimeError("Original handler missing: " + token)
+
+          bp_manifest = json.loads((bp / "manifest.json").read_text(encoding="utf-8-sig"))
+          rp_manifest = json.loads((rp / "manifest.json").read_text(encoding="utf-8-sig"))
+          if not bp_manifest.get("modules") or not rp_manifest.get("modules"):
+              raise RuntimeError("Pack manifest modules missing")
+
+          (root / "STAGE-3B-REPORT.md").write_text(
+              "# HouseForge Stage 3B - Virtual Anchor Context\n\n"
+              "## Included\n"
+              "- Hardened per-player virtual build session store\n"
+              "- Data-only virtual anchor context with coordinate helpers\n"
+              "- Original House Builder handler source preserved unchanged\n"
+              "- Original House Builder and Buildmatica assets retained\n\n"
+              "## Migration status\n"
+              "- The anchor context is not yet wired into the original joystick UI.\n"
+              "- The original handlers still use physical Builder/Plot Table blocks.\n"
+              "- No old item, recipe, block, or table lifecycle has been removed.\n"
+              "- This artifact is an engineering milestone, not the final release.\n\n"
+              "## Required next migration\n"
+              "Replace table state reads, table raycasts, display-entity lookup, "
+              "table center/orientation access, and block setPermutation/setType "
+              "operations with explicit session/context operations. Then test "
+              "preview, build, cancel, completion, and cleanup in Bedrock.\n",
+              encoding="utf-8"
+          )
+          print("Stage 3B source validation passed.")
+          PY
+
+      - name: Package Stage 3B source
+        run: |
+          set -euo pipefail
+          cd work/payload
+          zip -qr ../../HouseForge-Stage3B-Virtual-Anchor-Source.zip .
+
+      - name: Upload Stage 3B source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Stage3B-Virtual-Anchor-Source
+          path: |
+            HouseForge-Stage3B-Virtual-Anchor-Source.zip
+            work/payload/STAGE-3B-REPORT.md
+          if-no-files-found: error
+          retention-days: 30
