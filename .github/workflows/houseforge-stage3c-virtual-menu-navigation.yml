@@ -97,9 +97,9 @@ jobs:
           for path in [placer, *modules]:
               if not path.is_file():
                   raise RuntimeError("Required source missing: " + str(path))
-          text = placer.read_text(encoding="utf-8")
+          placer_text = placer.read_text(encoding="utf-8")
           for handler in ("function StructureMenu(", "function playerControlsWithDelay(", "function handleAccept(", "function handleBuild(", "function handleSelect(", "function handleCancel(", "function handleDone("):
-              if handler not in text:
+              if handler not in placer_text:
                   raise RuntimeError("Original handler missing: " + handler)
           nav = modules[2].read_text(encoding="utf-8")
           for api in ("resolveGridMovement", "resolveMenuMovement", "toSessionSelectionIndex", "toLegacyStructureSlot"):
