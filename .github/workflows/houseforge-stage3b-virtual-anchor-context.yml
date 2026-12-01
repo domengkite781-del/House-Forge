@@ -2,6 +2,12 @@ name: HouseForge - Stage 3B Virtual Anchor Context Build
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_session_store.js"
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_anchor_context.js"
+      - "engineering/virtual-session-handler-migration-map.md"
+      - ".github/workflows/houseforge-stage3b-virtual-anchor-context.yml"
 
 permissions:
   actions: read
