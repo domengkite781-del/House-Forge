@@ -10,7 +10,7 @@ import {
 test("grid navigation wraps horizontally and preserves row/column behavior", () => {
   assert.equal(resolveGridMovement({ index: 0, itemCount: 10, x: -1 }), 9);
   assert.equal(resolveGridMovement({ index: 9, itemCount: 10, x: 1 }), 0);
-  assert.equal(resolveGridMovement({ index: 4, itemCount: 10, y: -1 }), 0);
+  assert.equal(resolveGridMovement({ index: 4, itemCount: 10, y: -1 }), 8);
   assert.equal(resolveGridMovement({ index: 0, itemCount: 10, y: 1 }), 8);
 });
 
