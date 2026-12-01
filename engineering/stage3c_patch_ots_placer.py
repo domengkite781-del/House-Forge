@@ -312,7 +312,7 @@ def scoped_replace(function_name, end_function, before, after, label):
         if after in scope:
             return
         raise RuntimeError("Stage 3D source anchor missing: " + label)
-    scope = scope.replace(before, after, 1)
+    scope = scope.replace(before, after)
     source = source[:start] + scope + source[end:]
 
 scoped_replace(
@@ -474,8 +474,12 @@ export function dispatchHouseForgeVirtualAction({ player, context, entity, confi
     const selectedStructure = selection?.structureId ?? session.selectedStructure;
     if (!selectedStructure || !STRUCTS[selectedStructure]) throw new Error("The selected structure is unavailable.");
     handleSelect(player, block, entity, selectedStructure, virtualContext);
-    updateBuildSession(player, { phase: "selected", selectedStructure }, system.currentTick);
-    return Object.freeze({ action: "preview_started", selectedStructure });
+    if (entity.getProperty(config.displayId + ".menu") === "build") {
+      updateBuildSession(player, { phase: "selected", selectedStructure }, system.currentTick);
+      return Object.freeze({ action: "preview_started", selectedStructure });
+    }
+    updateBuildSession(player, { phase: "browsing", selectedStructure: undefined }, system.currentTick);
+    return Object.freeze({ action: "preview_rejected", selectedStructure });
   }
   if (action === "build_structure") {
     const selectedStructure = session.selectedStructure;
