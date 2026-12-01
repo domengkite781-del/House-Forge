@@ -128,6 +128,8 @@ jobs:
               if not path.is_file():
                   raise RuntimeError("Required source missing: " + str(path))
           placer_text = placer.read_text(encoding="utf-8")
+          if "resolveVirtualPlacementGeometry({" not in placer_text:
+              raise RuntimeError("Original handleSelect was not migrated to marker-aware geometry.")
           if "export const TABLE_CONFIG" not in placer_text:
               raise RuntimeError("Original Builder/Plot TABLE_CONFIG export missing from patched source.")
           for handler in ("function StructureMenu(", "function playerControlsWithDelay(", "function handleAccept(", "function handleBuild(", "function handleSelect(", "function handleCancel(", "function handleDone("):
@@ -176,7 +178,7 @@ jobs:
               "- Virtual display bridge synchronizes original entity menu properties with per-player session state\n"
               "- Table-free joystick controller preserves the original input threshold, edge delay, confirm/cancel toggle, and four-column structure grid\n"
               "- Table-free selection resolver maps original entity category/slot properties back to the exact STRUCT_SLOTS structure id\n"
-              "- Pure marker-aware placement geometry preserves original rotated dimensions, marker offsets, buffer, and mega-lot bounds\n"
+              "- Original handleSelect now consumes the pure marker-aware geometry helper for rotated dimensions, marker offsets, buffer, and mega-lot bounds\n"
               "- UI exit preserves the display entity and build session for later preview/build handlers\n"
               "- Explicit zero-based session index and legacy slot conversion\n"
               "- Exhaustive navigation compatibility checks plus virtual lifecycle regression tests\n"
