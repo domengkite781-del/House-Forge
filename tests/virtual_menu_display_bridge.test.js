@@ -7,6 +7,7 @@ import {
   moveVirtualDisplayMenu,
   moveVirtualDisplaySelection,
   setVirtualDisplayCategory,
+  applyVirtualJoystickMovement,
 } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_display_bridge.js";
 
 const config = {
@@ -78,5 +79,56 @@ test("selecting a category resets its slot and writes the legacy in_category men
 test("rejects a display entity owned by another player session", () => {
   const { player, entity } = fixture();
   assert.throws(() => readVirtualDisplayState({ id: "other-player" }, entity, config), /No active virtual/);
+  clearBuildSession(player);
+});
+
+test("plot structure grid retains its original three-column navigation", () => {
+  const plotConfig = {
+    ...config,
+    blockId: "ots_hotem:plot_table",
+    displayId: "ots_hotem:plot_table_display",
+    menuOrder: ["secondhouse", "yard", "crop", "animal", "workshop", "plot_misc"],
+    propertyLimit: { secondhouse: 30, yard: 27, crop: 53, animal: 25, workshop: 27, plot_misc: 6 },
+    strProps: Object.fromEntries(["secondhouse", "yard", "crop", "animal", "workshop", "plot_misc"].map((key, i) => [key, "plot.str." + (i + 1)])),
+    menuCols: 3,
+  };
+  const player = { id: "plot-bridge-player" };
+  const entity = {
+    id: "plot-display-1", typeId: plotConfig.displayId, props: new Map(),
+    getProperty(key) { return this.props.get(key); },
+    setProperty(key, value) { this.props.set(key, value); },
+  };
+  createBuildSession({ player, dimension: { id: "minecraft:overworld" }, location: { x: 0, y: 64, z: 0 }, mode: "plot", displayEntityId: entity.id });
+  updateBuildSession(player, { phase: "browsing", category: "secondhouse" });
+  initializeVirtualDisplay(entity, plotConfig);
+  setVirtualDisplayCategory({ player, entity, config: plotConfig, category: "secondhouse" });
+  const next = moveVirtualDisplaySelection({ player, entity, config: plotConfig, category: "secondhouse", x: 0, y: -1 });
+  assert.equal(next, 3);
+  assert.equal(entity.getProperty(plotConfig.strProps.secondhouse), 4);
+  clearBuildSession(player);
+});
+
+test("joystick controller enters the selected category grid and updates session", () => {
+  const { player, entity } = fixture();
+  setVirtualDisplayCategory({ player, entity, config, category: "single" });
+  const result = applyVirtualJoystickMovement({
+    player, entity, config, movement: { x: -1, y: 0 },
+    lastMovementState: { x: 0, y: 0 }, currentTick: 10, lastInputTime: 0, delay: 1, tick: 10,
+  });
+  assert.equal(result.shouldUpdate, true);
+  assert.equal(entity.getProperty(config.strProps.single), 2);
+  assert.equal(readVirtualDisplayState(player, entity, config).session.selectionIndex, 1);
+  clearBuildSession(player);
+});
+
+test("joystick controller preserves confirm/cancel left-right toggle", () => {
+  const { player, entity } = fixture();
+  entity.setProperty(config.displayId + ".menu", "in_confirm");
+  const result = applyVirtualJoystickMovement({
+    player, entity, config, movement: { x: -1, y: 0 },
+    lastMovementState: { x: 0, y: 0 }, currentTick: 12, lastInputTime: 0,
+  });
+  assert.equal(result.shouldUpdate, true);
+  assert.equal(entity.getProperty(config.displayId + ".menu"), "in_cancel");
   clearBuildSession(player);
 });
