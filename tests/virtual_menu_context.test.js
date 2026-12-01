@@ -13,7 +13,7 @@ const config = {
 };
 function fixture(overrides = {}) {
   const dimension = { id: "minecraft:overworld" };
-  const player = { id: "player-1" };
+  const player = overrides.player ?? { id: "player-1" };
   const session = {
     playerId: player.id,
     dimension,
