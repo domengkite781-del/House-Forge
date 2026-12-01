@@ -1,0 +1,168 @@
+name: HouseForge Ultimate - Final Installable Candidate
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "engineering/stage4_remove_legacy_entrypoints.py"
+      - ".github/workflows/houseforge-ultimate-final-candidate.yml"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve latest successful Stage 3C source build
+        id: source
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          BRANCH: houseforge/stage3c-virtual-menu-navigation
+        run: |
+          set -euo pipefail
+          RUN_ID="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow houseforge-stage3c-virtual-menu-navigation.yml --branch "$BRANCH" --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
+          test -n "$RUN_ID"
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Download Stage 3C source artifact
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          gh run download "\${{ steps.source.outputs.run_id }}" --repo "$GITHUB_REPOSITORY" --name HouseForge-Stage3C-Virtual-Menu-Navigation --dir incoming
+          test -s incoming/HouseForge-Stage3C-Virtual-Menu-Navigation.zip
+
+      - name: Migrate and package the final addon
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, io, json, re, subprocess, zipfile
+
+          source_zip = Path("incoming/HouseForge-Stage3C-Virtual-Menu-Navigation.zip")
+          root = Path("work/payload"); root.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(source_zip) as z:
+              base = root.resolve()
+              for item in z.infolist():
+                  target = (root / item.filename).resolve()
+                  if target != base and base not in target.parents:
+                      raise RuntimeError("Unsafe source archive path: " + item.filename)
+              z.extractall(root)
+
+          bp, rp = root / "HouseForge Ultimate BP", root / "HouseForge Ultimate RP"
+          if not (bp / "manifest.json").is_file() or not (rp / "manifest.json").is_file():
+              raise RuntimeError("Stage 3C artifact is missing one of the original packs.")
+          subprocess.run(["python3", "engineering/stage4_remove_legacy_entrypoints.py", str(bp), str(rp)], check=True)
+
+          main = bp / "scripts/ots/hotem/main.js"
+          placer = bp / "scripts/ots/hotem/ots_placer.js"
+          launcher = bp / "scripts/houseforge_launcher.js"
+          main_text, placer_text, launcher_text = main.read_text(), placer.read_text(), launcher.read_text()
+          if "guidebook.js" in main_text or "const custom_block = [];" not in placer_text:
+              raise RuntimeError("Guidebook or physical-table event entry point remains.")
+          if "dispatchHouseForgeVirtualAction" not in placer_text or "dispatchHouseForgeVirtualAction" not in launcher_text:
+              raise RuntimeError("Compass actions are not connected to the original build handlers.")
+
+          start = main_text.find("export const STRUCT_SLOTS")
+          end = main_text.find("\n};", start)
+          if start < 0 or end < 0:
+              raise RuntimeError("Original structure slot registry missing.")
+          slots = re.findall(r"^\s+\d+:\s*['\"][^'\"]+['\"]", main_text[start:end], re.M)
+          if len(slots) != 308:
+              raise RuntimeError(f"Expected 308 selectable structures, found {len(slots)}.")
+          structures = list(bp.rglob("*.mcstructure"))
+          if len(structures) != 85:
+              raise RuntimeError(f"Expected 85 structure assets, found {len(structures)}.")
+          block_json = list((bp / "blocks").rglob("*.json"))
+          if len(block_json) < 1310:
+              raise RuntimeError(f"Buildmatica block definitions incomplete: {len(block_json)}.")
+
+          bm_path, rm_path = bp / "manifest.json", rp / "manifest.json"
+          bm = json.loads(bm_path.read_text(encoding="utf-8-sig"))
+          rm = json.loads(rm_path.read_text(encoding="utf-8-sig"))
+          version = [1, 0, 0]
+          bm["header"].update(name="HouseForge Ultimate", description="Compass-powered House Builder with 308 structures and Buildmatica Plus integration. Made by Shirou3078.", version=version)
+          rm["header"].update(name="HouseForge Ultimate Resources", description="Original House Builder resources for HouseForge Ultimate. Made by Shirou3078.", version=version)
+          for module in bm.get("modules", []): module["version"] = version
+          for module in rm.get("modules", []): module["version"] = version
+          for dep in bm.get("dependencies", []):
+              if dep.get("uuid") == rm["header"]["uuid"]: dep["version"] = version
+          for dep in rm.get("dependencies", []):
+              if dep.get("uuid") == bm["header"]["uuid"]: dep["version"] = version
+          bm.setdefault("metadata", {})["authors"] = ["Shirou3078"]
+          rm.setdefault("metadata", {})["authors"] = ["Shirou3078"]
+          bm_path.write_text(json.dumps(bm, indent=2) + "\n")
+          rm_path.write_text(json.dumps(rm, indent=2) + "\n")
+
+          uuids = [bm["header"]["uuid"], rm["header"]["uuid"]]
+          uuids += [m["uuid"] for m in bm.get("modules", []) + rm.get("modules", [])]
+          if len(uuids) != len(set(uuids)): raise RuntimeError("Duplicate pack/module UUID.")
+          if not any(d.get("uuid") == rm["header"]["uuid"] and d.get("version") == version for d in bm.get("dependencies", [])):
+              raise RuntimeError("BP -> RP dependency version mismatch.")
+          if not any(d.get("uuid") == bm["header"]["uuid"] and d.get("version") == version for d in rm.get("dependencies", [])):
+              raise RuntimeError("RP -> BP dependency version mismatch.")
+
+          compass = bp / "items/houseforge/houseforge_compass.json"
+          texture = rp / "textures/ots/hotem/items/houseforge_compass.png"
+          texture_index = json.loads((rp / "textures/item_texture.json").read_text(encoding="utf-8-sig"))
+          if not compass.is_file() or not texture.is_file(): raise RuntimeError("Compass item or supplied texture missing.")
+          if "houseforge:houseforge_compass" not in texture_index.get("texture_data", {}):
+              raise RuntimeError("Compass texture index missing.")
+          if not texture.read_bytes().startswith(bytes([137,80,78,71,13,10,26,10])):
+              raise RuntimeError("Compass texture is not a valid PNG.")
+
+          js = list(bp.rglob("*.js"))
+          Path("js-files.txt").write_text("\n".join(str(p) for p in js))
+          out = Path("dist"); out.mkdir()
+          def pack(folder, output):
+              with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as z:
+                  for f in sorted(folder.rglob("*")):
+                      if f.is_file(): z.write(f, f.relative_to(folder).as_posix())
+              with zipfile.ZipFile(output) as z:
+                  if "manifest.json" not in z.namelist() or "pack_icon.png" not in z.namelist():
+                      raise RuntimeError(output.name + " missing root manifest/icon.")
+          bp_pack, rp_pack = out / "HouseForge_Ultimate_BP.mcpack", out / "HouseForge_Ultimate_RP.mcpack"
+          pack(bp, bp_pack); pack(rp, rp_pack)
+          addon = out / "HouseForge_Ultimate_1.0.0.mcaddon"
+          with zipfile.ZipFile(addon, "w", zipfile.ZIP_DEFLATED) as z:
+              z.write(bp_pack, bp_pack.name); z.write(rp_pack, rp_pack.name)
+          with zipfile.ZipFile(addon) as outer:
+              if set(outer.namelist()) != {bp_pack.name, rp_pack.name}:
+                  raise RuntimeError("MCAddon must contain exactly one BP and one RP.")
+              for name in outer.namelist():
+                  with zipfile.ZipFile(io.BytesIO(outer.read(name))) as inner:
+                      if "manifest.json" not in inner.namelist(): raise RuntimeError("Nested manifest missing.")
+          digest = hashlib.sha256(addon.read_bytes()).hexdigest()
+          report = [
+              "# HouseForge Ultimate 1.0.0 - Package Verification", "",
+              "- Static integration and archive checks: passed",
+              "- Entry point: HouseForge Compass",
+              "- Selectable structures: 308", "- Original mcstructure assets: 85",
+              f"- Block JSON definitions: {len(block_json)}",
+              f"- BP: {bm['header']['name']} 1.0.0", f"- RP: {rm['header']['name']} 1.0.0",
+              f"- MCAddon size: {addon.stat().st_size:,} bytes", f"- SHA-256: {digest}", "",
+              "Contains exactly one nested BP .mcpack and one nested RP .mcpack.",
+              "Legacy table recipes, Guidebook, Plushie and physical table interactions removed or hidden.",
+              "Static/package verification only; no claim of Minecraft in-game verification."
+          ]
+          (out / "VERIFICATION.txt").write_text("\n".join(report) + "\n")
+          print("\n".join(report))
+          PY
+
+      - name: Syntax-check every Behavior Pack script
+        run: |
+          set -euo pipefail
+          while IFS= read -r file; do node --check "$file"; done < js-files.txt
+
+      - name: Upload installable HouseForge Ultimate candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Ultimate-1.0.0-Candidate
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
