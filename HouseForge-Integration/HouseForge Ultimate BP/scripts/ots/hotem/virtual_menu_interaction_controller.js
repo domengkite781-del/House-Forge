@@ -142,6 +142,7 @@ export function startVirtualMenuInteraction({
       player.sendMessage?.("§cHouseForge menu closed: " + String(error?.message ?? error));
     }
   }, 1);
+  player.setDynamicProperty?.("ots_hotem:loop", intervalId);
 
   return Object.freeze({ stop, intervalId, scriptEventToken, buttonToken });
 }
