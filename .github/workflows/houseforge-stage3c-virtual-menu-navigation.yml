@@ -1,0 +1,134 @@
+name: HouseForge - Stage 3C Virtual Menu Navigation
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_navigation.js"
+      - "tests/virtual_menu_navigation.test.js"
+      - ".github/workflows/houseforge-stage3c-virtual-menu-navigation.yml"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  stage3c:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout HouseForge engineering source
+        uses: actions/checkout@v5
+
+      - name: Run virtual navigation regression tests
+        run: node --experimental-default-type=module --test tests/virtual_menu_navigation.test.js
+
+      - name: Download Stage 2 source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          gh run download 46428428629 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name HouseForge-Ultimate-Stage2-Source \
+            --dir incoming
+          test -s incoming/HouseForge-Ultimate-Stage2-Source.zip
+
+      - name: Overlay session and navigation modules
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+
+          archives = list(Path("incoming").rglob("HouseForge-Ultimate-Stage2-Source.zip"))
+          if len(archives) != 1:
+              raise RuntimeError(f"Expected one Stage 2 source ZIP, found {len(archives)}")
+          payload = Path("work/payload")
+          payload.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archives[0]) as archive:
+              base = payload.resolve()
+              for item in archive.infolist():
+                  target = (payload / item.filename).resolve()
+                  if target != base and base not in target.parents:
+                      raise RuntimeError("Unsafe ZIP path: " + item.filename)
+              archive.extractall(payload)
+
+          bp = payload / "HouseForge Ultimate BP"
+          if not (bp / "manifest.json").is_file():
+              raise RuntimeError("Behavior Pack root missing")
+          source = Path("HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem")
+          target = bp / "scripts/ots/hotem"
+          target.mkdir(parents=True, exist_ok=True)
+          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js"):
+              candidate = source / name
+              if not candidate.is_file():
+                  raise RuntimeError("Missing engineering module: " + str(candidate))
+              (target / name).write_bytes(candidate.read_bytes())
+          print("Stage 3C modules overlaid.")
+          PY
+
+      - name: Validate pack and migration prerequisites
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json
+
+          root = Path("work/payload")
+          bp = root / "HouseForge Ultimate BP"
+          rp = root / "HouseForge Ultimate RP"
+          placer = bp / "scripts/ots/hotem/ots_placer.js"
+          modules = [
+              bp / "scripts/ots/hotem/virtual_session_store.js",
+              bp / "scripts/ots/hotem/virtual_anchor_context.js",
+              bp / "scripts/ots/hotem/virtual_menu_navigation.js",
+          ]
+          for path in [placer, *modules]:
+              if not path.is_file():
+                  raise RuntimeError("Required source missing: " + str(path))
+          text = placer.read_text(encoding="utf-8")
+          for handler in ("function StructureMenu(", "function playerControlsWithDelay(", "function handleAccept(", "function handleBuild(", "function handleSelect(", "function handleCancel(", "function handleDone("):
+              if handler not in text:
+                  raise RuntimeError("Original handler missing: " + handler)
+          nav = modules[2].read_text(encoding="utf-8")
+          for api in ("resolveGridMovement", "resolveMenuMovement", "toSessionSelectionIndex", "toLegacyStructureSlot"):
+              if f"function {api}" not in nav and f" {api}(" not in nav:
+                  raise RuntimeError("Navigation API missing: " + api)
+          for manifest in (bp / "manifest.json", rp / "manifest.json"):
+              data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+              if not data.get("modules"):
+                  raise RuntimeError("Pack manifest has no modules: " + str(manifest))
+          (root / "STAGE-3C-REPORT.md").write_text(
+              "# HouseForge Stage 3C - Virtual Menu Navigation\n\n"
+              "## Included\n"
+              "- Stage 3B per-player session store and data-only anchor context\n"
+              "- Pure joystick grid/category navigation functions\n"
+              "- Explicit zero-based session index and legacy slot conversion\n"
+              "- Six navigation regression tests passed in CI\n"
+              "- Original House Builder source, structure registry, and Buildmatica source preserved\n\n"
+              "## Important status\n"
+              "- Navigation functions are isolated and tested, but are not yet wired into ots_placer.js.\n"
+              "- Physical Builder/Plot Table lifecycle remains active and unchanged.\n"
+              "- No items, recipes, blocks, or UI entry points have been removed.\n"
+              "- This is a source engineering milestone, not an installable final release.\n",
+              encoding="utf-8"
+          )
+          print("Stage 3C validation passed.")
+          PY
+
+      - name: Package Stage 3C source
+        run: |
+          set -euo pipefail
+          cd work/payload
+          zip -qr ../../HouseForge-Stage3C-Virtual-Menu-Navigation.zip .
+
+      - name: Upload Stage 3C source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HouseForge-Stage3C-Virtual-Menu-Navigation
+          path: |
+            HouseForge-Stage3C-Virtual-Menu-Navigation.zip
+            work/payload/STAGE-3C-REPORT.md
+          if-no-files-found: error
+          retention-days: 30
