@@ -296,5 +296,157 @@ if "resolveGridMovement, resolveMenuMovement" not in source:
 if "hasValidMovement = false" in source:
     raise RuntimeError("Legacy grid navigation block remains after patch.")
 
+
+# Stage 3D: connect virtual menu actions to the original preview/build/done
+# handlers. The anchor is always a real Dimension.getBlock result.
+session_import = "import { getBuildSession, updateBuildSession, closeBuildSession } from './virtual_session_store.js';"
+if session_import not in source:
+    source = source.replace(new_import, new_import + "\n" + session_import, 1)
+
+def scoped_replace(function_name, end_function, before, after, label):
+    global source
+    start = source.index("function " + function_name + "(")
+    end = source.index("\nfunction " + end_function + "(", start)
+    scope = source[start:end]
+    if before not in scope:
+        if after in scope:
+            return
+        raise RuntimeError("Stage 3D source anchor missing: " + label)
+    scope = scope.replace(before, after, 1)
+    source = source[:start] + scope + source[end:]
+
+scoped_replace(
+    "handleSelect", "handleBuild",
+    "function handleSelect(player, block, getEntity, selectedStructure) {\n  const config = getConfigByBlock(block.typeId);\n  if (!config) return;\n  const directionData = structureDirection(block);",
+    "function handleSelect(player, block, getEntity, selectedStructure, virtualContext = undefined) {\n  const config = virtualContext?.config ?? getConfigByBlock(block.typeId);\n  if (!config) return;\n  const directionData = virtualContext\n    ? { rotation: virtualContext.rotation, blockDirection: virtualContext.direction }\n    : structureDirection(block);",
+    "virtual select signature",
+)
+scoped_replace(
+    "handleSelect", "handleBuild",
+    "    block.setPermutation(BlockPermutation.resolve(block.typeId, resolveSelected));",
+    "    if (!virtualContext) block.setPermutation(BlockPermutation.resolve(block.typeId, resolveSelected));",
+    "skip virtual anchor selected permutation",
+)
+scoped_replace(
+    "handleSelect", "handleBuild",
+    "    if (config.hasConnect) {\n      const sideDirectionMap = {",
+    "    if (config.hasConnect && !virtualContext) {\n      const sideDirectionMap = {",
+    "skip virtual connected table permutations",
+)
+
+scoped_replace(
+    "handleBuild", "playerInventoryCheck",
+    "function handleBuild(player, block, getEntity, selectedStructure) {",
+    "function handleBuild(player, block, getEntity, selectedStructure, virtualContext = undefined) {",
+    "virtual build signature",
+)
+scoped_replace(
+    "handleBuild", "playerInventoryCheck",
+    "  const config = getConfigByBlock(block.typeId);\n  if (!config) return;",
+    "  const config = virtualContext?.config ?? getConfigByBlock(block.typeId);\n  if (!config) return;\n  const virtualDirectionData = virtualContext\n    ? { rotation: virtualContext.rotation, blockDirection: virtualContext.direction }\n    : undefined;\n  if (virtualContext) updateBuildSession(player, { phase: "building", selectedStructure }, system.currentTick);",
+    "virtual build config and phase",
+)
+scoped_replace(
+    "handleBuild", "playerInventoryCheck",
+    "  const directionData = structureDirection(block);",
+    "  const directionData = virtualDirectionData ?? structureDirection(block);",
+    "virtual build direction",
+)
+scoped_replace(
+    "handleBuild", "playerInventoryCheck",
+    "  function afterBuildFinish() {\n    if (getEntity && getEntity.isValid) getEntity.removeTag("ots_hotem:building");",
+    "  function afterBuildFinish() {\n    if (virtualContext) updateBuildSession(player, { phase: "completed" }, system.currentTick);\n    if (getEntity && getEntity.isValid) getEntity.removeTag("ots_hotem:building");",
+    "virtual build completion phase",
+)
+scoped_replace(
+    "handleBuild", "playerInventoryCheck",
+    "  block.setPermutation(BlockPermutation.resolve(block.typeId, resolveCompleted));",
+    "  if (!virtualContext) block.setPermutation(BlockPermutation.resolve(block.typeId, resolveCompleted));",
+    "skip virtual anchor completed permutation",
+)
+scoped_replace(
+    "handleBuild", "playerInventoryCheck",
+    "  if (config.hasConnect) {\n    const sideDirectionMap = {",
+    "  if (config.hasConnect && !virtualContext) {\n    const sideDirectionMap = {",
+    "skip virtual connected completed permutations",
+)
+
+scoped_replace(
+    "handleDone", "structureDelete",
+    "function handleDone(player, block, getEntity, selectedStructure) {",
+    "function handleDone(player, block, getEntity, selectedStructure, virtualContext = undefined) {",
+    "virtual done signature",
+)
+scoped_replace(
+    "handleDone", "structureDelete",
+    "    const directionData = structureDirection(block);",
+    "    const directionData = virtualContext\n      ? { rotation: virtualContext.rotation, blockDirection: virtualContext.direction }\n      : structureDirection(block);",
+    "virtual done direction",
+)
+scoped_replace(
+    "handleDone", "structureDelete",
+    '  block.setType("minecraft:air");',
+    '  if (!virtualContext) block.setType("minecraft:air");\n  if (virtualContext) closeBuildSession(player, "completed");',
+    "skip virtual anchor removal",
+)
+
+dispatcher = r'''
+/** Route virtual UI actions into the original House Builder world handlers. */
+export function dispatchHouseForgeVirtualAction({ player, context, entity, config, action, selection }) {
+  if (!player?.isValid || !context?.isVirtual || context.playerId !== player.id ||
+      !entity?.isValid || entity.id !== context.displayEntityId ||
+      entity.typeId !== config?.displayId || context.dimension?.id !== player.dimension?.id) {
+    throw new Error("A live, player-owned HouseForge virtual context is required.");
+  }
+  const session = getBuildSession(player);
+  if (!session || session.displayEntityId !== entity.id) {
+    throw new Error("The virtual HouseForge session is no longer active.");
+  }
+  const block = context.dimension.getBlock(context.location);
+  if (!block || block.dimension?.id !== context.dimension.id) {
+    throw new Error("The virtual anchor is outside the loaded world.");
+  }
+  const virtualContext = { ...context, config };
+
+  if (action === "confirm_structure" || action === "select_structure") {
+    const selectedStructure = selection?.structureId ?? session.selectedStructure;
+    if (!selectedStructure || !STRUCTS[selectedStructure]) throw new Error("The selected structure is unavailable.");
+    handleSelect(player, block, entity, selectedStructure, virtualContext);
+    return Object.freeze({ action: "preview_started", selectedStructure });
+  }
+  if (action === "build_structure") {
+    const selectedStructure = session.selectedStructure;
+    if (!selectedStructure || !STRUCTS[selectedStructure] || session.phase !== "selected") {
+      throw new Error("A validated structure preview is required before building.");
+    }
+    if (isBuildFull()) return Object.freeze({ action: "build_rejected", reason: "build_limit" });
+    const cost = STRUCTS[selectedStructure]?.cost ?? 1;
+    if (player.matches({ gameMode: GameMode.Survival })) {
+      const check = playerInventoryCheck(player, cost);
+      if (!check.success) {
+        player.onScreenDisplay.setActionBar({ rawtext: [{ translate: "ots_hotem:act.build_fail.emerald", with: ["\n", String(cost - check.totalEmeralds), String(check.totalEmeralds)] }] });
+        playMenuSound(player, block, "refund", true);
+        return Object.freeze({ action: "build_rejected", reason: "insufficient_emeralds" });
+      }
+      entity.addTag("ots_hotem:paid_emerald");
+    }
+    emeraldParticle(player, block, entity);
+    handleBuild(player, block, entity, selectedStructure, virtualContext);
+    return Object.freeze({ action: "build_started", selectedStructure });
+  }
+  if (action === "complete_structure") {
+    if (session.phase !== "completed") throw new Error("The structure build has not completed.");
+    handleDone(player, block, entity, session.selectedStructure, virtualContext);
+    return Object.freeze({ action: "structure_completed" });
+  }
+  if (action === "cancel_structure" || action === "remove_structure") {
+    throw new Error("Virtual cancel/restore is not enabled until its backup and refund migration is complete.");
+  }
+  return Object.freeze({ action: "ignored" });
+}
+'''
+if "export function dispatchHouseForgeVirtualAction(" not in source:
+    source += "\n" + dispatcher
+
 path.write_text(source, encoding="utf-8")
 print("Stage 3C navigation extraction applied to " + str(path))
