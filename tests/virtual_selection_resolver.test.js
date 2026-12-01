@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createBuildSession, updateBuildSession, clearBuildSession } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_session_store.js";
-import { resolveVirtualSelectedStructure } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_selection_resolver.js";
+import { resolveVirtualSelectedStructure, resolveVirtualPlacementPlan } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_selection_resolver.js";
 
 const config = {
   displayId: "ots_hotem:builder_table_display",
@@ -61,5 +61,33 @@ test("rejects a display entity owned by another player's session", () => {
   assert.throws(() => resolveVirtualSelectedStructure({
     player: { id: "different-player" }, entity, config, structureSlots: slots,
   }), /No active virtual/);
+  clearBuildSession(player);
+});
+
+test("builds a complete placement plan from session anchor, direction and original slot", () => {
+  const { player, entity } = fixture();
+  entity.setProperty(config.displayId + ".menu", "in_single");
+  entity.setProperty(config.strProps.single, 1);
+  const plan = resolveVirtualPlacementPlan({
+    player, entity, config, structureSlots: slots,
+    structures: { house_1: { single: true, meta: { size: [8, 5, 6], marker: [2, 1, 3] } } },
+  });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.structureId, "house_1");
+  assert.equal(plan.geometry.rotation, 180);
+  assert.deepEqual(plan.geometry.location, { x: 0, y: 64, z: 0 });
+  assert.deepEqual(plan.geometry.goldOrigin, { x: 0.5, y: 63, z: 4.5 });
+  clearBuildSession(player);
+});
+
+test("placement plan refuses missing structure metadata", () => {
+  const { player, entity } = fixture();
+  entity.setProperty(config.displayId + ".menu", "in_single");
+  entity.setProperty(config.strProps.single, 1);
+  const plan = resolveVirtualPlacementPlan({
+    player, entity, config, structureSlots: slots, structures: {},
+  });
+  assert.equal(plan.ok, false);
+  assert.equal(plan.reason, "structure_metadata_missing");
   clearBuildSession(player);
 });
