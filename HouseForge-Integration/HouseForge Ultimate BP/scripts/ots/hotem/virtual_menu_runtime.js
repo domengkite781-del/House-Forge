@@ -94,6 +94,7 @@ export function openVirtualMenuRuntime({
     z: Math.floor(anchor.z) + 0.5,
   };
   let displayEntity;
+  let mascotEntity;
   let sessionCreated = false;
 
   try {
@@ -114,7 +115,7 @@ export function openVirtualMenuRuntime({
     const facingRotation = { north: 180, east: -90, south: 0, west: 90 }[directionOrDefault(cardinalDirection)] ?? 0;
     const mascotType = mode === "plot" ? "ots_hotem:allay" : "ots_hotem:chicken";
     const mascotEvent = mode === "plot" ? "ots_hotem:allay_table" : "ots_hotem:chicken_table";
-    const mascotEntity = dimension.spawnEntity(mascotType, {
+    mascotEntity = dimension.spawnEntity(mascotType, {
       x: spawnLocation.x,
       y: spawnLocation.y + (mode === "plot" ? 0.999 : 0.85),
       z: spawnLocation.z,
@@ -240,11 +241,25 @@ export function resumeVirtualMenuRuntime({ player, config }) {
     throw new Error("The active HouseForge display entity could not be found.");
   }
   const mascotType = session.mode === "plot" ? "ots_hotem:allay" : "ots_hotem:chicken";
-  const mascotEntity = player.dimension.getEntities({
+  let mascotEntity = player.dimension.getEntities({
     location: session.anchor, maxDistance: 2, type: mascotType,
   }).find(entity => entity?.isValid &&
     entity.id === displayEntity.getDynamicProperty?.("houseforge:mascot_id") &&
     entity.hasTag?.("houseforge:virtual_mascot"));
+  if (!mascotEntity) {
+    const facingRotation = { north: 180, east: -90, south: 0, west: 90 }[session.cardinalDirection] ?? 0;
+    mascotEntity = player.dimension.spawnEntity(mascotType, {
+      x: session.anchor.x + 0.5,
+      y: session.anchor.y + (session.mode === "plot" ? 0.999 : 0.85),
+      z: session.anchor.z + 0.5,
+    }, {
+      initialRotation: facingRotation,
+      spawnEvent: session.mode === "plot" ? "ots_hotem:allay_table" : "ots_hotem:chicken_table",
+    });
+    mascotEntity.nameTag = "[ Select Structure ]";
+    mascotEntity.addTag("houseforge:virtual_mascot");
+    displayEntity.setDynamicProperty("houseforge:mascot_id", mascotEntity.id);
+  }
   const context = createVirtualMenuContext({
     player,
     session,
