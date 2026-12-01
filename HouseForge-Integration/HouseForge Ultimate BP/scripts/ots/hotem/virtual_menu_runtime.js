@@ -111,6 +111,17 @@ export function openVirtualMenuRuntime({
     displayEntity.addTag("houseforge:virtual");
     if (mode === "plot") displayEntity.addTag("ots_hotem:player_placed");
     const initialMenu = initializeVirtualDisplay(displayEntity, config);
+    const facingRotation = { north: 180, east: -90, south: 0, west: 90 }[directionOrDefault(cardinalDirection)] ?? 0;
+    const mascotType = mode === "plot" ? "ots_hotem:allay" : "ots_hotem:chicken";
+    const mascotEvent = mode === "plot" ? "ots_hotem:allay_table" : "ots_hotem:chicken_table";
+    const mascotEntity = dimension.spawnEntity(mascotType, {
+      x: spawnLocation.x,
+      y: spawnLocation.y + (mode === "plot" ? 0.999 : 0.85),
+      z: spawnLocation.z,
+    }, { initialRotation: facingRotation, spawnEvent: mascotEvent });
+    mascotEntity.nameTag = "[ Select Structure ]";
+    mascotEntity.addTag("houseforge:virtual_mascot");
+    displayEntity.setDynamicProperty("houseforge:mascot_id", mascotEntity.id);
 
     if (onDisplaySpawned) onDisplaySpawned(displayEntity, config);
 
@@ -137,15 +148,20 @@ export function openVirtualMenuRuntime({
       session: boundSession,
       config,
       displayEntity,
+      mascotEntity,
     });
 
     return Object.freeze({
       session: boundSession,
       context,
       displayEntity,
+      mascotEntity,
     });
   } catch (error) {
     if (sessionCreated) closeBuildSession(player, "cancelled");
+    if (mascotEntity?.isValid) {
+      try { mascotEntity.remove(); } catch { /* preserve original error */ }
+    }
     if (displayEntity?.isValid) {
       try { displayEntity.remove(); } catch { /* preserve original error */ }
     }
@@ -223,11 +239,18 @@ export function resumeVirtualMenuRuntime({ player, config }) {
   if (!displayEntity) {
     throw new Error("The active HouseForge display entity could not be found.");
   }
+  const mascotType = session.mode === "plot" ? "ots_hotem:allay" : "ots_hotem:chicken";
+  const mascotEntity = player.dimension.getEntities({
+    location: session.anchor, maxDistance: 2, type: mascotType,
+  }).find(entity => entity?.isValid &&
+    entity.id === displayEntity.getDynamicProperty?.("houseforge:mascot_id") &&
+    entity.hasTag?.("houseforge:virtual_mascot"));
   const context = createVirtualMenuContext({
     player,
     session,
     config,
     displayEntity,
+    mascotEntity,
   });
-  return Object.freeze({ session, context, displayEntity, resumed: true });
+  return Object.freeze({ session, context, displayEntity, mascotEntity, resumed: true });
 }
