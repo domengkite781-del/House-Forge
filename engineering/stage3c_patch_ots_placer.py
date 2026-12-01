@@ -429,7 +429,7 @@ scoped_replace(
 scoped_replace(
     "handleCancel", "handleSelect",
     '  } else {\n    restoreHouseAndCleanup();\n  }\n}',
-    '  } else {\n    restoreHouseAndCleanup();\n  }\n  if (virtualContext) closeBuildSession(player, "cancelled");\n}',
+    '  if (virtualContext) {\n    if (virtualContext.mascotEntity?.isValid) virtualContext.mascotEntity.remove();\n    closeBuildSession(player, "cancelled");\n  }',
     "close virtual session after cancel restore is scheduled",
 )
 
@@ -448,7 +448,7 @@ scoped_replace(
 scoped_replace(
     "handleDone", "structureDelete",
     '  block.setType("minecraft:air");',
-    '  if (!virtualContext) block.setType("minecraft:air");\n  if (virtualContext) closeBuildSession(player, "completed");',
+    '  if (!virtualContext) block.setType("minecraft:air");\n  if (virtualContext) {\n    if (virtualContext.mascotEntity?.isValid) virtualContext.mascotEntity.remove();\n    closeBuildSession(player, "completed");\n  }',
     "skip virtual anchor removal",
 )
 
