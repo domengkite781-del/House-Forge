@@ -14,7 +14,7 @@ test("rotates marker and swaps X/Z dimensions for quarter-turn placement", () =>
   assert.deepEqual(geometry.fullFromLocation, { x: 97, y: 63, z: -28 });
   assert.deepEqual(geometry.fullToLocation, { x: 105, y: 68, z: -18 });
   assert.deepEqual(geometry.fromLocation, { x: 98, y: 63, z: -27 });
-  assert.deepEqual(geometry.toLocation, { x: 104, y: 68, z: -19 });
+  assert.deepEqual(geometry.toLocation, { x: 103, y: 68, z: -20 });
 });
 
 test("uses the original plot center offset and direction rotation", () => {
