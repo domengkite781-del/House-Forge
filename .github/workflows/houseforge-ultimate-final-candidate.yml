@@ -116,6 +116,12 @@ jobs:
           texture = rp / "textures/ots/hotem/items/houseforge_compass.png"
           texture_index = json.loads((rp / "textures/item_texture.json").read_text(encoding="utf-8-sig"))
           if not compass.is_file() or not texture.is_file(): raise RuntimeError("Compass item or supplied texture missing.")
+          compass_data = json.loads(compass.read_text(encoding="utf-8-sig"))
+          compass_hook = bp / "scripts/ots/hotem/virtual_compass_item_hook.js"
+          if "houseforge:compass_use" not in compass_data.get("minecraft:item", {}).get("components", {}):
+              raise RuntimeError("Compass is missing its registered item-use custom component.")
+          if not compass_hook.is_file() or "registerCustomComponent" not in compass_hook.read_text(encoding="utf-8"):
+              raise RuntimeError("Compass item-use custom component registration is missing.")
           if "houseforge:houseforge_compass" not in texture_index.get("texture_data", {}):
               raise RuntimeError("Compass texture index missing.")
           if not texture.read_bytes().startswith(bytes([137,80,78,71,13,10,26,10])):
@@ -146,7 +152,7 @@ jobs:
           report = [
               "# HouseForge Ultimate 1.0.1 - Package Verification", "",
               "- Static integration and archive checks: passed",
-              "- Entry point: HouseForge Compass",
+              "- Entry point: HouseForge Compass", "- Compass activation: registered Bedrock item custom component",
               "- Selectable structures: 308", "- Original mcstructure assets: 85",
               f"- Block JSON definitions: {len(block_json)}",
               f"- BP: {bm['header']['name']} 1.0.1", f"- RP: {rm['header']['name']} 1.0.1",
