@@ -8,6 +8,8 @@ import {
 import { TABLE_CONFIG } from "./ots/hotem/ots_placer.js";
 import { STRUCT_SLOTS } from "./ots/hotem/main.js";
 import { registerHouseForgeCompass } from "./ots/hotem/virtual_compass_item_hook.js";
+import { getBuildSession } from "./ots/hotem/virtual_session_store.js";
+import { openVirtualMenuRuntime, resumeVirtualMenuRuntime } from "./ots/hotem/virtual_menu_runtime.js";
 import { startVirtualMenuInteraction } from "./ots/hotem/virtual_menu_interaction_controller.js";
 
 const COMPASS_ID = "houseforge:houseforge_compass";
@@ -39,6 +41,11 @@ registerHouseForgeCompass({
     world,
     system,
     configs: TABLE_CONFIG,
+    openRuntime(args) {
+        return getBuildSession(args.player)
+            ? resumeVirtualMenuRuntime({ player: args.player, config: args.config })
+            : openVirtualMenuRuntime(args);
+    },
     startInteraction(player, context) {
         const config = Object.values(TABLE_CONFIG).find(entry => entry.displayId === context.displayId);
         if (!config) throw new Error("Original House Builder configuration is missing.");
