@@ -6,8 +6,10 @@ on:
     paths:
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_navigation.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_session_controller.js"
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_context.js"
       - "tests/virtual_menu_navigation.test.js"
       - "tests/virtual_menu_session_controller.test.js"
+      - "tests/virtual_menu_context.test.js"
       - "engineering/stage3c_patch_ots_placer.py"
       - ".github/workflows/houseforge-stage3c-virtual-menu-navigation.yml"
 
@@ -23,7 +25,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Run virtual navigation regression tests
-        run: node --experimental-default-type=module --test tests/virtual_menu_navigation.test.js tests/virtual_menu_session_controller.test.js
+        run: node --experimental-default-type=module --test tests/virtual_menu_navigation.test.js tests/virtual_menu_session_controller.test.js tests/virtual_menu_context.test.js
 
       - name: Download Stage 2 source artifact
         env:
@@ -63,7 +65,7 @@ jobs:
           source = Path("HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem")
           target = bp / "scripts/ots/hotem"
           target.mkdir(parents=True, exist_ok=True)
-          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js"):
+          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js", "virtual_menu_context.js"):
               candidate = source / name
               if not candidate.is_file():
                   raise RuntimeError("Missing engineering module: " + str(candidate))
