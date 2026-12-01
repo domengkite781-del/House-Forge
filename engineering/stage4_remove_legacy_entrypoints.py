@@ -25,7 +25,7 @@ placer = bp / "scripts/ots/hotem/ots_placer.js"
 if not placer.is_file():
     raise RuntimeError("Original House Builder placer is missing.")
 placer_text = placer.read_text(encoding="utf-8-sig")
-pattern = re.compile(r"const custom_block\s*=\s*\[[\s\S]*?\];")
+pattern = re.compile(r"const custom_block\s*=\s*\[[\s\S]*?^\]\s*;?", re.M)
 matches = list(pattern.finditer(placer_text))
 if len(matches) != 1:
     raise RuntimeError(f"Expected exactly one legacy table custom-block registration, found {len(matches)}.")
