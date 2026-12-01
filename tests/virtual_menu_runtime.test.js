@@ -105,8 +105,8 @@ test("ending UI interaction preserves display and session for later build lifecy
   assert.equal(f.properties.get(config.displayId + ".interact"), false);
   assert.equal(getBuildSession(f.player).phase, "browsing");
   assert.equal(getBuildSession(f.player).displayEntityId, "display-1");
-  const closed = finalizeVirtualMenuRuntime(f.player, f.displayEntity, "completed");
-  assert.equal(closed.phase, "completed");
+  const closed = finalizeVirtualMenuRuntime(f.player, f.displayEntity, "cancelled");
+  assert.equal(closed.phase, "cancelled");
   assert.equal(f.displayEntity.removed, true);
 });
 
