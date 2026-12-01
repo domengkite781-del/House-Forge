@@ -98,7 +98,7 @@ jobs:
           source = Path("HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem")
           target = bp / "scripts/ots/hotem"
           target.mkdir(parents=True, exist_ok=True)
-          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js", "virtual_menu_context.js", "virtual_menu_runtime.js", "virtual_compass_entry.js", "virtual_compass_item_hook.js", "virtual_menu_display_bridge.js", "virtual_selection_resolver.js", "virtual_placement_geometry.js", "virtual_placement_validator.js", "virtual_menu_interaction_controller.js"):
+          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js", "virtual_menu_context.js", "virtual_menu_runtime.js", "virtual_compass_entry.js", "virtual_compass_item_hook.js", "virtual_menu_display_bridge.js", "virtual_selection_resolver.js", "virtual_placement_geometry.js", "virtual_placement_validator.js", "virtual_menu_interaction_controller.js", "virtual_selection_geometry.js"):
               candidate = source / name
               if not candidate.is_file():
                   raise RuntimeError("Missing engineering module: " + str(candidate))
