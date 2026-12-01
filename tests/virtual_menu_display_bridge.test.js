@@ -180,3 +180,25 @@ test("non-mega Builder categories return a selection action directly", () => {
   assert.equal(result.selection.structureId, "house_1");
   clearBuildSession(player);
 });
+
+test("selected and completed menus expose build/cancel and done/remove actions", () => {
+  const { player, entity } = fixture();
+  entity.setProperty(config.displayId + ".menu", "build");
+  const build = applyVirtualAccept({ player, entity, config, structureSlots: testSlots });
+  assert.deepEqual(build, { action: "build_structure" });
+  const moved = applyVirtualJoystickMovement({
+    player, entity, config, movement: { x: -1, y: 0 },
+    lastMovementState: { x: 0, y: 0 }, currentTick: 30, lastInputTime: 0,
+  });
+  assert.equal(moved.shouldUpdate, true);
+  assert.equal(entity.getProperty(config.displayId + ".menu"), "cancel");
+  assert.deepEqual(applyVirtualAccept({ player, entity, config, structureSlots: testSlots }),
+    { action: "cancel_structure" });
+  entity.setProperty(config.displayId + ".menu", "done");
+  assert.deepEqual(applyVirtualAccept({ player, entity, config, structureSlots: testSlots }),
+    { action: "complete_structure" });
+  entity.setProperty(config.displayId + ".menu", "remove");
+  assert.deepEqual(applyVirtualAccept({ player, entity, config, structureSlots: testSlots }),
+    { action: "remove_structure" });
+  clearBuildSession(player);
+});
