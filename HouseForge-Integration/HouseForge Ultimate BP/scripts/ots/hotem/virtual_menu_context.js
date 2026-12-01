@@ -31,7 +31,7 @@ function positiveInteger(value, label) {
  * Create the explicit context expected by the table-free UI migration.
  * config is the existing House Builder menu config, not a physical block.
  */
-export function createVirtualMenuContext({ player, session, config, displayEntity }) {
+export function createVirtualMenuContext({ player, session, config, displayEntity, mascotEntity }) {
   if (!player || typeof player.id !== "string" || !player.id) {
     throw new TypeError("A valid Bedrock player is required.");
   }
@@ -104,6 +104,7 @@ export function createVirtualMenuContext({ player, session, config, displayEntit
     phase: session.phase,
     dimension: session.dimension,
     displayEntity,
+    mascotEntity,
     displayEntityId: displayEntity.id,
     displayId: config.displayId,
     blockId: config.blockId,
