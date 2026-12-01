@@ -136,11 +136,6 @@ export function applyVirtualJoystickMovement({
   }
 
   const menu = entity.getProperty(config.displayId + ".menu");
-  if (menu === "build") return Object.freeze({ action: "build_structure" });
-  if (menu === "cancel") return Object.freeze({ action: "cancel_structure" });
-  if (menu === "done") return Object.freeze({ action: "complete_structure" });
-  if (menu === "remove") return Object.freeze({ action: "remove_structure" });
-
   if (config.menuOrder.includes(menu)) {
     moveVirtualDisplayMenu({ player, entity, config, x, y, tick });
   } else if (typeof menu === "string" && menu.startsWith("in_") &&
@@ -164,6 +159,11 @@ export function applyVirtualAccept({ player, entity, config, structureSlots, tic
   assertEntity(entity, config);
   assertSession(player, entity);
   const menu = entity.getProperty(config.displayId + ".menu");
+
+  if (menu === "build") return Object.freeze({ action: "build_structure" });
+  if (menu === "cancel") return Object.freeze({ action: "cancel_structure" });
+  if (menu === "done") return Object.freeze({ action: "complete_structure" });
+  if (menu === "remove") return Object.freeze({ action: "remove_structure" });
 
   if (config.menuOrder.includes(menu)) {
     for (const category of config.menuOrder) entity.setProperty(config.strProps[category], 0);
