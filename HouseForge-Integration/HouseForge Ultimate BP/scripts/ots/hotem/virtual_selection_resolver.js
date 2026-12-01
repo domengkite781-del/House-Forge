@@ -4,6 +4,7 @@
  * This module does not preview, place, charge, refund, or mutate the world.
  */
 import { getBuildSession } from "./virtual_session_store.js";
+import { resolveVirtualPlacementGeometry } from "./virtual_placement_geometry.js";
 
 export function resolveVirtualSelectedStructure({ player, entity, config, structureSlots }) {
   if (!player || typeof player.id !== "string" || !player.id) {
@@ -54,5 +55,45 @@ export function resolveVirtualSelectedStructure({ player, entity, config, struct
     selectionIndex: slot - 1,
     structureId,
     mode: session.mode,
+  });
+}
+
+/**
+ * Resolve a complete, side-effect-free plan for the selected structure.
+ * This is the hand-off data needed by the world-mutating preview handler.
+ */
+export function resolveVirtualPlacementPlan({
+  player, entity, config, structureSlots, structures, megaLotHalf,
+}) {
+  const selection = resolveVirtualSelectedStructure({ player, entity, config, structureSlots });
+  if (!selection.ok) return selection;
+  const structureData = structures?.[selection.structureId];
+  if (!structureData?.meta?.size) {
+    return Object.freeze({
+      ok: false,
+      reason: "structure_metadata_missing",
+      category: selection.category,
+      slot: selection.slot,
+      structureId: selection.structureId,
+    });
+  }
+  const session = getBuildSession(player);
+  const rotations = { north: 180, east: 90, south: 0, west: 270 };
+  const cardinalDirection = session.cardinalDirection;
+  const rotation = rotations[cardinalDirection];
+  if (rotation === undefined) {
+    throw new Error("Virtual session has an invalid cardinal direction.");
+  }
+  const geometry = resolveVirtualPlacementGeometry({
+    anchor: session.anchor,
+    structureData,
+    rotation,
+    cardinalDirection,
+    megaLotHalf,
+  });
+  return Object.freeze({
+    ...selection,
+    structureData,
+    geometry,
   });
 }
