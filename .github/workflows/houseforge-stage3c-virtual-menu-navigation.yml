@@ -150,7 +150,7 @@ jobs:
           for api in ("initializeVirtualDisplay", "readVirtualDisplayState", "moveVirtualDisplayMenu", "moveVirtualDisplaySelection", "setVirtualDisplayCategory", "applyVirtualJoystickMovement", "applyVirtualAccept", "applyVirtualBack"):
               if api not in display_bridge:
                   raise RuntimeError("Virtual display bridge API missing: " + api)
-          if "resolveVirtualSelectedStructure" not in selection_resolver:
+          if "resolveVirtualSelectedStructure" not in selection_resolver or "resolveVirtualPlacementPlan" not in selection_resolver:
               raise RuntimeError("Virtual structure selection resolver API missing.")
           if "resolveVirtualPlacementGeometry" not in placement_geometry or "setPermutation" in placement_geometry:
               raise RuntimeError("Virtual placement geometry API missing or world-mutating.")
@@ -178,6 +178,7 @@ jobs:
               "- Virtual display bridge synchronizes original entity menu properties with per-player session state\n"
               "- Table-free joystick controller preserves the original input threshold, edge delay, confirm/cancel toggle, and four-column structure grid\n"
               "- Table-free selection resolver maps original entity category/slot properties back to the exact STRUCT_SLOTS structure id\n"
+              "- Virtual placement planner joins the selected registry entry, saved anchor, cardinal rotation, marker offsets, and structure bounds without mutating the world\n"
               "- Original handleSelect now consumes the pure marker-aware geometry helper for rotated dimensions, marker offsets, buffer, and mega-lot bounds\n"
               "- UI exit preserves the display entity and build session for later preview/build handlers\n"
               "- Explicit zero-based session index and legacy slot conversion\n"
