@@ -334,6 +334,14 @@ scoped_replace(
     "skip virtual connected table permutations",
 )
 
+
+scoped_replace(
+    "handleSelect", "handleDone",
+    "  if (config.hasConnect) {\n    const directionMap = {",
+    "  if (config.hasConnect && !virtualContext) {\n    const directionMap = {",
+    "exclude neighboring real blocks from virtual anchor exemption",
+)
+
 scoped_replace(
     "handleBuild", "playerInventoryCheck",
     "function handleBuild(player, block, getEntity, selectedStructure) {",
