@@ -6,7 +6,8 @@ import {
 } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_session_store.js";
 import {
   openVirtualMenuRuntime,
-  releaseVirtualMenuDisplay,
+  endVirtualMenuInteraction,
+  finalizeVirtualMenuRuntime,
 } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_runtime.js";
 
 const config = {
@@ -93,16 +94,20 @@ test("rolls back spawned display if initialization fails", () => {
   assert.equal(getBuildSession(f.player), undefined);
 });
 
-test("releasing the display preserves the session for later build lifecycle", () => {
+test("ending UI interaction preserves display and session for later build lifecycle", () => {
   const f = fixture();
   openVirtualMenuRuntime({
     player: f.player, dimension: f.dimension,
     anchor: { x: 0, y: 64, z: 0 }, config, tick: 7,
   });
-  assert.equal(releaseVirtualMenuDisplay(f.player, f.displayEntity), true);
-  assert.equal(f.displayEntity.removed, true);
+  assert.equal(endVirtualMenuInteraction(f.player, f.displayEntity), true);
+  assert.equal(f.displayEntity.removed, false);
+  assert.equal(f.properties.get(config.displayId + ".interact"), false);
   assert.equal(getBuildSession(f.player).phase, "browsing");
-  assert.equal(getBuildSession(f.player).displayEntityId, undefined);
+  assert.equal(getBuildSession(f.player).displayEntityId, "display-1");
+  const closed = finalizeVirtualMenuRuntime(f.player, f.displayEntity, "completed");
+  assert.equal(closed.phase, "completed");
+  assert.equal(f.displayEntity.removed, true);
 });
 
 test("does not release another player's display entity", () => {
@@ -111,7 +116,7 @@ test("does not release another player's display entity", () => {
     player: f.player, dimension: f.dimension,
     anchor: { x: 0, y: 64, z: 0 }, config, tick: 7,
   });
-  assert.throws(() => releaseVirtualMenuDisplay(
+  assert.throws(() => endVirtualMenuInteraction(
     { id: "different-player" }, f.displayEntity
   ), /active session/);
 });
