@@ -82,6 +82,7 @@ test("starts the original-style camera/HUD loop and routes joystick movement", (
     hudVisibilityHide: "hide-enum", onAction: action => actions.push(action),
   });
   assert.equal(controller.intervalId, 77);
+  assert.equal(f.player.getDynamicProperty("ots_hotem:loop"), 77);
   assert.ok(f.calls.some(call => call[0] === "camera"));
   assert.ok(f.calls.some(call => call[0] === "hud-hide" && call[1] === "hide-enum"));
   f.getLoop()();
