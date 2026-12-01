@@ -20,7 +20,6 @@ on:
       - "tests/virtual_menu_runtime.test.js"
       - "tests/virtual_compass_entry.test.js"
       - "tests/virtual_compass_item_hook.test.js"
-      - "tests/virtual_compass_item_hook.test.js"
       - "tests/original_menu_config_export.test.js"
       - "tests/virtual_menu_display_bridge.test.js"
       - "tests/virtual_selection_resolver.test.js"
