@@ -13,7 +13,7 @@ BT = chr(96)
 
 import_line = "import { setMegaHouse, getMegaHouse, clearMegaHouse, getMegaHouseLocations } from './ots_mega_house_tag.js';"
 new_import = import_line + "\nimport { resolveGridMovement, resolveMenuMovement } from './virtual_menu_navigation.js';"
-new_import += "\nimport { resolveVirtualPlacementGeometry } from './virtual_placement_geometry.js';"
+new_import += "\nimport { resolveVirtualSelectionGeometry } from './virtual_selection_geometry.js';"
 new_import += "\nimport { validatePlacementArea } from './virtual_placement_validator.js';"
 config_export = "export const TABLE_CONFIG = {"
 if config_export not in source:
@@ -89,11 +89,13 @@ replace_region(
     "  const centerX = block.location.x;",
     "  // ===== world bounds =====",
     """  const megaLotHalf = (STRUCTS[EXPAND_FLOOR_PARTS[0]]?.meta.size[0] ?? 51) - 1;
-  const geometry = resolveVirtualPlacementGeometry({
+  const geometry = resolveVirtualSelectionGeometry({
     anchor: block.location,
     structureData,
+    config,
     rotation: directionData.rotation,
-    cardinalDirection: directionData.blockDirection,
+    blockDirection: directionData.blockDirection,
+    rotatePoint,
     megaLotHalf,
   });
   const fullFromLocation = geometry.fullFromLocation;
@@ -285,8 +287,8 @@ if source == original:
     raise RuntimeError("No Stage 3C changes were applied.")
 if "validatePlacementArea" not in source:
     raise RuntimeError("Original placement validation was not migrated to shared validator.")
-if "resolveVirtualPlacementGeometry" not in source:
-    raise RuntimeError("Marker-aware placement geometry helper missing after patch.")
+if "resolveVirtualSelectionGeometry" not in source:
+    raise RuntimeError("Table-free selection geometry helper missing after patch.")
 if "export const TABLE_CONFIG" not in source:
     raise RuntimeError("Original TABLE_CONFIG export missing after patch.")
 if "resolveGridMovement, resolveMenuMovement" not in source:
