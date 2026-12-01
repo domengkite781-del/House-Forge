@@ -42,6 +42,9 @@ test("creates immutable context from real player/session/display references", ()
   assert.equal(context.playerId, "player-1");
   assert.equal(context.mode, "builder");
   assert.equal(context.phase, "browsing");
+  assert.equal(context.rotation, 180);
+  assert.equal(context.isVirtual, true);
+  assert.deepEqual(context.ownPositions, []);
   assert.deepEqual(context.location, { x: 10, y: 64, z: -5 });
   assert.deepEqual(context.center, { x: 10.5, y: 64.5, z: -4.5 });
   assert.deepEqual(context.offset(2, 1, -3), { x: 12, y: 65, z: -8 });
