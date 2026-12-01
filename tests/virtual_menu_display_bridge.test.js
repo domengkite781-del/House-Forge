@@ -11,6 +11,7 @@ import {
 } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_display_bridge.js";
 
 const config = {
+  blockId: "ots_hotem:builder_table",
   displayId: "ots_hotem:builder_table_display",
   menuOrder: ["single", "mega", "environment", "build_misc"],
   propertyLimit: { single: 45, mega: 27, environment: 20, build_misc: 48 },
