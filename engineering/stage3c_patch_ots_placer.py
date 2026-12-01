@@ -503,7 +503,11 @@ export function dispatchHouseForgeVirtualAction({ player, context, entity, confi
     return Object.freeze({ action: "structure_completed" });
   }
   if (action === "cancel_structure" || action === "remove_structure") {
-    throw new Error("Virtual cancel/restore is not enabled until its backup and refund migration is complete.");
+    if (session.phase !== "selected" && session.phase !== "completed") {
+      throw new Error("A selected or completed structure is required before cleanup.");
+    }
+    handleCancel(player, block, entity, session.selectedStructure, virtualContext);
+    return Object.freeze({ action: "structure_cancelled" });
   }
   return Object.freeze({ action: "ignored" });
 }
