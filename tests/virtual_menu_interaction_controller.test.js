@@ -25,10 +25,25 @@ function fixture() {
     getProperty(key) { return props.get(key); },
     addTag() {}, remove() { this.isValid = false; },
   };
+  const mascot = {
+    id: "mascot-1", typeId: "ots_hotem:chicken", isValid: true,
+    tags: new Set(), addTag(tag) { this.tags.add(tag); }, hasTag(tag) { return this.tags.has(tag); },
+    remove() { this.isValid = false; },
+  };
   const dummy = { id: "dummy-1", isValid: true, remove() { this.isValid = false; }, teleport() {} };
+  const displayProps = new Map();
+  display.setDynamicProperty = (key, value) => displayProps.set(key, value);
+  display.getDynamicProperty = key => displayProps.get(key);
   const dimension = {
     id: "minecraft:overworld",
-    spawnEntity(typeId) { return typeId === config.displayId ? display : dummy; },
+    spawnEntity(typeId) {
+      if (typeId === config.displayId) return display;
+      if (typeId === "ots_hotem:chicken" || typeId === "ots_hotem:allay") {
+        mascot.typeId = typeId;
+        return mascot;
+      }
+      return dummy;
+    },
   };
   const calls = [];
   const player = {
