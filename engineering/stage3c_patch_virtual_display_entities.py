@@ -15,7 +15,7 @@ old_template = """                                {
                                     "test": "in_block",
                                     "subject": "self",
                                     "operator": "!=",
-                                    "value": "{block_id}"
+                                    "value": "BLOCK_ID"
                                 }
 """
 new_template = old_template + """,                                {
@@ -30,12 +30,12 @@ for filename, block_id in specs.items():
     if not path.is_file():
         raise RuntimeError("Original display entity definition missing: " + str(path))
     source = path.read_text(encoding="utf-8-sig")
-    old = old_template.format(block_id=block_id)
+    old = old_template.replace("BLOCK_ID", block_id)
     if "houseforge:virtual" in source:
         if source.count('"test": "has_tag"') != 1:
             raise RuntimeError("Unexpected virtual display tag filter count in " + filename)
         continue
     if source.count(old) != 1:
         raise RuntimeError("Expected exact table-only despawn filter missing in " + filename)
-    path.write_text(source.replace(old, new_template.format(block_id=block_id), 1), encoding="utf-8")
+    path.write_text(source.replace(old, new_template.replace("BLOCK_ID", block_id), 1), encoding="utf-8")
     print("Virtual display despawn exception added: " + filename)
