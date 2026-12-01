@@ -86,7 +86,7 @@ export function moveVirtualDisplaySelection({ player, entity, config, category, 
   const nextIndex = resolveGridMovement({
     index: currentIndex,
     itemCount: config.propertyLimit[category],
-    columns: config.menuCols || 4,
+    columns: 4,
     x, y,
   });
   const nextSlot = toLegacyStructureSlot(nextIndex, config.propertyLimit[category]);
