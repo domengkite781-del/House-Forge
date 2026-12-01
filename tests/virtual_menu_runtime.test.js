@@ -24,7 +24,7 @@ const config = {
   menuCols: 4,
 };
 
-function fixture(playerId = "player-1") {
+function fixture(playerId = "player-1", menuConfig = config) {
   clearAllBuildSessions();
   const player = { id: playerId };
   const properties = new Map();
@@ -44,7 +44,7 @@ function fixture(playerId = "player-1") {
   const dimension = {
     id: "minecraft:overworld",
     spawnEntity(typeId, location) {
-      assert.equal(typeId, config.displayId);
+      assert.equal(typeId, menuConfig.displayId);
       this.spawnLocation = location;
       return displayEntity;
     },
@@ -123,4 +123,26 @@ test("does not affect a player without this active session", () => {
   assert.equal(endVirtualMenuInteraction(
     { id: "different-player" }, f.displayEntity
   ), false);
+});
+
+test("virtual Plot sessions retain the original player-placed plot marker", () => {
+  const plotConfig = {
+    ...config,
+    blockId: "ots_hotem:plot_table",
+    displayId: "ots_hotem:plot_table_display",
+    menuOrder: ["secondhouse", "yard", "crop", "animal", "workshop", "plot_misc"],
+    propertyLimit: { secondhouse: 30, yard: 27, crop: 53, animal: 25, workshop: 27, plot_misc: 6 },
+    strProps: {
+      secondhouse: "plot.str.1", yard: "plot.str.2", crop: "plot.str.3",
+      animal: "plot.str.4", workshop: "plot.str.5", plot_misc: "plot.str.6",
+    },
+    menuCols: 3,
+  };
+  const f = fixture("plot-player", plotConfig);
+  openVirtualMenuRuntime({
+    player: f.player, dimension: f.dimension,
+    anchor: { x: 0, y: 64, z: 0 }, config: plotConfig, mode: "plot",
+  });
+  assert.equal(f.displayEntity.hasTag("houseforge:virtual"), true);
+  assert.equal(f.displayEntity.hasTag("ots_hotem:player_placed"), true);
 });
