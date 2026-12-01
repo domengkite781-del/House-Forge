@@ -4,6 +4,7 @@
  * the need to read category/selection state from a physical table block.
  */
 import { getBuildSession, updateBuildSession } from "./virtual_session_store.js";
+import { resolveVirtualSelectedStructure } from "./virtual_selection_resolver.js";
 import { resolveMenuMovement, resolveGridMovement, toLegacyStructureSlot, toSessionSelectionIndex } from "./virtual_menu_navigation.js";
 
 function assertEntity(entity, config) {
@@ -148,4 +149,67 @@ export function applyVirtualJoystickMovement({
   }
 
   return Object.freeze({ shouldUpdate: true, movement: { x, y } });
+}
+
+/** Reproduce the original category-enter / mega-confirm / select decision. */
+export function applyVirtualAccept({ player, entity, config, structureSlots, tick }) {
+  assertEntity(entity, config);
+  assertSession(player, entity);
+  const menu = entity.getProperty(config.displayId + ".menu");
+
+  if (config.menuOrder.includes(menu)) {
+    for (const category of config.menuOrder) entity.setProperty(config.strProps[category], 0);
+    entity.setProperty(config.strProps[menu], 1);
+    entity.setProperty(config.displayId + ".menu", "in_" + menu);
+    updateBuildSession(player, { category: menu, selectionIndex: 0 }, tick);
+    return Object.freeze({ action: "enter_category", category: menu });
+  }
+
+  if (menu === "in_cancel") {
+    entity.setProperty(config.displayId + ".menu", "in_mega");
+    updateBuildSession(player, { category: "mega" }, tick);
+    return Object.freeze({ action: "back_to_mega", category: "mega" });
+  }
+
+  if (menu === "in_confirm") {
+    const selection = resolveVirtualSelectedStructure({ player, entity, config, structureSlots });
+    return Object.freeze({ action: selection.ok ? "confirm_structure" : "invalid_selection", selection });
+  }
+
+  if (typeof menu === "string" && menu.startsWith("in_")) {
+    const category = menu.slice(3);
+    if (!config.menuOrder.includes(category)) {
+      return Object.freeze({ action: "invalid_menu" });
+    }
+    if (config.blockId === "ots_hotem:builder_table" && category === "mega") {
+      entity.setProperty(config.displayId + ".menu", "in_confirm");
+      return Object.freeze({ action: "confirm_mega" });
+    }
+    const selection = resolveVirtualSelectedStructure({ player, entity, config, structureSlots });
+    return Object.freeze({ action: selection.ok ? "select_structure" : "invalid_selection", selection });
+  }
+  return Object.freeze({ action: "no_action" });
+}
+
+/** Reproduce the original Back behavior without raycasting for a table block. */
+export function applyVirtualBack({ player, entity, config, tick }) {
+  assertEntity(entity, config);
+  assertSession(player, entity);
+  const menu = entity.getProperty(config.displayId + ".menu");
+  if (typeof menu !== "string" || !menu.startsWith("in_")) {
+    return Object.freeze({ changed: false, menu });
+  }
+  if (config.blockId === "ots_hotem:builder_table" &&
+      (menu === "in_confirm" || menu === "in_cancel")) {
+    entity.setProperty(config.displayId + ".menu", "in_mega");
+    updateBuildSession(player, { category: "mega" }, tick);
+    return Object.freeze({ changed: true, menu: "in_mega" });
+  }
+  const category = menu.slice(3);
+  if (!config.menuOrder.includes(category)) {
+    return Object.freeze({ changed: false, menu });
+  }
+  entity.setProperty(config.displayId + ".menu", category);
+  updateBuildSession(player, { category }, tick);
+  return Object.freeze({ changed: true, menu: category });
 }
