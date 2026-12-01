@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Exact-match, fail-closed Stage 3C migration for the pinned House Builder source."""
+from pathlib import Path
+import sys
+
+if len(sys.argv) != 2:
+    raise SystemExit("Usage: stage3c_patch_ots_placer.py <ots_placer.js>")
+
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+original = source
+BT = chr(96)
+
+import_line = "import { setMegaHouse, getMegaHouse, clearMegaHouse, getMegaHouseLocations } from './ots_mega_house_tag.js';"
+new_import = import_line + "\nimport { resolveGridMovement, resolveMenuMovement } from './virtual_menu_navigation.js';"
+if new_import not in source:
+    if import_line not in source:
+        raise RuntimeError("Expected House Builder import anchor not found.")
+    source = source.replace(import_line, new_import, 1)
+
+def replace_once(before, after, label, count=1):
+    global source
+    if before not in source:
+        if after in source:
+            return
+        raise RuntimeError("Stage 3C source anchor missing: " + label)
+    source = source.replace(before, after, count)
+
+category_before = """        const menuCols = config.menuCols || menuOrder.length;
+        const totalRows = Math.ceil(menuOrder.length / menuCols);
+        const currentRow = Math.floor(currentMenuIndex / menuCols);
+        const currentCol = currentMenuIndex % menuCols;
+
+        let newIndex = currentMenuIndex;
+
+        if (MOVEX === -1 && MOVEY === 0) {
+          // Left
+          newIndex = (currentMenuIndex - 1 + menuOrder.length) % menuOrder.length;
+        } else if (MOVEX === 1 && MOVEY === 0) {
+          // Right
+          newIndex = (currentMenuIndex + 1) % menuOrder.length;
+        } else if (MOVEX === 0 && MOVEY === 1) {
+          // Up (previous row)
+          const newRow = (currentRow - 1 + totalRows) % totalRows;
+          newIndex = newRow * menuCols + currentCol;
+          if (newIndex >= menuOrder.length) newIndex = menuOrder.length - 1;
+        } else if (MOVEX === 0 && MOVEY === -1) {
+          // Down (next row)
+          const newRow = (currentRow + 1) % totalRows;
+          newIndex = newRow * menuCols + currentCol;
+          if (newIndex >= menuOrder.length) newIndex = menuOrder.length - 1;
+        }
+"""
+category_after = """        const menuCols = config.menuCols || menuOrder.length;
+        const newIndex = resolveMenuMovement({
+          index: currentMenuIndex,
+          itemCount: menuOrder.length,
+          columns: menuCols,
+          x: MOVEX,
+          y: MOVEY,
+        });
+"""
+replace_once(category_before, category_after, "category movement")
+
+confirm_before = """        if (MOVEX === -1 && MOVEY === 0) {
+          const prevIndex = (currentConfirmIndex - 1 + confirmOrder.length) % confirmOrder.length;
+          getEntity.setProperty(BT + "{config.displayId}.menu" + BT, confirmOrder[prevIndex]);
+          debug_confirm_message(prevIndex);
+          playMenuSound(player, block, "move_button");
+        } else if (MOVEX === 1 && MOVEY === 0) {
+          const nextIndex = (currentConfirmIndex + 1) % confirmOrder.length;
+          getEntity.setProperty(BT + "{config.displayId}.menu" + BT, confirmOrder[nextIndex]);
+          debug_confirm_message(nextIndex);
+          playMenuSound(player, block, "move_button");
+        }
+""".replace("BT", BT)
+confirm_after = """        const nextConfirmIndex = resolveMenuMovement({
+          index: currentConfirmIndex,
+          itemCount: confirmOrder.length,
+          x: MOVEX,
+          y: 0,
+        });
+        if (nextConfirmIndex !== currentConfirmIndex) {
+          getEntity.setProperty(BT + "{config.displayId}.menu" + BT, confirmOrder[nextConfirmIndex]);
+          debug_confirm_message(nextConfirmIndex);
+          playMenuSound(player, block, "move_button");
+        }
+""".replace("BT", BT)
+replace_once(confirm_before, confirm_after, "confirm/cancel movement")
+
+grid_before = """        // Grid settings
+        const gridCols = 4;
+        const gridRows = Math.ceil(maxValue / gridCols); // คำนวณจำนวนแถวจริง
+
+        // คำนวณตำแหน่งปัจจุบัน
+        const currentRow = Math.floor((currentValue - 1) / gridCols);
+        const currentCol = (currentValue - 1) % gridCols;
+
+        let newValue = currentValue;
+        let hasValidMovement = false;
+
+        if (MOVEX === 1 && MOVEY === 0) {
+          // Right
+          newValue = currentValue + 1;
+          if (newValue > maxValue) newValue = 1; // วนกลับไปที่ 1
+          hasValidMovement = true;
+
+        } else if (MOVEX === -1 && MOVEY === 0) {
+          // Left
+          newValue = currentValue - 1;
+          if (newValue < 1) newValue = maxValue; // วนกลับไปที่ maxValue
+          hasValidMovement = true;
+
+        } else if (MOVEX === 0 && MOVEY === 1) {
+          // Up
+          newValue = currentValue - gridCols;
+          if (newValue < 1) {
+            // หาตำแหน่งล่างสุดในคอลัมน์เดียวกัน
+            const lastRowStart = Math.floor((maxValue - 1) / gridCols) * gridCols;
+            newValue = Math.min(lastRowStart + currentCol + 1, maxValue);
+          }
+          hasValidMovement = true;
+
+        } else if (MOVEX === 0 && MOVEY === -1) {
+          // Down
+          newValue = currentValue + gridCols;
+          if (newValue > maxValue) {
+            // วนกลับไปแถวบนสุดในคอลัมน์เดียวกัน
+            newValue = currentCol + 1;
+          }
+          hasValidMovement = true;
+        }
+
+        // อัพเดท property
+        if (hasValidMovement && newValue !== currentValue) {
+"""
+grid_after = """        const gridCols = 4;
+        const newValue = resolveGridMovement({
+          index: currentValue - 1,
+          itemCount: maxValue,
+          columns: gridCols,
+          x: MOVEX,
+          y: MOVEY,
+        }) + 1;
+
+        // Update the legacy one-based entity property from the tested zero-based index.
+        if (newValue !== currentValue) {
+"""
+replace_once(grid_before, grid_after, "structure grid movement")
+
+menu_before = """        if (MOVEX === -1 && MOVEY === 0) {
+          //Up
+          const prevIndex = (currentMenuIndex - 1 + menuOrder.length) % menuOrder.length;
+          const prevMenu = menuOrder[prevIndex];
+          getEntity.setProperty(BT + "{config.displayId}.menu" + BT, prevMenu);
+          debug_message(prevIndex);
+          playMenuSound(player, block, "move_button");
+        } else if (MOVEX === 1 && MOVEY === 0) {
+          //Down
+          const nextIndex = (currentMenuIndex + 1) % menuOrder.length;
+          const nextMenu = menuOrder[nextIndex];
+          getEntity.setProperty(BT + "{config.displayId}.menu" + BT, nextMenu);
+          debug_message(nextIndex);
+          playMenuSound(player, block, "move_button");
+        }
+""".replace("BT", BT)
+menu_after = """        const nextIndex = resolveMenuMovement({
+          index: currentMenuIndex,
+          itemCount: menuOrder.length,
+          x: MOVEX,
+          y: 0,
+        });
+        if (nextIndex !== currentMenuIndex) {
+          const nextMenu = menuOrder[nextIndex];
+          getEntity.setProperty(BT + "{config.displayId}.menu" + BT, nextMenu);
+          debug_message(nextIndex);
+          playMenuSound(player, block, "move_button");
+        }
+""".replace("BT", BT)
+replace_once(menu_before, menu_after, "selected/completed menu movement", count=2)
+
+if source == original:
+    raise RuntimeError("No Stage 3C changes were applied.")
+if "resolveGridMovement, resolveMenuMovement" not in source:
+    raise RuntimeError("Navigation import missing after patch.")
+if "hasValidMovement = false" in source:
+    raise RuntimeError("Legacy grid navigation block remains after patch.")
+
+path.write_text(source, encoding="utf-8")
+print("Stage 3C navigation extraction applied to " + str(path))
