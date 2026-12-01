@@ -8,6 +8,7 @@ import {
   openVirtualMenuRuntime,
   endVirtualMenuInteraction,
   finalizeVirtualMenuRuntime,
+  resumeVirtualMenuRuntime,
 } from "../HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_runtime.js";
 
 const config = {
@@ -43,12 +44,14 @@ function fixture(playerId = "player-1", menuConfig = config) {
   };
   const dimension = {
     id: "minecraft:overworld",
+    getEntities() { return [displayEntity]; },
     spawnEntity(typeId, location) {
       assert.equal(typeId, menuConfig.displayId);
       this.spawnLocation = location;
       return displayEntity;
     },
   };
+  player.dimension = dimension;
   return { player, dimension, displayEntity, properties };
 }
 
@@ -145,4 +148,20 @@ test("virtual Plot sessions retain the original player-placed plot marker", () =
   });
   assert.equal(f.displayEntity.hasTag("houseforge:virtual"), true);
   assert.equal(f.displayEntity.hasTag("ots_hotem:player_placed"), true);
+});
+
+test("resumes the same active virtual display without spawning a duplicate", () => {
+  const f = fixture();
+  const first = openVirtualMenuRuntime({
+    player: f.player, dimension: f.dimension,
+    anchor: { x: 10, y: 64, z: -4 }, config, mode: "builder", tick: 1,
+  });
+  let spawnCount = 0;
+  const originalSpawn = f.dimension.spawnEntity;
+  f.dimension.spawnEntity = (...args) => { spawnCount++; return originalSpawn.apply(f.dimension, args); };
+  const resumed = resumeVirtualMenuRuntime({ player: f.player, config });
+  assert.equal(resumed.resumed, true);
+  assert.equal(resumed.displayEntity, first.displayEntity);
+  assert.equal(resumed.session.displayEntityId, first.displayEntity.id);
+  assert.equal(spawnCount, 0);
 });
