@@ -9,6 +9,7 @@ on:
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_context.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_runtime.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_compass_entry.js"
+      - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_compass_item_hook.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_menu_display_bridge.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_selection_resolver.js"
       - "HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem/virtual_placement_geometry.js"
@@ -17,7 +18,8 @@ on:
       - "tests/virtual_menu_session_controller.test.js"
       - "tests/virtual_menu_context.test.js"
       - "tests/virtual_menu_runtime.test.js"
-      - "tests/virtual_compass_entry.test.js"
+      - "tests/virtual_compass_entry.test.js tests/virtual_compass_item_hook.test.js"
+      - "tests/virtual_compass_item_hook.test.js"
       - "tests/original_menu_config_export.test.js"
       - "tests/virtual_menu_display_bridge.test.js"
       - "tests/virtual_selection_resolver.test.js"
@@ -90,7 +92,7 @@ jobs:
           source = Path("HouseForge-Integration/HouseForge Ultimate BP/scripts/ots/hotem")
           target = bp / "scripts/ots/hotem"
           target.mkdir(parents=True, exist_ok=True)
-          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js", "virtual_menu_context.js", "virtual_menu_runtime.js", "virtual_compass_entry.js", "virtual_menu_display_bridge.js", "virtual_selection_resolver.js", "virtual_placement_geometry.js", "virtual_placement_validator.js"):
+          for name in ("virtual_session_store.js", "virtual_anchor_context.js", "virtual_menu_navigation.js", "virtual_menu_session_controller.js", "virtual_menu_context.js", "virtual_menu_runtime.js", "virtual_compass_entry.js", "virtual_compass_item_hook.js", "virtual_menu_display_bridge.js", "virtual_selection_resolver.js", "virtual_placement_geometry.js", "virtual_placement_validator.js"):
               candidate = source / name
               if not candidate.is_file():
                   raise RuntimeError("Missing engineering module: " + str(candidate))
@@ -145,6 +147,7 @@ jobs:
               bp / "scripts/ots/hotem/virtual_menu_context.js",
               bp / "scripts/ots/hotem/virtual_menu_runtime.js",
               bp / "scripts/ots/hotem/virtual_compass_entry.js",
+              bp / "scripts/ots/hotem/virtual_compass_item_hook.js",
               bp / "scripts/ots/hotem/virtual_menu_display_bridge.js",
               bp / "scripts/ots/hotem/virtual_selection_resolver.js",
               bp / "scripts/ots/hotem/virtual_placement_geometry.js",
@@ -166,6 +169,7 @@ jobs:
           context = modules[4].read_text(encoding="utf-8")
           runtime = modules[5].read_text(encoding="utf-8")
           compass = modules[6].read_text(encoding="utf-8")
+          compass_hook = modules[7].read_text(encoding="utf-8")
           display_bridge = modules[7].read_text(encoding="utf-8")
           selection_resolver = modules[8].read_text(encoding="utf-8")
           placement_geometry = modules[9].read_text(encoding="utf-8")
@@ -174,6 +178,8 @@ jobs:
               raise RuntimeError("Virtual menu runtime entry/lifecycle API missing.")
           if "createVirtualMenuContext" not in context or "setType" in context or "setPermutation" in context:
               raise RuntimeError("Virtual menu context must be explicit and must not emulate Block mutations.")
+          if "registerHouseForgeCompass" not in compass_hook or "openHouseForgeFromCompass" not in compass_hook:
+              raise RuntimeError("Unified Compass item-use hook missing.")
           if "openHouseForgeFromCompass" not in compass or "HOUSEFORGE_COMPASS_ID" not in compass:
               raise RuntimeError("Unified compass entry adapter missing.")
           for api in ("initializeVirtualDisplay", "readVirtualDisplayState", "moveVirtualDisplayMenu", "moveVirtualDisplaySelection", "setVirtualDisplayCategory", "applyVirtualJoystickMovement", "applyVirtualAccept", "applyVirtualBack"):
