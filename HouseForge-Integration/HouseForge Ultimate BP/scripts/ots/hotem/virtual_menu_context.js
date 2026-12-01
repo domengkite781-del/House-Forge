@@ -10,7 +10,7 @@
 const DIRECTION_ROTATION = Object.freeze({ north: 180, east: 90, south: 0, west: 270 });
 
 const ACTIVE_PHASES = new Set([
-  "opening", "browsing", "previewing", "selected", "building",
+  "opening", "browsing", "previewing", "selected", "building", "completed",
 ]);
 
 function finiteVector(value, label) {
