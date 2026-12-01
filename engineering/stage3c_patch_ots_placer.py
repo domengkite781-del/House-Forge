@@ -316,19 +316,19 @@ def scoped_replace(function_name, end_function, before, after, label):
     source = source[:start] + scope + source[end:]
 
 scoped_replace(
-    "handleSelect", "handleBuild",
+    "handleSelect", "handleDone",
     "function handleSelect(player, block, getEntity, selectedStructure) {\n  const config = getConfigByBlock(block.typeId);\n  if (!config) return;\n  const directionData = structureDirection(block);",
     "function handleSelect(player, block, getEntity, selectedStructure, virtualContext = undefined) {\n  const config = virtualContext?.config ?? getConfigByBlock(block.typeId);\n  if (!config) return;\n  const directionData = virtualContext\n    ? { rotation: virtualContext.rotation, blockDirection: virtualContext.direction }\n    : structureDirection(block);",
     "virtual select signature",
 )
 scoped_replace(
-    "handleSelect", "handleBuild",
+    "handleSelect", "handleDone",
     "    block.setPermutation(BlockPermutation.resolve(block.typeId, resolveSelected));",
     "    if (!virtualContext) block.setPermutation(BlockPermutation.resolve(block.typeId, resolveSelected));",
     "skip virtual anchor selected permutation",
 )
 scoped_replace(
-    "handleSelect", "handleBuild",
+    "handleSelect", "handleDone",
     "    if (config.hasConnect) {\n      const sideDirectionMap = {",
     "    if (config.hasConnect && !virtualContext) {\n      const sideDirectionMap = {",
     "skip virtual connected table permutations",
@@ -412,6 +412,7 @@ export function dispatchHouseForgeVirtualAction({ player, context, entity, confi
     const selectedStructure = selection?.structureId ?? session.selectedStructure;
     if (!selectedStructure || !STRUCTS[selectedStructure]) throw new Error("The selected structure is unavailable.");
     handleSelect(player, block, entity, selectedStructure, virtualContext);
+    updateBuildSession(player, { phase: "selected", selectedStructure }, system.currentTick);
     return Object.freeze({ action: "preview_started", selectedStructure });
   }
   if (action === "build_structure") {
