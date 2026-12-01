@@ -67,7 +67,7 @@ export function startVirtualMenuInteraction({
       const result = event.id === eventIds.accept
         ? applyVirtualAccept({ player, entity, config, structureSlots, tick: system.currentTick })
         : applyVirtualBack({ player, entity, config, tick: system.currentTick });
-      onAction(result);
+      onAction(result, Object.freeze({ stop }));
     } catch (error) {
       player.sendMessage?.("§cHouseForge menu input failed: " + String(error?.message ?? error));
     }
@@ -101,6 +101,7 @@ export function startVirtualMenuInteraction({
     return true;
   }
 
+  entity.setProperty(config.displayId + ".interact", true);
   player.inputPermissions.setPermissionCategory(1, false);
   player.inputPermissions.setPermissionCategory(4, false);
   player.inputPermissions.setPermissionCategory(6, false);
