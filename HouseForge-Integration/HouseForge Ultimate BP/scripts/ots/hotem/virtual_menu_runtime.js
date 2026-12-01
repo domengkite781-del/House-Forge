@@ -1,0 +1,175 @@
+/**
+ * Table-free entry runtime for the original House Builder display UI.
+ *
+ * Spawns the existing display entity at a virtual player anchor, creates an
+ * isolated per-player session, and returns a typed context for the original
+ * menu handlers. No physical Block object is created or emulated.
+ *
+ * World interaction is injected through the real Bedrock Dimension API so
+ * this module remains unit-testable without a Minecraft runtime.
+ */
+
+import {
+  createBuildSession,
+  getBuildSession,
+  updateBuildSession,
+  closeBuildSession,
+} from "./virtual_session_store.js";
+import { createVirtualMenuContext } from "./virtual_menu_context.js";
+
+function requireFunction(value, label) {
+  if (typeof value !== "function") throw new TypeError(label + " must be a function.");
+}
+
+function validateConfig(config) {
+  if (!config || typeof config.displayId !== "string" ||
+      !Array.isArray(config.menuOrder) || !config.menuOrder.length ||
+      !config.strProps || typeof config.strProps !== "object" ||
+      !config.propertyLimit || typeof config.propertyLimit !== "object") {
+    throw new TypeError("A complete House Builder menu configuration is required.");
+  }
+  if (config.menuOrder.some(category => typeof category !== "string" || !category)) {
+    throw new TypeError("Menu categories must be non-empty strings.");
+  }
+  for (const category of config.menuOrder) {
+    if (!Number.isInteger(config.propertyLimit[category]) ||
+        config.propertyLimit[category] < 1 ||
+        typeof config.strProps[category] !== "string") {
+      throw new TypeError("Menu category configuration is incomplete: " + category);
+    }
+  }
+}
+
+function directionOrDefault(direction) {
+  return ["north", "south", "east", "west"].includes(direction) ? direction : "north";
+}
+
+/**
+ * @param {object} options
+ * @param {object} options.player Real Bedrock Player.
+ * @param {object} options.dimension Real Bedrock Dimension.
+ * @param {object} options.anchor World position where the display should live.
+ * @param {"builder"|"plot"} options.mode Selects the original menu family.
+ * @param {object} options.config Existing TABLE_CONFIG entry.
+ * @param {number} [options.tick] system.currentTick.
+ * @param {string} [options.cardinalDirection] Direction used by existing placement logic.
+ * @param {function} [options.onDisplaySpawned] Optional initializer for the real display entity.
+ * @returns {{session: object, context: object, displayEntity: object}}
+ */
+export function openVirtualMenuRuntime({
+  player,
+  dimension,
+  anchor,
+  mode = "builder",
+  config,
+  tick,
+  cardinalDirection = "north",
+  onDisplaySpawned,
+}) {
+  validateConfig(config);
+  if (!player || typeof player.id !== "string" || !player.id) {
+    throw new TypeError("A valid Bedrock player is required.");
+  }
+  if (!dimension || typeof dimension.id !== "string" || !dimension.id) {
+    throw new TypeError("A valid Bedrock dimension is required.");
+  }
+  requireFunction(dimension.spawnEntity?.bind(dimension), "dimension.spawnEntity");
+  if (!anchor || ![anchor.x, anchor.y, anchor.z].every(Number.isFinite)) {
+    throw new TypeError("A finite virtual anchor coordinate is required.");
+  }
+  if (mode !== "builder" && mode !== "plot") {
+    throw new TypeError('mode must be "builder" or "plot".');
+  }
+  if (onDisplaySpawned !== undefined) requireFunction(onDisplaySpawned, "onDisplaySpawned");
+
+  const existing = getBuildSession(player);
+  if (existing) {
+    throw new Error("An active HouseForge session already exists for this player.");
+  }
+
+  const spawnLocation = {
+    x: Math.floor(anchor.x) + 0.5,
+    y: Math.floor(anchor.y),
+    z: Math.floor(anchor.z) + 0.5,
+  };
+  let displayEntity;
+  let sessionCreated = false;
+
+  try {
+    displayEntity = dimension.spawnEntity(config.displayId, spawnLocation);
+    if (!displayEntity || typeof displayEntity.id !== "string" ||
+        displayEntity.typeId !== config.displayId ||
+        typeof displayEntity.setProperty !== "function" ||
+        typeof displayEntity.remove !== "function") {
+      throw new Error("The display entity could not be spawned with the expected runtime API.");
+    }
+
+    const initialMenu = config.menuOrder[0];
+    displayEntity.setProperty(config.displayId + ".interact", true);
+    displayEntity.setProperty(config.displayId + ".menu", initialMenu);
+    for (const category of config.menuOrder) {
+      displayEntity.setProperty(config.strProps[category], 0);
+    }
+
+    if (onDisplaySpawned) onDisplaySpawned(displayEntity, config);
+
+    const session = createBuildSession({
+      player,
+      dimension,
+      location: spawnLocation,
+      mode,
+      displayEntityId: displayEntity.id,
+      cardinalDirection: directionOrDefault(cardinalDirection),
+      tick,
+    });
+    sessionCreated = true;
+
+    const boundSession = updateBuildSession(player, {
+      phase: "browsing",
+      category: initialMenu,
+      selectionIndex: 0,
+      displayEntityId: displayEntity.id,
+    }, tick);
+
+    const context = createVirtualMenuContext({
+      player,
+      session: boundSession,
+      config,
+      displayEntity,
+    });
+
+    return Object.freeze({
+      session: boundSession,
+      context,
+      displayEntity,
+    });
+  } catch (error) {
+    if (sessionCreated) closeBuildSession(player, "cancelled");
+    if (displayEntity?.isValid) {
+      try { displayEntity.remove(); } catch { /* preserve original error */ }
+    }
+    throw error;
+  }
+}
+
+/**
+ * Ends only the display/UI layer. It intentionally does not close the build
+ * session because preview, selected, building, and completion handlers may
+ * still require that session after the camera/menu closes.
+ */
+export function releaseVirtualMenuDisplay(player, displayEntity) {
+  if (!player || typeof player.id !== "string" || !player.id) {
+    throw new TypeError("A valid player is required.");
+  }
+  const session = getBuildSession(player);
+  if (!session) return false;
+  if (!displayEntity || displayEntity.id !== session.displayEntityId) {
+    throw new Error("Display entity does not belong to this player's active session.");
+  }
+  if (displayEntity.isValid) {
+    displayEntity.setProperty(session.displayEntityId ? displayEntity.typeId + ".interact" : "", false);
+    displayEntity.remove();
+  }
+  updateBuildSession(player, { displayEntityId: undefined }, session.updatedAtTick);
+  return true;
+}
