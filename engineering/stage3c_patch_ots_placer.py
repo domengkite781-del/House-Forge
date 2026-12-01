@@ -70,12 +70,12 @@ replace_once(category_before, category_after, "category movement")
 
 confirm_before = """        if (MOVEX === -1 && MOVEY === 0) {
           const prevIndex = (currentConfirmIndex - 1 + confirmOrder.length) % confirmOrder.length;
-          getEntity.setProperty(BT + "$" + "{config.displayId}.menu" + BT, confirmOrder[prevIndex]);
+          getEntity.setProperty(BT + "${config.displayId}.menu" + BT, confirmOrder[prevIndex]);
           debug_confirm_message(prevIndex);
           playMenuSound(player, block, "move_button");
         } else if (MOVEX === 1 && MOVEY === 0) {
           const nextIndex = (currentConfirmIndex + 1) % confirmOrder.length;
-          getEntity.setProperty(BT + "$" + "{config.displayId}.menu" + BT, confirmOrder[nextIndex]);
+          getEntity.setProperty(BT + "${config.displayId}.menu" + BT, confirmOrder[nextIndex]);
           debug_confirm_message(nextIndex);
           playMenuSound(player, block, "move_button");
         }
@@ -87,7 +87,7 @@ confirm_after = """        const nextConfirmIndex = resolveMenuMovement({
           y: 0,
         });
         if (nextConfirmIndex !== currentConfirmIndex) {
-          getEntity.setProperty(BT + "$" + "{config.displayId}.menu" + BT, confirmOrder[nextConfirmIndex]);
+          getEntity.setProperty(BT + "${config.displayId}.menu" + BT, confirmOrder[nextConfirmIndex]);
           debug_confirm_message(nextConfirmIndex);
           playMenuSound(player, block, "move_button");
         }
@@ -158,14 +158,14 @@ menu_before = """        if (MOVEX === -1 && MOVEY === 0) {
           //Up
           const prevIndex = (currentMenuIndex - 1 + menuOrder.length) % menuOrder.length;
           const prevMenu = menuOrder[prevIndex];
-          getEntity.setProperty(BT + "$" + "{config.displayId}.menu" + BT, prevMenu);
+          getEntity.setProperty(BT + "${config.displayId}.menu" + BT, prevMenu);
           debug_message(prevIndex);
           playMenuSound(player, block, "move_button");
         } else if (MOVEX === 1 && MOVEY === 0) {
           //Down
           const nextIndex = (currentMenuIndex + 1) % menuOrder.length;
           const nextMenu = menuOrder[nextIndex];
-          getEntity.setProperty(BT + "$" + "{config.displayId}.menu" + BT, nextMenu);
+          getEntity.setProperty(BT + "${config.displayId}.menu" + BT, nextMenu);
           debug_message(nextIndex);
           playMenuSound(player, block, "move_button");
         }
@@ -178,7 +178,7 @@ menu_after = """        const nextIndex = resolveMenuMovement({
         });
         if (nextIndex !== currentMenuIndex) {
           const nextMenu = menuOrder[nextIndex];
-          getEntity.setProperty(BT + "$" + "{config.displayId}.menu" + BT, nextMenu);
+          getEntity.setProperty(BT + "${config.displayId}.menu" + BT, nextMenu);
           debug_message(nextIndex);
           playMenuSound(player, block, "move_button");
         }
