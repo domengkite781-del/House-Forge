@@ -14,6 +14,8 @@ on:
       - "tests/virtual_menu_context.test.js"
       - "tests/virtual_menu_runtime.test.js"
       - "tests/virtual_compass_entry.test.js"
+      - "tests/original_menu_config_export.test.js"
+      - "houseforge/v0.4.0/HouseForge_BP/scripts/ots/hotem/ots_placer.js"
       - "engineering/stage3c_patch_ots_placer.py"
       - ".github/workflows/houseforge-stage3c-virtual-menu-navigation.yml"
 
@@ -29,7 +31,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Run virtual navigation regression tests
-        run: node --experimental-default-type=module --test tests/virtual_menu_navigation.test.js tests/virtual_menu_session_controller.test.js tests/virtual_menu_context.test.js tests/virtual_menu_runtime.test.js tests/virtual_compass_entry.test.js
+        run: node --experimental-default-type=module --test tests/virtual_menu_navigation.test.js tests/virtual_menu_session_controller.test.js tests/virtual_menu_context.test.js tests/virtual_menu_runtime.test.js tests/virtual_compass_entry.test.js tests/original_menu_config_export.test.js
 
       - name: Download Stage 2 source artifact
         env:
@@ -136,7 +138,8 @@ jobs:
               "- Stage 3B per-player session store and data-only anchor context\n"
               "- Pure joystick grid/category navigation functions\n"
               "- Per-player virtual menu lifecycle controller for category, preview, confirm, build, completion, and cancel\n"
-              "- Typed table-free menu context binds player, session, display entity, category counts, and anchor geometry\n"
+              "- Typed table-free menu context binds player, session, display entity, category counts, and anchor geometry\n              "- Original TABLE_CONFIG exported for the virtual runtime while retaining all original Builder/Plot category definitions\\n"
+"
               "- Virtual runtime entry spawns the original display entity at a per-player anchor\n"
               "- UI exit preserves the display entity and build session for later preview/build handlers\n"
               "- Explicit zero-based session index and legacy slot conversion\n"
