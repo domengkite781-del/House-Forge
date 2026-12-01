@@ -5,7 +5,7 @@ import {
     HudElement,
     HudVisibility,
 } from "@minecraft/server";
-import { TABLE_CONFIG } from "./ots/hotem/ots_placer.js";
+import { TABLE_CONFIG, dispatchHouseForgeVirtualAction } from "./ots/hotem/ots_placer.js";
 import { STRUCT_SLOTS } from "./ots/hotem/main.js";
 import { registerHouseForgeCompass } from "./ots/hotem/virtual_compass_item_hook.js";
 import { getBuildSession } from "./ots/hotem/virtual_session_store.js";
@@ -58,9 +58,29 @@ registerHouseForgeCompass({
             structureSlots: STRUCT_SLOTS,
             hudElements: HUD_ELEMENTS,
             hudVisibilityHide: HudVisibility.Hide,
-            onAction(result) {
-                if (result.action === "invalid_selection") {
+            onAction(result, controls) {
+                const action = result.action;
+                if (action === "invalid_selection") {
                     player.sendMessage("§8[§5HouseForge§8]§r That structure slot is unavailable.");
+                    return;
+                }
+                if (["confirm_structure", "select_structure", "build_structure", "complete_structure", "cancel_structure", "remove_structure"].includes(action)) {
+                    controls.stop("virtual_action");
+                    try {
+                        const dispatched = dispatchHouseForgeVirtualAction({
+                            player,
+                            context,
+                            entity: context.displayEntity,
+                            config,
+                            action,
+                            selection: result.selection,
+                        });
+                        if (dispatched.action === "build_rejected") {
+                            player.sendMessage("§8[§5HouseForge§8]§r The build could not start. Check the build limit and required emerald blocks.");
+                        }
+                    } catch (error) {
+                        player.sendMessage("§cHouseForge: " + String(error?.message ?? error));
+                    }
                 }
             },
         });
