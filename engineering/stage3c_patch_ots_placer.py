@@ -355,7 +355,7 @@ scoped_replace(
 scoped_replace(
     "handleBuild", "playerInventoryCheck",
     "  function afterBuildFinish() {\n    if (getEntity && getEntity.isValid) getEntity.removeTag("ots_hotem:building");",
-    "  function afterBuildFinish() {\n    if (virtualContext) updateBuildSession(player, { phase: "completed" }, system.currentTick);\n    if (getEntity && getEntity.isValid) getEntity.removeTag("ots_hotem:building");",
+    '  function afterBuildFinish() {\n    if (virtualContext) updateBuildSession(player, { phase: "completed" }, system.currentTick);\n    if (getEntity && getEntity.isValid) getEntity.removeTag("ots_hotem:building");',
     "virtual build completion phase",
 )
 scoped_replace(
