@@ -27,7 +27,7 @@ on:
       - "tests/virtual_selection_resolver.test.js"
       - "tests/virtual_placement_geometry.test.js"
       - "tests/virtual_placement_validator.test.js"
-      - "tests/virtual_menu_interaction_controller.test.js tests/virtual_selection_geometry.test.js"
+      - "tests/virtual_menu_interaction_controller.test.js"
       - "tests/virtual_selection_geometry.test.js"
       - "houseforge/v0.4.0/HouseForge_BP/scripts/ots/hotem/ots_placer.js"
       - "engineering/stage3c_patch_ots_placer.py"
