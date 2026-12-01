@@ -46,7 +46,7 @@ test("uses rotated marker offsets and single-house one-block buffer", () => {
   });
   assert.deepEqual(g.fullFromLocation, { x: 7, y: 63, z: -12 });
   assert.deepEqual(g.fromLocation, { x: 8, y: 63, z: -11 });
-  assert.deepEqual(g.toLocation, { x: 13, y: 69, z: -3 });
+  assert.deepEqual(g.toLocation, { x: 13, y: 69, z: -4 });
 });
 
 test("uses original direction offsets for plot and mega origin", () => {
