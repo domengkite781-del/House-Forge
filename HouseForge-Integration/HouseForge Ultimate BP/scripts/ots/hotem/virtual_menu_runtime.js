@@ -109,6 +109,7 @@ export function openVirtualMenuRuntime({
     // Original display entities despawn outside their matching table unless
     // explicitly marked as a HouseForge virtual-session display.
     displayEntity.addTag("houseforge:virtual");
+    if (mode === "plot") displayEntity.addTag("ots_hotem:player_placed");
     const initialMenu = initializeVirtualDisplay(displayEntity, config);
 
     if (onDisplaySpawned) onDisplaySpawned(displayEntity, config);
