@@ -33,6 +33,9 @@ function fixture(playerId = "player-1") {
     id: "display-1",
     typeId: config.displayId,
     isValid: true,
+    tags: new Set(),
+    addTag(tag) { this.tags.add(tag); },
+    hasTag(tag) { return this.tags.has(tag); },
     setProperty(key, value) { properties.set(key, value); },
     getProperty(key) { return properties.get(key); },
     remove() { removed = true; this.isValid = false; },
@@ -67,6 +70,7 @@ test("opens the original display UI at a virtual anchor with isolated session", 
   assert.equal(opened.context.playerId, f.player.id);
   assert.equal(opened.context.direction, "east");
   assert.equal(f.properties.get(config.displayId + ".interact"), true);
+  assert.equal(f.displayEntity.hasTag("houseforge:virtual"), true);
   assert.equal(f.properties.get(config.displayId + ".menu"), "single");
   assert.equal(getBuildSession(f.player).displayEntityId, "display-1");
 });
