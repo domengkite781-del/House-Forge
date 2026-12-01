@@ -231,6 +231,10 @@ jobs:
               raise RuntimeError("Legacy table-granting launcher entry point remains.")
           if item_data["minecraft:item"]["description"]["identifier"] != "houseforge:houseforge_compass":
               raise RuntimeError("Unified Compass item identifier is incorrect.")
+          if "houseforge:compass_use" not in item_data["minecraft:item"].get("components", {}):
+              raise RuntimeError("Unified Compass item is missing its registered use custom component.")
+          if "registerCustomComponent" not in compass_hook or "onUse" not in compass_hook:
+              raise RuntimeError("Unified Compass item-use custom component is not registered.")
           if "houseforge:houseforge_compass" not in texture_index["texture_data"]:
               raise RuntimeError("Unified Compass texture registration is missing.")
           if not compass_texture.read_bytes().startswith(bytes([137, 80, 78, 71, 13, 10, 26, 10])):
