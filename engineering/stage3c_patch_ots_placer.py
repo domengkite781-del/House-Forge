@@ -13,6 +13,7 @@ BT = chr(96)
 
 import_line = "import { setMegaHouse, getMegaHouse, clearMegaHouse, getMegaHouseLocations } from './ots_mega_house_tag.js';"
 new_import = import_line + "\nimport { resolveGridMovement, resolveMenuMovement } from './virtual_menu_navigation.js';"
+new_import += "\nimport { resolveVirtualPlacementGeometry } from './virtual_placement_geometry.js';"
 config_export = "export const TABLE_CONFIG = {"
 if config_export not in source:
     replace_anchor = "const TABLE_CONFIG = {"
@@ -31,6 +32,16 @@ def replace_once(before, after, label, count=1):
             return
         raise RuntimeError("Stage 3C source anchor missing: " + label)
     source = source.replace(before, after, count)
+
+def replace_region(start_anchor, end_anchor, replacement, label):
+    global source
+    if source.count(start_anchor) != 1 or source.count(end_anchor) != 1:
+        raise RuntimeError("Stage 3C source region anchors missing or ambiguous: " + label)
+    start = source.index(start_anchor)
+    end = source.index(end_anchor, start + len(start_anchor))
+    if end < start:
+        raise RuntimeError("Invalid Stage 3C source region: " + label)
+    source = source[:start] + replacement + source[end:]
 
 category_before = """        const menuCols = config.menuCols || menuOrder.length;
         const totalRows = Math.ceil(menuOrder.length / menuCols);
@@ -67,6 +78,34 @@ category_after = """        const menuCols = config.menuCols || menuOrder.length
         });
 """
 replace_once(category_before, category_after, "category movement")
+replace_region(
+    "  const centerX = block.location.x;",
+    "  // ===== world bounds =====",
+    """  const megaLotHalf = (STRUCTS[EXPAND_FLOOR_PARTS[0]]?.meta.size[0] ?? 51) - 1;
+  const geometry = resolveVirtualPlacementGeometry({
+    anchor: block.location,
+    structureData,
+    rotation: directionData.rotation,
+    cardinalDirection: directionData.blockDirection,
+    megaLotHalf,
+  });
+  const fullFromLocation = geometry.fullFromLocation;
+  const fullToLocation = geometry.fullToLocation;
+
+""",
+    "marker-aware placement geometry",
+)
+replace_region(
+    "  // ===== center house =====",
+    "  const blockVolume = new BlockVolume(",
+    """  const centerHouse = geometry.centerHouse;
+  const goldOrigin = geometry.goldOrigin;
+  const fromLocation = geometry.fromLocation;
+  const toLocation = geometry.toLocation;
+
+""",
+    "placement buffer and mega-lot geometry",
+)
 
 confirm_before = """        if (MOVEX === -1 && MOVEY === 0) {
           const prevIndex = (currentConfirmIndex - 1 + confirmOrder.length) % confirmOrder.length;
@@ -187,6 +226,8 @@ replace_once(menu_before, menu_after, "selected/completed menu movement", count=
 
 if source == original:
     raise RuntimeError("No Stage 3C changes were applied.")
+if "resolveVirtualPlacementGeometry" not in source:
+    raise RuntimeError("Marker-aware placement geometry helper missing after patch.")
 if "export const TABLE_CONFIG" not in source:
     raise RuntimeError("Original TABLE_CONFIG export missing after patch.")
 if "resolveGridMovement, resolveMenuMovement" not in source:
