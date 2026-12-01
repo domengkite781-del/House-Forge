@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Keep original House Builder display entities alive during virtual sessions."""
+"""Keep original House Builder displays and mascot entities alive in virtual sessions."""
 from pathlib import Path
+import re
 import sys
 
 if len(sys.argv) != 2:
@@ -13,33 +14,33 @@ specs = {
     "chicken.json": ("ots_hotem:builder_table", "houseforge:virtual_mascot"),
     "allay.json": ("ots_hotem:plot_table", "houseforge:virtual_mascot"),
 }
-old_template = """                                {
-                                    "test": "in_block",
-                                    "subject": "self",
-                                    "operator": "!=",
-                                    "value": "BLOCK_ID"
-                                }
-"""
-new_template = old_template + """,
-                                {
-                                    "test": "has_tag",
-                                    "subject": "self",
-                                    "operator": "!=",
-                                    "value": "houseforge:virtual"
-                                }
-"""
 for filename, (block_id, keep_tag) in specs.items():
     path = bp / "entities" / "ots" / "hotem" / filename
     if not path.is_file():
-        raise RuntimeError("Original display entity definition missing: " + str(path))
+        raise RuntimeError("Original House Builder entity definition missing: " + str(path))
     source = path.read_text(encoding="utf-8-sig")
-    old = old_template.replace("BLOCK_ID", block_id)
-    if keep_tag in source:
-        if source.count('"test": "has_tag"') < 1:
-            raise RuntimeError("Expected virtual tag filter missing in " + filename)
+    if f'"value": "{keep_tag}"' in source:
         continue
-    if source.count(old) != 1:
-        raise RuntimeError("Expected exact table-only despawn filter missing in " + filename)
-    replacement = new_template.replace("BLOCK_ID", block_id).replace("houseforge:virtual", keep_tag)
-    path.write_text(source.replace(old, replacement, 1), encoding="utf-8")
-    print("Virtual entity despawn exception added: " + filename)
+
+    pattern = re.compile(
+        r'("all_of"\s*:\s*\[\s*\{\s*"test"\s*:\s*"in_block"\s*,[\s\S]*?"value"\s*:\s*"'
+        + re.escape(block_id)
+        + r'"\s*\}\s*)(\])'
+    )
+    matches = list(pattern.finditer(source))
+    if len(matches) != 1:
+        raise RuntimeError(
+            f"Expected one table-presence filter in {filename}, found {len(matches)}."
+        )
+    tag_filter = (
+        ',\n'
+        '                                {\n'
+        '                                    "test": "has_tag",\n'
+        '                                    "subject": "self",\n'
+        '                                    "operator": "!=",\n'
+        f'                                    "value": "{keep_tag}"\n'
+        '                                }\n'
+    )
+    source = pattern.sub(lambda match: match.group(1) + tag_filter + match.group(2), source, count=1)
+    path.write_text(source, encoding="utf-8")
+    print("Virtual-session despawn exception added: " + filename)
