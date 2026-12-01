@@ -90,7 +90,7 @@ jobs:
           bm_path, rm_path = bp / "manifest.json", rp / "manifest.json"
           bm = json.loads(bm_path.read_text(encoding="utf-8-sig"))
           rm = json.loads(rm_path.read_text(encoding="utf-8-sig"))
-          version = [1, 0, 0]
+          version = "1.0.1"
           bm["header"].update(name="HouseForge Ultimate", description="Compass-powered House Builder with 308 structures and Buildmatica Plus integration. Made by Shirou3078.", version=version)
           rm["header"].update(name="HouseForge Ultimate Resources", description="Original House Builder resources for HouseForge Ultimate. Made by Shirou3078.", version=version)
           for module in bm.get("modules", []): module["version"] = version
@@ -133,7 +133,7 @@ jobs:
                       raise RuntimeError(output.name + " missing root manifest/icon.")
           bp_pack, rp_pack = out / "HouseForge_Ultimate_BP.mcpack", out / "HouseForge_Ultimate_RP.mcpack"
           pack(bp, bp_pack); pack(rp, rp_pack)
-          addon = out / "HouseForge_Ultimate_1.0.0.mcaddon"
+          addon = out / "HouseForge_Ultimate_1.0.1.mcaddon"
           with zipfile.ZipFile(addon, "w", zipfile.ZIP_DEFLATED) as z:
               z.write(bp_pack, bp_pack.name); z.write(rp_pack, rp_pack.name)
           with zipfile.ZipFile(addon) as outer:
@@ -144,12 +144,12 @@ jobs:
                       if "manifest.json" not in inner.namelist(): raise RuntimeError("Nested manifest missing.")
           digest = hashlib.sha256(addon.read_bytes()).hexdigest()
           report = [
-              "# HouseForge Ultimate 1.0.0 - Package Verification", "",
+              "# HouseForge Ultimate 1.0.1 - Package Verification", "",
               "- Static integration and archive checks: passed",
               "- Entry point: HouseForge Compass",
               "- Selectable structures: 308", "- Original mcstructure assets: 85",
               f"- Block JSON definitions: {len(block_json)}",
-              f"- BP: {bm['header']['name']} 1.0.0", f"- RP: {rm['header']['name']} 1.0.0",
+              f"- BP: {bm['header']['name']} 1.0.1", f"- RP: {rm['header']['name']} 1.0.1",
               f"- MCAddon size: {addon.stat().st_size:,} bytes", f"- SHA-256: {digest}", "",
               "Contains exactly one nested BP .mcpack and one nested RP .mcpack.",
               "Legacy table recipes, Guidebook, Plushie and physical table interactions removed or hidden.",
@@ -167,7 +167,7 @@ jobs:
       - name: Upload installable HouseForge Ultimate candidate
         uses: actions/upload-artifact@v4
         with:
-          name: HouseForge-Ultimate-1.0.0-Candidate
+          name: HouseForge-Ultimate-1.0.1-Candidate
           path: dist/
           if-no-files-found: error
           retention-days: 30
