@@ -17,7 +17,7 @@ function extractConfig(id) {
 }
 
 test("original TABLE_CONFIG is exported for the virtual runtime", () => {
-  assert.match(source, /export const TABLE_CONFIG\\s*=\\s*\\{/);
+  assert.match(source, /export const TABLE_CONFIG\s*=\s*\{/);
 });
 
 test("Builder config retains original display, four-column layout and 140 structures", () => {
